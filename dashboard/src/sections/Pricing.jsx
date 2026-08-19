@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Line, Area, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, ReferenceDot,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
+import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip, DeepRef } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtPct, fmtCompact } from '../theme';
 import pricing from '../data/pricing.json';
 
@@ -43,7 +43,7 @@ const GENS = [
   },
 ];
 
-export default function Pricing({ dark }) {
+export default function Pricing({ dark, onNavigate }) {
   const S = dark ? SERIES_DARK : SERIES_LIGHT;
   const sum = pricing.summary;
   const flat = sum[0];
@@ -95,7 +95,7 @@ export default function Pricing({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">02 · Surge pricing engine</div>
+      <div className="eyebrow">05 · Surge pricing engine</div>
       <h1>What should the price be right now?</h1>
       <p className="lede">
         Lyft has published the structure of its pricing engine across four
@@ -104,6 +104,8 @@ export default function Pricing({ dark }) {
         and adds the arm that makes the comparison honest: a grid-searched optimal
         static price.
       </p>
+
+      <DeepRef stage="4 — choose a pricing policy" depth="the same six policies over 150 days, plus the wild-goose-chase curves and the ETA-target frontier" onNavigate={onNavigate} />
 
       <Verdict
         points={[

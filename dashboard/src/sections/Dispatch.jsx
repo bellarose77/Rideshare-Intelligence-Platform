@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis,
   CartesianGrid, Tooltip,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
+import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip, DeepRef } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, SEQ, GRID_PROPS, fmtNum, fmtPct } from '../theme';
 import dp from '../data/dispatch.json';
 
@@ -13,7 +13,7 @@ const LABELS = {
   value: 'Value-function matching (online TD)',
 };
 
-export default function Dispatch({ dark }) {
+export default function Dispatch({ dark, onNavigate }) {
   const S = dark ? SERIES_DARK : SERIES_LIGHT;
   const pol = dp.policies;
   const greedy = pol.find((p) => p.policy === 'greedy');
@@ -51,7 +51,7 @@ export default function Dispatch({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">06 · Dispatch &amp; matching</div>
+      <div className="eyebrow">09 · Dispatch &amp; matching</div>
       <h1>Which driver should take this ride?</h1>
       <p className="lede">
         A separate, finer-grained simulator: a 14×14-cell city, {dp.meta.n_drivers}{' '}
@@ -64,6 +64,8 @@ export default function Dispatch({ dark }) {
         touch, because sharing one random stream would let each policy quietly perturb
         its own demand.
       </p>
+
+      <DeepRef stage="6 — match riders to drivers" depth="a finer 14x14-cell city with individually simulated drivers" onNavigate={onNavigate} />
 
       <Verdict
         points={[

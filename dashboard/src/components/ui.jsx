@@ -85,7 +85,8 @@ export function Table({ columns, rows, highlight }) {
         <thead>
           <tr>
             {columns.map((c) => (
-              <th key={c.key} className={c.num ? 'num' : undefined}>
+              <th key={c.key} className={c.num ? 'num' : undefined}
+                style={c.width ? { width: c.width } : undefined}>
                 {c.label}
               </th>
             ))}
@@ -93,7 +94,8 @@ export function Table({ columns, rows, highlight }) {
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className={highlight && highlight(r, i) ? 'highlight' : undefined}>
+            <tr key={r.key ?? i}
+              className={highlight && highlight(r, i) ? 'highlight' : undefined}>
               {columns.map((c) => (
                 <td key={c.key} className={c.num ? 'num' : undefined}>
                   {c.render ? c.render(r, i) : r[c.key]}
@@ -146,4 +148,27 @@ export function ChartTooltip({ active, payload, label, labelFormatter, valueForm
 
 export function Source({ children }) {
   return <div className="footnote">{children}</div>;
+}
+
+/**
+ * Sits at the top of each offline study page and says, plainly, how it relates
+ * to the live pipeline: same method, more of it.
+ */
+export function DeepRef({ stage, depth, onNavigate }) {
+  return (
+    <div className="deepref">
+      <span className="deepref-tag">Deep reference</span>
+      <span>
+        The long-form, offline version of live step <b>{stage}</b>. Same methods,
+        {' '}{depth}{' '}— more than a run you watch can fit.{' '}
+        <button className="linkish" onClick={() => onNavigate?.('live')}>
+          run this step live
+        </button>
+        {' · '}
+        <button className="linkish" onClick={() => onNavigate?.('guide')}>
+          how it fits together
+        </button>
+      </span>
+    </div>
+  );
 }

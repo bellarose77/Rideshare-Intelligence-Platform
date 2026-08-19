@@ -17,5 +17,24 @@ export default defineConfig(({ mode }) => {
       outDir: single ? 'dist-single' : 'dist',
       chunkSizeWarningLimit: 1200,
     },
+    // The live pages talk to the Python engine. In dev the two run on
+    // different ports, so /api is proxied; in a static build served by the
+    // engine itself, /api is already correct and this never applies.
+    server: {
+      proxy: {
+        '/api': {
+          target: process.env.VITE_ENGINE ?? 'http://127.0.0.1:8000',
+          changeOrigin: true,
+          // server-sent events must not be buffered by the proxy
+          configure: (proxy) => {
+            proxy.on('proxyRes', (proxyRes) => {
+              if (proxyRes.headers['content-type']?.includes('text/event-stream')) {
+                proxyRes.headers['cache-control'] = 'no-cache, no-transform';
+              }
+            });
+          },
+        },
+      },
+    },
   };
 });

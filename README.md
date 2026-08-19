@@ -3,11 +3,23 @@
 A data-science portfolio project built for a **rideshare marketplace / pricing**
 role. It is a simulated ride-hail marketplace — built on the equations Lyft has
 actually published, calibrated to elasticities from peer-reviewed studies of Lyft
-and Uber data — used as a test bed where the right answer is known, plus a React
-dashboard that reads the computed results directly.
+and Uber data — used as a test bed where the right answer is known.
 
-Nothing in the dashboard is illustrative. Every number is either produced by the
-Python in `analysis/` or quoted from a linked primary source.
+It ships in two halves:
+
+- a **live pipeline** you can run from the browser. Press a button and a Python
+  engine generates a fresh market, then works through six decisions — forecast,
+  elasticity, pricing, experiment design, dispatch — trying a ladder of
+  approaches at each one, scoring them, picking a winner and handing that winner
+  to the next step. Progress streams back as it happens. Roughly 35 seconds in
+  quick mode, 90 in full.
+- a **deep reference**: the same methods run offline at much greater length, with
+  the diagnostics that are too slow to watch, written to JSON and rendered as
+  eight study pages.
+
+Nothing in the dashboard is illustrative. Every number is either computed live by
+the engine in `server/`, precomputed by the Python in `analysis/`, or quoted from
+a linked primary source.
 
 ---
 
@@ -45,6 +57,36 @@ the wins is not a benchmark: burn-in periods made the switchback worse
 worse; and the value-function dispatch gain is an order of magnitude below the
 −13% unavailability Lyft reports in production.
 
+## The live pipeline
+
+The six stages are a dependency chain, not a portfolio of exercises:
+
+```
+generate -> forecast -> elasticity -> pricing -> experiment -> dispatch
+              |            |            |           |
+              |            |            |           +- tests the chosen policy
+              |            |            +- prices against the forecast error
+              |            |               and the chosen elasticity
+              |            +- 7 estimators graded on bias against a known truth
+              +- 8 forecasters, rolling-origin backtest, scored on MASE
+```
+
+Each stage picks its winner by a rule fixed before the run:
+
+| Stage | Ladder | Selection rule |
+|---|---|---|
+| Forecast | 8 approaches, naive → LightGBM Poisson | lowest MASE over rolling-origin folds |
+| Elasticity | 7 estimators, OLS → randomised experiment | interval must cover the truth; then bias; then experimental beats quasi-experimental beats observational |
+| Pricing | 6 policies, flat fare → PTv3 | highest total welfare (rider + driver + platform) |
+| Experiment | 5 designs, rider A/B → switchback + CUPED | ≥ 80% interval coverage first, then RMSE |
+| Dispatch | 3 matchers, greedy → learned value function | share of requests served, on an identical rider stream |
+
+The last thing the run reports is the counterfactual that matters: the same
+winning pricing policy re-run on deliberately naive inputs — a seasonal-naive
+forecast and the uncorrected OLS elasticity. On a typical quick run that costs
+about **4.5% of rides and 5.8% of welfare**, which is the upstream work measured
+rather than asserted.
+
 ## Why a simulator
 
 A causal estimator cannot be graded on real data, because the true parameter is
@@ -57,7 +99,11 @@ that a normal case study cannot:
 
 ## What is in it
 
-| # | Section | Question | Headline result |
+The dashboard's own **Guide** page explains all of this in both a plain-English
+and a technical register, with flow charts, and the **Data specification** page
+documents every column the simulator writes and every field each stage returns.
+
+| # | Deep-reference page | Question | Headline result |
 |---|---------|----------|-----------------|
 | 01 | Surge pricing engine | What should the price be right now? | Dynamic pricing beats the revenue-optimal **static** price on every axis: **+46% rides**, +5.4% bookings, +25% rider surplus. Pricing 30% below the optimum costs **45% of welfare**; 30% above costs 11% |
 | 02 | Demand forecasting | How many requests are coming, and how sure are we? | LightGBM (Poisson) at **MASE 0.597**, 37% better than seasonal naive; conformal calibration lifts 80% interval coverage from 70.5% → **80.1%** |
@@ -69,9 +115,20 @@ that a normal case study cannot:
 ## Repository layout
 
 ```
-start.bat               Windows: double-click to install deps and launch the
-                        dashboard in your browser
+start.bat               Windows: double-click to set up both halves and launch
+                        them (Python engine + dashboard)
 build.bat               Windows: produce dist/ and a single-file dist-single/
+
+server/                 the live engine
+  app.py                FastAPI: run registry, one background thread per run,
+                        server-sent events with replay, and it serves the built
+                        dashboard too
+  pipeline.py           the six stages, the ladders they run, and the selection
+                        rule for each
+  methods.py            the approach catalogue: every method's plain-English and
+                        technical explanation, and where it breaks
+  dataspec.py           the data dictionary the Data specification page renders
+  requirements.txt      pinned engine dependencies
 
 analysis/
   simulator.py          the marketplace: demand, supply, wait-time law,
@@ -92,7 +149,11 @@ analysis/
                         value learning, batch-window and fleet-size sweeps
 
 dashboard/
-  src/sections/         one file per dashboard section
+  src/sections/         one file per dashboard page, including LiveRun (the live
+                        pipeline), Guide and DataSpec
+  src/live/             the engine client: api.js, RunContext.jsx (EventSource
+                        state), StageViews.jsx (one chart set per stage)
+  src/components/       shared UI, plus PipelineFlow and SystemDiagram
   src/data/*.json       written directly by the benchmark scripts
   src/data/literature.js  the annotated bibliography
   src/theme.js          the chart palette (validated for colour-vision
@@ -101,22 +162,44 @@ dashboard/
 
 ## Running it
 
-**Windows** — double-click **`start.bat`**. It checks for Node, installs the npm
-dependencies on first run, and opens the dashboard in your browser. `build.bat`
-produces a static site and a single self-contained HTML file.
+**Windows** — double-click **`start.bat`**. On first run it creates a Python
+virtual environment and installs the engine's dependencies (a few minutes), then
+starts the engine in its own window and the dashboard in this one. Later runs
+skip straight to launching both. `build.bat` produces a static site and a single
+self-contained HTML file.
 
-**macOS / Linux**
+**macOS / Linux** — two terminals:
 
 ```bash
-cd dashboard && npm install && npm run dev
+# 1. the engine
+python -m venv .venv && source .venv/bin/activate
+pip install -r server/requirements.txt
+cd server && uvicorn app:app --port 8000
+
+# 2. the dashboard
+cd dashboard && npm install && npm run dev     # http://localhost:5173
 ```
 
+Vite proxies `/api` to port 8000, so the two halves find each other with no
+configuration. Point them somewhere else with `VITE_ENGINE`.
+
+**One process instead of two.** `npm run build` writes `dashboard/dist`, and the
+engine serves it: with only `uvicorn app:app --port 8000` running, the whole
+dashboard, live page included, is at <http://127.0.0.1:8000>.
+
+**No Python at all.** The dashboard still runs. The live page will say the engine
+is offline; every other page is precomputed and works exactly as before.
+
 ## Reproducing the numbers
+
+The live pipeline needs nothing extra — it is seeded, so the same mode and seed
+reproduce the same run. What follows regenerates the **deep-reference** JSON that
+the eight study pages read.
 
 Requires Python 3.11+ and Node 20+.
 
 ```bash
-pip install numpy pandas scipy scikit-learn lightgbm statsmodels linearmodels
+pip install -r server/requirements.txt
 
 cd analysis
 python bench_pricing.py       # ~95s
@@ -133,7 +216,8 @@ npm run build:single          # one self-contained HTML in dist-single/
 ```
 
 Every script fixes its seeds, so a clean run on the same library versions
-reproduces the published figures. Results are not bit-identical across
+reproduces the published figures. The live engine is seeded the same way: the
+run bar shows the seed it used, and re-entering it reproduces that run exactly. Results are not bit-identical across
 numpy / pandas / LightGBM upgrades. Total runtime is about eighteen minutes.
 
 ## Where the model comes from
@@ -177,9 +261,25 @@ literature section and in `dashboard/src/data/literature.js`.
   value-function state space made dispatch worse, recency weighting traded
   accuracy for lower bias, and the value-function dispatch gain is an order of
   magnitude below what Lyft reports in production.
-- The project was put through an adversarial correctness review. Three real
-  bugs were found and fixed: a fuzzy RD centred on the displayed surge level
-  rather than the rounding boundary (both sides faced the same price), 2SLS
-  standard errors formed from fitted rather than actual regressors, and a
-  dispatch comparison in which each policy drew its own demand stream. The
-  numbers here are the corrected ones.
+- The project was put through two adversarial correctness reviews, and the
+  numbers here are the corrected ones. The offline benchmarks gave up three real
+  bugs: a fuzzy RD centred on the displayed surge level rather than the rounding
+  boundary (both sides faced the same price), 2SLS standard errors formed from
+  fitted rather than actual regressors, and a dispatch comparison in which each
+  policy drew its own demand stream. The live engine gave up six more:
+  - every peak-hour elasticity cell silently fell back to the pooled estimate in
+    the default mode, because a fixed row threshold does not survive peak hours
+    being 7 of 24 on weekdays only;
+  - the geo-split designs reported standard errors computed over ~1,300
+    zone-hours when the randomisation unit is the *zone*, understating the spread
+    about twelvefold and making a hopeless design look precise;
+  - the treated and control arms of the ground-truth counterfactual desynchronised,
+    because Poisson draws consume a variable number of uniforms and so shifted
+    every structural shock drawn after them; the outcome draws now come from a
+    separate stream, which restores common random numbers;
+  - the constant-fare benchmark was grid-searched on revenue while the stage
+    selected on welfare, handicapping the baseline;
+  - the value of the weather and event features was measured against the ladder
+    winner rather than the matched ablation, overstating it by ~60%;
+  - and two selection rules quietly dropped their own eligibility requirement when
+    nothing qualified. They now say so, in red, when it happens.

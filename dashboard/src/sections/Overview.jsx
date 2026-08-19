@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Line, Area, XAxis, YAxis,
   CartesianGrid, Tooltip,
 } from 'recharts';
-import { Card, Callout, Table, Legend, ChartTooltip } from '../components/ui';
+import { Card, Callout, Table, Legend, ChartTooltip, DeepRef } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtNum } from '../theme';
 import pricing from '../data/pricing.json';
 
@@ -73,7 +73,7 @@ export default function Overview({ onNavigate, dark }) {
 
   return (
     <>
-      <div className="eyebrow">01 · The simulated market</div>
+      <div className="eyebrow">04 · The simulated market</div>
       <h1>A ride-hail marketplace, rebuilt from the published record</h1>
       <p className="lede">
         Six city zones, 150 simulated days, 21,600 region-hours of riders, drivers,
@@ -81,6 +81,8 @@ export default function Overview({ onNavigate, dark }) {
         calibrated to elasticities from peer-reviewed studies of Lyft and Uber data,
         and then used as a test bed where the right answer is known.
       </p>
+
+      <DeepRef stage="1 — generate the market" depth="150 simulated days instead of 60" onNavigate={onNavigate} />
       <p>
         This page describes the market itself: what arrives, what riders wait, and how
         the six zones differ. Everything on the following pages is computed from it. The

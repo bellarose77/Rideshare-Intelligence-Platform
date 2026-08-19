@@ -209,12 +209,16 @@ def simulate(
     eta_target: float = 4.5,
     static_mult: float = 1.0,
     price_scale: float = 1.0,
+    forecast_noise: float = 0.13,
     round_surge: float = 0.0,
     split_frac: float = 0.0,
     split_eta_target: float | None = None,
+    split_price_scale: float | None = None,
     treatment_mask: np.ndarray | None = None,
     treatment_policy: str | None = None,
     treatment_eta_target: float | None = None,
+    treatment_price_scale: float | None = None,
+    couple_noise: bool = False,
     return_frame: bool = True,
 ) -> pd.DataFrame:
     """Run the marketplace forward hour by hour.
@@ -231,6 +235,15 @@ def simulate(
     if params:
         p.update(params)
     rng = np.random.default_rng(seed)
+    # Poisson draws consume a variable number of uniforms per element, so once
+    # two runs at the same seed diverge in price they also diverge in every
+    # STRUCTURAL shock drawn afterwards - rain, events, the supply innovation,
+    # the forecast error. That destroys common random numbers exactly when they
+    # matter most: comparing a treated arm with its control. Pulling the
+    # outcome draws from a separate stream keeps the structural path identical
+    # across arms. Off by default so the offline benchmarks in analysis/ keep
+    # reproducing the figures already published from them.
+    out_rng = np.random.default_rng(seed + 1_000_003) if couple_noise else rng
 
     n_hours = n_days * 24
     if demand is None:
@@ -292,7 +305,10 @@ def simulate(
         # Predicted "available" drivers if nothing is busy yet; the pricing
         # engine only observes forecasted demand + current online supply,
         # exactly as a production surge engine would.
-        lam_hat = lam * np.exp(rng.normal(0, 0.13, n_r))   # forecast error
+        # The pricing engine only ever sees a FORECAST of demand. Its accuracy
+        # is a parameter, so a better forecaster upstream can be made to pay
+        # off downstream rather than being assumed to.
+        lam_hat = lam * np.exp(rng.normal(0, forecast_noise, n_r))
         # The pricing engine acts on its BELIEF about elasticity, which need
         # not equal the truth. `engine_beta_peak` / `engine_beta_offpeak` let
         # a caller feed in estimates from the causal-inference benchmark and
@@ -344,6 +360,11 @@ def simulate(
         else:
             mult = mult_raw
         price = p["ref_price"] * mult * price_scale
+        if treatment_price_scale is not None:
+            # A fare-level treatment. Unlike a service-target change this is
+            # something EVERY pricing policy responds to, so the experiment
+            # stage can test whichever policy won the previous stage.
+            price = np.where(assigned > 0, price * treatment_price_scale, price)
 
         # --- rider-level (user-split) experiment ---------------------------
         # A fraction `split_frac` of REQUESTS in every region-hour is priced
@@ -351,7 +372,9 @@ def simulate(
         # arms draw on the SAME driver pool, which is exactly the condition
         # under which user-level randomisation breaks in a marketplace.
         price_t = None
-        if split_frac > 0 and split_eta_target is not None:
+        if split_frac > 0 and split_price_scale is not None:
+            price_t = price * split_price_scale
+        elif split_frac > 0 and split_eta_target is not None:
             mult_t = _choose_multiplier(
                 policy, lam_hat, online, areas, p_eng, surge_cap, surge_floor,
                 split_eta_target, static_mult)
@@ -390,9 +413,9 @@ def simulate(
         cap = wgc_throughput(online, eta, p)
         rides = np.minimum(want, cap)
         ration = np.where(want > 1e-9, rides / np.maximum(want, 1e-9), 0.0)
-        rides_c = rng.poisson(np.maximum(want_c * ration, 0)).astype(float)
-        rides_t = rng.poisson(np.maximum(want_t * ration, 0)).astype(float)
-        rides = rng.poisson(np.maximum(rides, 0)).astype(float)   # arrival noise
+        rides_c = out_rng.poisson(np.maximum(want_c * ration, 0)).astype(float)
+        rides_t = out_rng.poisson(np.maximum(want_t * ration, 0)).astype(float)
+        rides = out_rng.poisson(np.maximum(rides, 0)).astype(float)   # arrival noise
         if price_t is not None:
             rides = rides_c + rides_t
 

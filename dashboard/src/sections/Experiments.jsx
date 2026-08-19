@@ -3,11 +3,11 @@ import {
   ResponsiveContainer, BarChart, Bar, ComposedChart, Line, Area, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, Cell, ErrorBar,
 } from 'recharts';
-import { Card, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
+import { Card, Callout, Table, Legend, Verdict, ChartTooltip, DeepRef } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtPct } from '../theme';
 import ex from '../data/experiment.json';
 
-export default function Experiments({ dark }) {
+export default function Experiments({ dark, onNavigate }) {
   const S = dark ? SERIES_DARK : SERIES_LIGHT;
   const truth = ex.truth.rides;
   const D = ex.designs;
@@ -63,7 +63,7 @@ export default function Experiments({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">05 · Experiment design</div>
+      <div className="eyebrow">08 · Experiment design</div>
       <h1>How do we measure a pricing change without fooling ourselves?</h1>
       <p className="lede">
         The treatment is a real decision: tighten PTv2's service target from a
@@ -72,6 +72,8 @@ export default function Experiments({ dark }) {
         entirely on control and entirely on treatment. That global effect is the answer
         every design below is graded against.
       </p>
+
+      <DeepRef stage="5 — design the experiment" depth="200 randomisation draws per design instead of five, and a service-target treatment rather than the live page&apos;s fare change" onNavigate={onNavigate} />
 
       <Verdict
         points={[

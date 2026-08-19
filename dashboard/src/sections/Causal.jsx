@@ -3,11 +3,11 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ReferenceLine, Cell, ScatterChart, Scatter, ErrorBar, ZAxis, LabelList,
 } from 'recharts';
-import { Card, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
+import { Card, Callout, Table, Legend, Verdict, ChartTooltip, DeepRef } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtNum } from '../theme';
 import el from '../data/elasticity.json';
 
-export default function Causal({ dark }) {
+export default function Causal({ dark, onNavigate }) {
   const S = dark ? SERIES_DARK : SERIES_LIGHT;
   const truth = el.truth.structural;
   const gold = el.estimators.find((e) => e.family === 'experimental');
@@ -42,7 +42,7 @@ export default function Causal({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">04 · Price elasticity &amp; causal inference</div>
+      <div className="eyebrow">07 · Price elasticity &amp; causal inference</div>
       <h1>How much does demand actually respond to price?</h1>
       <p className="lede">
         The elasticity is the single parameter a PrimeTime-style controller cannot run
@@ -51,6 +51,8 @@ export default function Causal({ dark }) {
         raises the price precisely when demand is high. Eight estimators, one known
         ground truth, and a couple of uncomfortable surprises.
       </p>
+
+      <DeepRef stage="3 — estimate price elasticity" depth="eight estimators over 260 days, with the full diagnostic set" onNavigate={onNavigate} />
 
       <Verdict
         points={[

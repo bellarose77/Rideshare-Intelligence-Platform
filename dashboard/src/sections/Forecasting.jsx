@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Line, Area, Bar, BarChart, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, Cell,
 } from 'recharts';
-import { Card, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
+import { Card, Callout, Table, Legend, Verdict, ChartTooltip, DeepRef } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtNum, fmtPct } from '../theme';
 import forecast from '../data/forecast.json';
 
@@ -22,7 +22,7 @@ const CURVE_MODELS = [
 // palette validator and clears every adjacent-pair gate in both modes.
 const CURVE_SLOTS = [1, 6, 2, 0, 7];
 
-export default function Forecasting({ dark }) {
+export default function Forecasting({ dark, onNavigate }) {
   const S = dark ? SERIES_DARK : SERIES_LIGHT;
   const h = forecast.headline;
   const best = h[0];
@@ -41,7 +41,7 @@ export default function Forecasting({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">03 · Demand forecasting</div>
+      <div className="eyebrow">06 · Demand forecasting</div>
       <h1>How many requests are coming, and how sure are we?</h1>
       <p className="lede">
         A surge controller is only as good as the demand forecast it prices against.
@@ -50,6 +50,8 @@ export default function Forecasting({ dark }) {
         of six-zone hourly demand — scored on MASE against a seasonal-naive baseline,
         then extended to prediction intervals that are calibrated rather than hoped for.
       </p>
+
+      <DeepRef stage="2 — forecast demand" depth="nine models across six horizons and four folds over 400 days" onNavigate={onNavigate} />
 
       <Verdict
         points={[
