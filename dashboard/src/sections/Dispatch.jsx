@@ -117,10 +117,9 @@ export default function Dispatch({ dark }) {
           tone="var(--good)"
         />
         <Tile
-          label="Unavailability vs. bipartite"
-          value={`${((val.abandon_rate / hung.abandon_rate - 1) * 100).toFixed(1)}%`}
-          note="riders who gave up before a match"
-          tone="var(--good)"
+          label="Requests over the run"
+          value={fmtNum(greedy.requests)}
+          note={`${dp.meta.n_days} days, identical stream for all three policies`}
         />
       </Tiles>
 

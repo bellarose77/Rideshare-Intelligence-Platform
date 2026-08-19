@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Line, Area, Bar, BarChart, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, Cell,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
+import { Card, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtNum, fmtPct } from '../theme';
 import forecast from '../data/forecast.json';
 
@@ -80,31 +80,6 @@ export default function Forecasting({ dark }) {
       </Callout>
 
       <h2>One hour ahead</h2>
-      <Tiles cols={4}>
-        <Tile
-          label="Best model"
-          value={best.mase.toFixed(3)}
-          note={`MASE · ${best.model}`}
-        />
-        <Tile
-          label="Improvement over seasonal naive"
-          value={`−${((1 - best.mase / snaive.mase) * 100).toFixed(0)}%`}
-          note={`MASE ${snaive.mase.toFixed(3)} → ${best.mase.toFixed(3)}`}
-          tone="var(--good)"
-        />
-        <Tile
-          label="Weighted absolute % error"
-          value={fmtPct(best.wape, 2)}
-          note={`MAE ${best.mae.toFixed(1)} rides on a mean of ${q.mean_actual.toFixed(0)}`}
-        />
-        <Tile
-          label="80% interval coverage"
-          value={fmtPct(q.coverage_80_conformal, 1)}
-          note={`up from ${fmtPct(q.coverage_80, 1)} before conformal calibration`}
-          tone="var(--good)"
-        />
-      </Tiles>
-
       <Card
         title="Model leaderboard, 1-hour horizon"
         sub="Averaged over four rolling-origin folds. MASE is MAE divided by the in-sample MAE of the seasonal-naive benchmark, so 1.0 means 'no better than repeating last week'."

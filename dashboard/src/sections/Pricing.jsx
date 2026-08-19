@@ -158,15 +158,14 @@ export default function Pricing({ dark }) {
           note="revenue-maximising constant multiplier"
         />
         <Tile
-          label="PTv1 rides vs. best static"
-          value={`+${((ptv1.rides / stat.rides - 1) * 100).toFixed(0)}%`}
-          note={`and +${((ptv1.gross_bookings / stat.gross_bookings - 1) * 100).toFixed(1)}% bookings`}
-          tone="var(--good)"
+          label="Hours PTv2 actually surges"
+          value={fmtPct(ptv2.pct_hours_surged, 0)}
+          note={`p95 multiplier ${ptv2.p95_multiplier.toFixed(2)}×`}
         />
         <Tile
-          label="Wait time, no surge → PTv2"
-          value={`${flat.avg_eta.toFixed(1)} → ${ptv2.avg_eta.toFixed(1)} min`}
-          note={`P95 ${flat.p95_eta.toFixed(0)} → ${ptv2.p95_eta.toFixed(1)} min`}
+          label="P95 wait, no surge → PTv2"
+          value={`${flat.p95_eta.toFixed(0)} → ${ptv2.p95_eta.toFixed(1)} min`}
+          note="the tail is where riders abandon"
           tone="var(--good)"
         />
         <Tile

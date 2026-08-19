@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, ComposedChart, Line, Area, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, Cell, ErrorBar,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
+import { Card, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtPct } from '../theme';
 import ex from '../data/experiment.json';
 
@@ -82,6 +82,10 @@ export default function Experiments({ dark }) {
             label: 'what a 1-hour switchback reports', tone: 'var(--good)' },
           { value: fmtPct(cuped.variance_reduction_vs_base, 0),
             label: 'variance removed by CUPED', tone: 'var(--good)' },
+          { value: `+${(ex.truth.gross_bookings * 100).toFixed(2)}%`,
+            label: 'true effect on bookings — the trade being made' },
+          { value: `${ex.truth.eta_minutes.toFixed(2)} min`,
+            label: 'true effect on wait time — what it was for' },
         ]}
       >
         <strong>Randomise on time, not on riders or on geography.</strong> A rider-level
@@ -91,30 +95,6 @@ export default function Experiments({ dark }) {
         time. Switchbacks work, and CUPED makes them{' '}
         {(sb6.mde_80 / cuped.mde_80).toFixed(1)}× more sensitive.
       </Verdict>
-
-      <Tiles cols={4}>
-        <Tile
-          label="True effect on rides"
-          value={`${(truth * 100).toFixed(2)}%`}
-          note={`± ${(ex.truth.rides_sd * 100).toFixed(2)}pp across 4 market seeds`}
-        />
-        <Tile
-          label="True effect on bookings"
-          value={`+${(ex.truth.gross_bookings * 100).toFixed(2)}%`}
-          note="the trade the treatment is making"
-        />
-        <Tile
-          label="True effect on wait time"
-          value={`${ex.truth.eta_minutes.toFixed(2)} min`}
-          note="what the treatment was for"
-        />
-        <Tile
-          label="Rider-level A/B says"
-          value={`${(user.mean_estimate * 100).toFixed(2)}%`}
-          note={`${(user.mean_estimate / truth).toFixed(1)}× the truth, 95% CI covers it ${fmtPct(user.coverage_95, 0)} of the time`}
-          tone="var(--bad)"
-        />
-      </Tiles>
 
       <Callout>
         <strong>Why rider-level randomisation cannot work here.</strong> Both arms draw

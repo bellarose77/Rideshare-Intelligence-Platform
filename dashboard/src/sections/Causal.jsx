@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ReferenceLine, Cell, ScatterChart, Scatter, ErrorBar, ZAxis, LabelList,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
+import { Card, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtNum } from '../theme';
 import el from '../data/elasticity.json';
 
@@ -54,6 +54,8 @@ export default function Causal({ dark }) {
 
       <Verdict
         points={[
+          { value: truth.toFixed(3),
+            label: 'the true elasticity, known by construction' },
           { value: `${naive.bias_pct >= 0 ? '+' : ''}${naive.bias_pct.toFixed(0)}%`,
             label: 'bias, naive OLS', tone: 'var(--bad)' },
           { value: `${supplyBad.bias_pct >= 0 ? '+' : ''}${supplyBad.bias_pct.toFixed(0)}%`,
@@ -91,28 +93,6 @@ export default function Causal({ dark }) {
       </Callout>
 
       <h2>Eight estimators, one answer</h2>
-      <Tiles cols={4}>
-        <Tile label="Ground truth" value={truth.toFixed(3)} note="observation-weighted mean elasticity" />
-        <Tile
-          label="Naive OLS"
-          value={naive.estimate.toFixed(3)}
-          note={`${naive.bias_pct >= 0 ? '+' : ''}${naive.bias_pct.toFixed(1)}% bias · CI excludes truth`}
-          tone="var(--bad)"
-        />
-        <Tile
-          label="Textbook supply-shifter IV"
-          value={supplyBad.estimate.toFixed(3)}
-          note={`${supplyBad.bias_pct >= 0 ? '+' : ''}${supplyBad.bias_pct.toFixed(0)}% bias · exclusion restriction fails`}
-          tone="var(--bad)"
-        />
-        <Tile
-          label="Randomised price experiment"
-          value={gold.estimate.toFixed(3)}
-          note={`${gold.bias_pct >= 0 ? '+' : ''}${gold.bias_pct.toFixed(2)}% bias · first-stage F ≈ ${fmtNum(gold.first_stage_f)}`}
-          tone="var(--good)"
-        />
-      </Tiles>
-
       <Card
         title="Estimate with 95% confidence interval, against the true value"
         sub="Standard errors clustered by day throughout (2SLS via linearmodels, so the second stage uses the actual regressor rather than its fitted values). The dashed line is ground truth; an interval that does not cross it is an estimator that would have been confidently wrong."
