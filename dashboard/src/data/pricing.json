@@ -1,0 +1,2155 @@
+{
+ "summary": [
+  {
+   "policy": "No surge (1.00x)",
+   "rides": 2275860.0,
+   "gross_bookings": 39827550.0,
+   "platform_revenue": 5575857.000000001,
+   "avg_price": 17.5,
+   "avg_multiplier": 1.0,
+   "p95_multiplier": 1.0,
+   "pct_hours_surged": 0.0,
+   "avg_eta": 8.051585491246666,
+   "p95_eta": 30.0,
+   "unavailability": 0.014171526470156908,
+   "p95_unavailability": 0.09538238832796574,
+   "utilization": 0.7241419627732025,
+   "conversion": 0.6475085877959607,
+   "driver_earnings_hr": 31.624755874026015,
+   "driver_hours": 1019802.100959024,
+   "rider_surplus": 52392054.41970768,
+   "driver_surplus": 9776442.576983422,
+   "total_welfare": 67744353.99669111
+  },
+  {
+   "policy": "Best static (1.65x)",
+   "rides": 1770014.0,
+   "gross_bookings": 51109154.25,
+   "platform_revenue": 7155281.595000001,
+   "avg_price": 28.875,
+   "avg_multiplier": 1.65,
+   "p95_multiplier": 1.65,
+   "pct_hours_surged": 1.0,
+   "avg_eta": 2.353171208571113,
+   "p95_eta": 4.678726205626463,
+   "unavailability": 5.5882258377095325e-05,
+   "p95_unavailability": 0.0,
+   "utilization": 0.39468724904651803,
+   "conversion": 0.456025760139951,
+   "driver_earnings_hr": 36.77662677218928,
+   "driver_hours": 1181678.667863072,
+   "rider_surplus": 54899269.10481251,
+   "driver_surplus": 15593584.626286276,
+   "total_welfare": 77648135.32609878
+  },
+  {
+   "policy": "PTv0 - M/M/c utilisation",
+   "rides": 2414395.0,
+   "gross_bookings": 53176146.611084595,
+   "platform_revenue": 7444660.525551844,
+   "avg_price": 22.024625883952126,
+   "avg_multiplier": 1.257407870425549,
+   "p95_multiplier": 2.156486411543947,
+   "pct_hours_surged": 0.4486574074074074,
+   "avg_eta": 2.3732578405567533,
+   "p95_eta": 4.768706059886593,
+   "unavailability": 5.858126834704601e-07,
+   "p95_unavailability": 0.0,
+   "utilization": 0.5171848344244084,
+   "conversion": 0.6800631622399772,
+   "driver_earnings_hr": 37.448574993857555,
+   "driver_hours": 1205586.9471290195,
+   "rider_surplus": 66922527.02549907,
+   "driver_surplus": 16797399.354436286,
+   "total_welfare": 91164586.9054872
+  },
+  {
+   "policy": "PTv1 - conversion inversion",
+   "rides": 2683824.0,
+   "gross_bookings": 52674679.56123536,
+   "platform_revenue": 7374455.138572951,
+   "avg_price": 19.62672647730826,
+   "avg_multiplier": 1.1068925796990092,
+   "p95_multiplier": 1.5921673136663197,
+   "pct_hours_surged": 0.29768518518518516,
+   "avg_eta": 2.9214613113859222,
+   "p95_eta": 6.666909818063383,
+   "unavailability": 3.7320117441504325e-05,
+   "p95_unavailability": 0.0,
+   "utilization": 0.6021971804918542,
+   "conversion": 0.7267333485460097,
+   "driver_earnings_hr": 37.18490167900068,
+   "driver_hours": 1198449.0823212494,
+   "rider_surplus": 70965058.40391652,
+   "driver_surplus": 16537446.446952421,
+   "total_welfare": 94876959.98944189
+  },
+  {
+   "policy": "PTv2 - ETA targeting",
+   "rides": 2650943.0,
+   "gross_bookings": 50617679.42486291,
+   "platform_revenue": 7086475.119480807,
+   "avg_price": 19.094216444813377,
+   "avg_multiplier": 1.1336602089143377,
+   "p95_multiplier": 1.7447829275754976,
+   "pct_hours_surged": 0.2852777777777778,
+   "avg_eta": 3.195080564801982,
+   "p95_eta": 7.625936570539219,
+   "unavailability": 0.0004127627837527815,
+   "p95_unavailability": 0.0,
+   "utilization": 0.606959732018028,
+   "conversion": 0.7145961827151235,
+   "driver_earnings_hr": 36.64508039637639,
+   "driver_hours": 1172264.7474218695,
+   "rider_surplus": 67774029.16828646,
+   "driver_surplus": 15396850.367257226,
+   "total_welfare": 90257354.65502448
+  },
+  {
+   "policy": "PTv3 - network constrained",
+   "rides": 2679140.0,
+   "gross_bookings": 50937722.36243142,
+   "platform_revenue": 7131281.1307403995,
+   "avg_price": 19.01271391656704,
+   "avg_multiplier": 1.0828827997917907,
+   "p95_multiplier": 1.5078971308269618,
+   "pct_hours_surged": 0.23569444444444446,
+   "avg_eta": 3.3838728553735,
+   "p95_eta": 8.72203065827568,
+   "unavailability": 0.0003163748146497162,
+   "p95_unavailability": 0.0,
+   "utilization": 0.6279912454139953,
+   "conversion": 0.7260784160887784,
+   "driver_earnings_hr": 36.64258467359758,
+   "driver_hours": 1176003.3253954786,
+   "rider_surplus": 68609944.94951202,
+   "driver_surplus": 15582361.42219954,
+   "total_welfare": 91323587.50245196
+  }
+ ],
+ "eta_frontier": [
+  {
+   "eta_target": 2.5,
+   "rides": 1005854.0,
+   "gross_bookings": 20757432.216982,
+   "rider_surplus": 26766949.9423639,
+   "avg_eta": 2.43129310832463,
+   "p95_eta": 4.248000106209229,
+   "avg_multiplier": 1.4731394328650549,
+   "unavailability": 0.00012130020510340764,
+   "driver_earnings_hr": 37.0174129777383,
+   "total_welfare": 36095841.42066127
+  },
+  {
+   "eta_target": 3.0,
+   "rides": 1029242.0,
+   "gross_bookings": 20592159.161295958,
+   "rider_surplus": 27014846.97415628,
+   "avg_eta": 2.630484614304297,
+   "p95_eta": 4.6561243609821625,
+   "avg_multiplier": 1.3639344613651663,
+   "unavailability": 0.00018327013413651106,
+   "driver_earnings_hr": 36.91072570888601,
+   "total_welfare": 36225431.13138034
+  },
+  {
+   "eta_target": 3.5,
+   "rides": 1044150.0,
+   "gross_bookings": 20432684.007862825,
+   "rider_surplus": 27120774.651029073,
+   "avg_eta": 2.8308358117729027,
+   "p95_eta": 5.328194592801428,
+   "avg_multiplier": 1.2688108436535097,
+   "unavailability": 0.0002139228652714239,
+   "driver_earnings_hr": 36.83205148787323,
+   "total_welfare": 36247069.75166585
+  },
+  {
+   "eta_target": 4.0,
+   "rides": 1052006.0,
+   "gross_bookings": 20260046.73852919,
+   "rider_surplus": 27074337.912721097,
+   "avg_eta": 3.016656782128293,
+   "p95_eta": 6.397807773126895,
+   "avg_multiplier": 1.1853298023535348,
+   "unavailability": 0.00029422086785311255,
+   "driver_earnings_hr": 36.688908669396355,
+   "total_welfare": 36072509.81174634
+  },
+  {
+   "eta_target": 4.5,
+   "rides": 1051952.0,
+   "gross_bookings": 20058646.98916726,
+   "rider_surplus": 26856045.461531244,
+   "avg_eta": 3.1934731220355395,
+   "p95_eta": 7.640585845137833,
+   "avg_multiplier": 1.1339214619963538,
+   "unavailability": 0.00040311248481589426,
+   "driver_earnings_hr": 36.53662382763858,
+   "total_welfare": 35715299.53706986
+  },
+  {
+   "eta_target": 5.5,
+   "rides": 1053798.0,
+   "gross_bookings": 19875453.77240187,
+   "rider_surplus": 26691041.569267973,
+   "avg_eta": 3.4555100655071316,
+   "p95_eta": 8.889804655908007,
+   "avg_multiplier": 1.0900898583904208,
+   "unavailability": 0.00046100960477768867,
+   "driver_earnings_hr": 36.265735987446206,
+   "total_welfare": 35418564.898372024
+  },
+  {
+   "eta_target": 6.5,
+   "rides": 1049729.0,
+   "gross_bookings": 19698906.35670025,
+   "rider_surplus": 26398711.396567613,
+   "avg_eta": 3.6623049440423925,
+   "p95_eta": 9.730116464927542,
+   "avg_multiplier": 1.0731965196845459,
+   "unavailability": 0.0005731487885653351,
+   "driver_earnings_hr": 36.12553428097057,
+   "total_welfare": 35005521.78461047
+  },
+  {
+   "eta_target": 8.0,
+   "rides": 1040039.0,
+   "gross_bookings": 19421338.64742098,
+   "rider_surplus": 25939106.4363974,
+   "avg_eta": 3.92179187806226,
+   "p95_eta": 10.661382593451256,
+   "avg_multiplier": 1.0656451771143474,
+   "unavailability": 0.0007361815036911532,
+   "driver_earnings_hr": 35.870723254574706,
+   "total_welfare": 34369135.14686263
+  },
+  {
+   "eta_target": 10.0,
+   "rides": 1032235.0,
+   "gross_bookings": 19147163.01259426,
+   "rider_surplus": 25493775.80777607,
+   "avg_eta": 4.195885092932023,
+   "p95_eta": 11.91842247058385,
+   "avg_multiplier": 1.0593121248589001,
+   "unavailability": 0.0009792999774575325,
+   "driver_earnings_hr": 35.55973206928051,
+   "total_welfare": 33737725.10580832
+  }
+ ],
+ "static_curve": [
+  {
+   "multiplier": 1.0,
+   "rides": 2275860.0,
+   "gross_bookings": 39827550.0,
+   "total_welfare": 67744353.99669111,
+   "avg_eta": 8.051585491246666,
+   "unavailability": 0.014171526470156908
+  },
+  {
+   "multiplier": 1.05,
+   "rides": 2314217.0,
+   "gross_bookings": 42523737.375,
+   "total_welfare": 72764451.89783123,
+   "avg_eta": 6.614910851432303,
+   "unavailability": 0.009205932865881734
+  },
+  {
+   "multiplier": 1.1,
+   "rides": 2319148.0,
+   "gross_bookings": 44643599.0,
+   "total_welfare": 76444157.30348411,
+   "avg_eta": 5.585051769125627,
+   "unavailability": 0.006107234066464725
+  },
+  {
+   "multiplier": 1.15,
+   "rides": 2312446.0,
+   "gross_bookings": 46537975.75,
+   "total_welfare": 79566863.80141567,
+   "avg_eta": 4.690845645615462,
+   "unavailability": 0.0038735833572396765
+  },
+  {
+   "multiplier": 1.2,
+   "rides": 2281991.0,
+   "gross_bookings": 47921811.0,
+   "total_welfare": 81528923.42631437,
+   "avg_eta": 4.094789826538521,
+   "unavailability": 0.002611799076411586
+  },
+  {
+   "multiplier": 1.25,
+   "rides": 2233689.0,
+   "gross_bookings": 48861946.875,
+   "total_welfare": 82419898.73112823,
+   "avg_eta": 3.6971226875228953,
+   "unavailability": 0.0017252563247221076
+  },
+  {
+   "multiplier": 1.3,
+   "rides": 2186507.0,
+   "gross_bookings": 49743034.25,
+   "total_welfare": 83144859.85743447,
+   "avg_eta": 3.327116568857672,
+   "unavailability": 0.0011581267498659766
+  },
+  {
+   "multiplier": 1.35,
+   "rides": 2124339.0,
+   "gross_bookings": 50187508.875,
+   "total_welfare": 82881381.74443762,
+   "avg_eta": 3.077176684613306,
+   "unavailability": 0.0007935063264583667
+  },
+  {
+   "multiplier": 1.4,
+   "rides": 2067128.0,
+   "gross_bookings": 50644636.0,
+   "total_welfare": 82674333.64838243,
+   "avg_eta": 2.8753832032911117,
+   "unavailability": 0.000511933496100886
+  },
+  {
+   "multiplier": 1.45,
+   "rides": 2005026.0,
+   "gross_bookings": 50877534.75,
+   "total_welfare": 81945254.78467476,
+   "avg_eta": 2.725598889969793,
+   "unavailability": 0.000339220150590934
+  },
+  {
+   "multiplier": 1.5,
+   "rides": 1942310.0,
+   "gross_bookings": 50985637.5,
+   "total_welfare": 80942930.51190007,
+   "avg_eta": 2.60365369710087,
+   "unavailability": 0.00020678290634499347
+  },
+  {
+   "multiplier": 1.55,
+   "rides": 1882868.0,
+   "gross_bookings": 51072794.5,
+   "total_welfare": 79936074.52687785,
+   "avg_eta": 2.518029133323293,
+   "unavailability": 0.0001305650170726147
+  },
+  {
+   "multiplier": 1.6,
+   "rides": 1824853.0,
+   "gross_bookings": 51095884.0,
+   "total_welfare": 78810481.18261902,
+   "avg_eta": 2.419646412358055,
+   "unavailability": 8.984390913472188e-05
+  },
+  {
+   "multiplier": 1.65,
+   "rides": 1770014.0,
+   "gross_bookings": 51109154.25,
+   "total_welfare": 77648135.32609878,
+   "avg_eta": 2.353171208571113,
+   "unavailability": 5.5882258377095325e-05
+  },
+  {
+   "multiplier": 1.7,
+   "rides": 1717112.0,
+   "gross_bookings": 51084082.0,
+   "total_welfare": 76471500.92004514,
+   "avg_eta": 2.2944500540356576,
+   "unavailability": 3.981444470167776e-05
+  },
+  {
+   "multiplier": 1.75,
+   "rides": 1662361.0,
+   "gross_bookings": 50909805.625,
+   "total_welfare": 75035296.01416041,
+   "avg_eta": 2.2619698943945035,
+   "unavailability": 2.6322966159791084e-05
+  },
+  {
+   "multiplier": 1.8,
+   "rides": 1614336.0,
+   "gross_bookings": 50851584.0,
+   "total_welfare": 73831009.46837927,
+   "avg_eta": 2.2149673985181693,
+   "unavailability": 1.5834749917782726e-05
+  },
+  {
+   "multiplier": 1.85,
+   "rides": 1568889.0,
+   "gross_bookings": 50792781.375,
+   "total_welfare": 72642078.97088052,
+   "avg_eta": 2.174887978224664,
+   "unavailability": 1.032701341818271e-05
+  },
+  {
+   "multiplier": 1.9,
+   "rides": 1520877.0,
+   "gross_bookings": 50569160.25,
+   "total_welfare": 71149548.53271253,
+   "avg_eta": 2.1608938510353433,
+   "unavailability": 1.266740381553292e-05
+  },
+  {
+   "multiplier": 1.95,
+   "rides": 1478125.0,
+   "gross_bookings": 50441015.625,
+   "total_welfare": 69897055.48391582,
+   "avg_eta": 2.1408025851022696,
+   "unavailability": 7.392934222946918e-06
+  },
+  {
+   "multiplier": 2.0,
+   "rides": 1436208.0,
+   "gross_bookings": 50267280.0,
+   "total_welfare": 68551143.5427565,
+   "avg_eta": 2.128503744760172,
+   "unavailability": 6.274222128777407e-06
+  }
+ ],
+ "best_static_revenue": {
+  "multiplier": 1.65,
+  "rides": 1770014.0,
+  "gross_bookings": 51109154.25,
+  "total_welfare": 77648135.32609878,
+  "avg_eta": 2.353171208571113,
+  "unavailability": 5.5882258377095325e-05
+ },
+ "best_static_welfare": {
+  "multiplier": 1.3,
+  "rides": 2186507.0,
+  "gross_bookings": 49743034.25,
+  "total_welfare": 83144859.85743447,
+  "avg_eta": 3.327116568857672,
+  "unavailability": 0.0011581267498659766
+ },
+ "hourly_profile": [
+  {
+   "hod": 0,
+   "demand": 161.09504140845834,
+   "flat_eta": 9.870005117600261,
+   "ptv2_eta": 2.7929185572153257,
+   "flat_rides": 99.47888888888889,
+   "ptv2_rides": 123.22888888888889,
+   "ptv2_multiplier": 1.0643175174872492,
+   "flat_unavail": 0.012326934412690092,
+   "ptv2_unavail": 0.00013948416001139112
+  },
+  {
+   "hod": 1,
+   "demand": 46.88653591439881,
+   "flat_eta": 3.236485297758319,
+   "ptv2_eta": 2.0725239557763255,
+   "flat_rides": 37.57111111111111,
+   "ptv2_rides": 38.82333333333333,
+   "ptv2_multiplier": 1.0092810478266436,
+   "flat_unavail": 9.849257609265881e-05,
+   "ptv2_unavail": 0.0
+  },
+  {
+   "hod": 2,
+   "demand": 48.899947448889044,
+   "flat_eta": 3.3100182005135412,
+   "ptv2_eta": 2.1618020544110146,
+   "flat_rides": 39.086666666666666,
+   "ptv2_rides": 40.16555555555556,
+   "ptv2_multiplier": 1.0536506231273097,
+   "flat_unavail": 9.759126136208396e-05,
+   "ptv2_unavail": 0.0
+  },
+  {
+   "hod": 3,
+   "demand": 51.7311735078614,
+   "flat_eta": 3.273681354969851,
+   "ptv2_eta": 2.2652678512914144,
+   "flat_rides": 41.48111111111111,
+   "ptv2_rides": 41.51555555555556,
+   "ptv2_multiplier": 1.1140183094491216,
+   "flat_unavail": 8.959170882011597e-05,
+   "ptv2_unavail": 0.0
+  },
+  {
+   "hod": 4,
+   "demand": 57.435901949122076,
+   "flat_eta": 3.230846304522448,
+   "ptv2_eta": 2.393681024375923,
+   "flat_rides": 46.16,
+   "ptv2_rides": 44.958888888888886,
+   "ptv2_multiplier": 1.1603690665670956,
+   "flat_unavail": 6.990728336123108e-05,
+   "ptv2_unavail": 0.0
+  },
+  {
+   "hod": 5,
+   "demand": 74.8675165321719,
+   "flat_eta": 3.624102748548706,
+   "ptv2_eta": 2.6263925879875214,
+   "flat_rides": 58.60666666666667,
+   "ptv2_rides": 57.663333333333334,
+   "ptv2_multiplier": 1.1990989365384892,
+   "flat_unavail": 0.0002131570344194812,
+   "ptv2_unavail": 0.0
+  },
+  {
+   "hod": 6,
+   "demand": 123.22149758657353,
+   "flat_eta": 7.1827811973013524,
+   "ptv2_eta": 3.8569754125181297,
+   "flat_rides": 77.99,
+   "ptv2_rides": 80.64111111111112,
+   "ptv2_multiplier": 1.2875429030296366,
+   "flat_unavail": 0.003392799556962622,
+   "ptv2_unavail": 0.00016927400518234703
+  },
+  {
+   "hod": 7,
+   "demand": 201.91157749929613,
+   "flat_eta": 12.800202579622056,
+   "ptv2_eta": 4.919323425478898,
+   "flat_rides": 82.9088888888889,
+   "ptv2_rides": 98.44222222222223,
+   "ptv2_multiplier": 1.4759670878233337,
+   "flat_unavail": 0.03377489452547777,
+   "ptv2_unavail": 0.0012643090659500704
+  },
+  {
+   "hod": 8,
+   "demand": 252.3770082579692,
+   "flat_eta": 13.976363438159611,
+   "ptv2_eta": 4.997591438312029,
+   "flat_rides": 94.0,
+   "ptv2_rides": 126.16333333333333,
+   "ptv2_multiplier": 1.4114880986637586,
+   "flat_unavail": 0.050238701683955216,
+   "ptv2_unavail": 0.0018798657727012742
+  },
+  {
+   "hod": 9,
+   "demand": 230.05946971924317,
+   "flat_eta": 12.08363622919151,
+   "ptv2_eta": 3.8483630447441572,
+   "flat_rides": 105.91777777777777,
+   "ptv2_rides": 155.49444444444444,
+   "ptv2_multiplier": 1.1490533350703394,
+   "flat_unavail": 0.030425504232806818,
+   "ptv2_unavail": 0.0003787485704755236
+  },
+  {
+   "hod": 10,
+   "demand": 177.11838672119146,
+   "flat_eta": 8.314085659167397,
+   "ptv2_eta": 2.828970042833677,
+   "flat_rides": 115.15444444444445,
+   "ptv2_rides": 137.74444444444444,
+   "ptv2_multiplier": 1.0325781377413832,
+   "flat_unavail": 0.007421955582002736,
+   "ptv2_unavail": 2.230395258261392e-06
+  },
+  {
+   "hod": 11,
+   "demand": 151.9990208034984,
+   "flat_eta": 7.156542449290402,
+   "ptv2_eta": 2.5836401875363455,
+   "flat_rides": 102.67333333333333,
+   "ptv2_rides": 118.97111111111111,
+   "ptv2_multiplier": 1.0207868334194206,
+   "flat_unavail": 0.004687672239082695,
+   "ptv2_unavail": 8.646934968757984e-05
+  },
+  {
+   "hod": 12,
+   "demand": 140.1530033412601,
+   "flat_eta": 6.0961755080897175,
+   "ptv2_eta": 2.278649576180257,
+   "flat_rides": 101.44111111111111,
+   "ptv2_rides": 114.58,
+   "ptv2_multiplier": 1.0077881610244233,
+   "flat_unavail": 0.0029937823249123496,
+   "ptv2_unavail": 0.0
+  },
+  {
+   "hod": 13,
+   "demand": 135.6524228018411,
+   "flat_eta": 5.193971174939523,
+   "ptv2_eta": 2.243897436040872,
+   "flat_rides": 103.51444444444445,
+   "ptv2_rides": 111.77111111111111,
+   "ptv2_multiplier": 1.00872492050896,
+   "flat_unavail": 0.003087355017063342,
+   "ptv2_unavail": 0.0
+  },
+  {
+   "hod": 14,
+   "demand": 147.31589258229593,
+   "flat_eta": 5.117490562634929,
+   "ptv2_eta": 2.2900754849956826,
+   "flat_rides": 113.22333333333333,
+   "ptv2_rides": 119.85111111111111,
+   "ptv2_multiplier": 1.0248683477698952,
+   "flat_unavail": 0.003243779161014904,
+   "ptv2_unavail": 0.0
+  },
+  {
+   "hod": 15,
+   "demand": 181.05196327180062,
+   "flat_eta": 5.900020917984675,
+   "ptv2_eta": 2.5741270183330167,
+   "flat_rides": 134.14555555555555,
+   "ptv2_rides": 142.2422222222222,
+   "ptv2_multiplier": 1.0617025809408978,
+   "flat_unavail": 0.005071976415278005,
+   "ptv2_unavail": 1.0036525536360657e-05
+  },
+  {
+   "hod": 16,
+   "demand": 236.3097140128199,
+   "flat_eta": 8.32032854133195,
+   "ptv2_eta": 3.5108637531752325,
+   "flat_rides": 142.79777777777778,
+   "ptv2_rides": 159.04444444444445,
+   "ptv2_multiplier": 1.1485972115058172,
+   "flat_unavail": 0.01483003516335897,
+   "ptv2_unavail": 0.0007943724938159252
+  },
+  {
+   "hod": 17,
+   "demand": 280.6121144665328,
+   "flat_eta": 9.79860663014236,
+   "ptv2_eta": 4.112331172890383,
+   "flat_rides": 149.28555555555556,
+   "ptv2_rides": 172.14444444444445,
+   "ptv2_multiplier": 1.1868875642858108,
+   "flat_unavail": 0.029535430452066972,
+   "ptv2_unavail": 0.0013898843311289945
+  },
+  {
+   "hod": 18,
+   "demand": 288.4127586516206,
+   "flat_eta": 9.975623584478631,
+   "ptv2_eta": 4.0130801803236755,
+   "flat_rides": 154.79222222222222,
+   "ptv2_rides": 188.76777777777778,
+   "ptv2_multiplier": 1.1377827805362057,
+   "flat_unavail": 0.029156421559392107,
+   "ptv2_unavail": 0.0010468084259316467
+  },
+  {
+   "hod": 19,
+   "demand": 263.0792869263677,
+   "flat_eta": 9.408521111047168,
+   "ptv2_eta": 3.4632962831637957,
+   "flat_rides": 161.82444444444445,
+   "ptv2_rides": 193.15222222222224,
+   "ptv2_multiplier": 1.0752983643941858,
+   "flat_unavail": 0.01539288930039645,
+   "ptv2_unavail": 0.0003091141492882265
+  },
+  {
+   "hod": 20,
+   "demand": 239.51612325690184,
+   "flat_eta": 9.622759848729029,
+   "ptv2_eta": 3.360691466084774,
+   "flat_rides": 153.34444444444443,
+   "ptv2_rides": 174.98777777777778,
+   "ptv2_multiplier": 1.076617717859686,
+   "flat_unavail": 0.011218885445026814,
+   "ptv2_unavail": 0.00018751828607069322
+  },
+  {
+   "hod": 21,
+   "demand": 240.2964780023912,
+   "flat_eta": 10.565260293992122,
+   "ptv2_eta": 3.553641474527342,
+   "flat_rides": 141.98111111111112,
+   "ptv2_rides": 166.90555555555557,
+   "ptv2_multiplier": 1.106903288263058,
+   "flat_unavail": 0.01651268877155539,
+   "ptv2_unavail": 0.00045031513109172874
+  },
+  {
+   "hod": 22,
+   "demand": 261.7701553050395,
+   "flat_eta": 11.8922032592693,
+   "ptv2_eta": 3.772328223445926,
+   "flat_rides": 137.37222222222223,
+   "ptv2_rides": 168.4388888888889,
+   "ptv2_multiplier": 1.173314096742307,
+   "flat_unavail": 0.027805063538267186,
+   "ptv2_unavail": 0.0007286371725430641
+  },
+  {
+   "hod": 23,
+   "demand": 286.04037276784334,
+   "flat_eta": 13.288339780635118,
+   "ptv2_eta": 4.161501903605867,
+   "flat_rides": 133.98222222222222,
+   "ptv2_rides": 169.79444444444445,
+   "ptv2_multiplier": 1.2212080833690764,
+   "flat_unavail": 0.03843112603839977,
+   "ptv2_unavail": 0.001069238975393667
+  }
+ ],
+ "region_table": [
+  {
+   "region": "Downtown Core",
+   "demand_per_hr": 330.9723094365788,
+   "flat_eta": 3.678323572451319,
+   "ptv2_eta": 2.455253241122107,
+   "avg_multiplier": 1.0446785509450205,
+   "p95_multiplier": 1.3322776777964076,
+   "rides_lift": 0.06071965194093609,
+   "gb_lift": 0.1193691943148556,
+   "unavail_flat": 0.01256808876473794,
+   "unavail_ptv2": 0.0008461904548300312
+  },
+  {
+   "region": "Financial Dist",
+   "demand_per_hr": 233.40923034836374,
+   "flat_eta": 4.256729606474235,
+   "ptv2_eta": 2.514295737092784,
+   "avg_multiplier": 1.058531116373136,
+   "p95_multiplier": 1.4081548814743605,
+   "rides_lift": 0.13962630299218404,
+   "gb_lift": 0.22996238787816536,
+   "unavail_flat": 0.023112822258549815,
+   "unavail_ptv2": 0.0010939211333672893
+  },
+  {
+   "region": "Airport",
+   "demand_per_hr": 169.39057751385062,
+   "flat_eta": 8.394939683611486,
+   "ptv2_eta": 3.2474961524939925,
+   "avg_multiplier": 1.062514846621221,
+   "p95_multiplier": 1.3838421655648077,
+   "rides_lift": 0.2874209331773907,
+   "gb_lift": 0.3770064694028643,
+   "unavail_flat": 0.008249916552993604,
+   "unavail_ptv2": 0.00012125729192190811
+  },
+  {
+   "region": "University",
+   "demand_per_hr": 135.97200706978919,
+   "flat_eta": 5.673697131755998,
+   "ptv2_eta": 3.04921979570471,
+   "avg_multiplier": 1.0638911738077217,
+   "p95_multiplier": 1.4007506479833571,
+   "rides_lift": 0.134872105496469,
+   "gb_lift": 0.2294548913965846,
+   "unavail_flat": 0.010013132603274993,
+   "unavail_ptv2": 0.0002652450790715157
+  },
+  {
+   "region": "Waterfront",
+   "demand_per_hr": 112.62519836965609,
+   "flat_eta": 7.688368637305991,
+   "ptv2_eta": 3.5329336215515297,
+   "avg_multiplier": 1.1033290493358152,
+   "p95_multiplier": 1.5861957427901192,
+   "rides_lift": 0.2079960428814671,
+   "gb_lift": 0.37637368590357934,
+   "unavail_flat": 0.009693216761244313,
+   "unavail_ptv2": 0.00014996274332594454
+  },
+  {
+   "region": "Suburb North",
+   "demand_per_hr": 87.08401794560855,
+   "flat_eta": 18.617454315880963,
+   "ptv2_eta": 4.371284840846772,
+   "avg_multiplier": 1.4690165164031113,
+   "p95_multiplier": 3.0,
+   "rides_lift": 0.8221543917137053,
+   "gb_lift": 1.4146022306023203,
+   "unavail_flat": 0.021391981880140784,
+   "unavail_ptv2": 0.0
+  }
+ ],
+ "wgc_curve": [
+  {
+   "multiplier": 0.5,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 555.1724137931035,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.3920905969229747
+  },
+  {
+   "multiplier": 0.55,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 610.6896551724138,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.3513863115355088
+  },
+  {
+   "multiplier": 0.6,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 666.2068965517242,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.31792742624345627
+  },
+  {
+   "multiplier": 0.65,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 721.7241379310345,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.2899690008219045
+  },
+  {
+   "multiplier": 0.7,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 777.2413793103449,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.26628039112303586
+  },
+  {
+   "multiplier": 0.75,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 832.7586206896552,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.2459696251632668
+  },
+  {
+   "multiplier": 0.8,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 888.2758620689656,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.22837494047549287
+  },
+  {
+   "multiplier": 0.85,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 943.7931034482759,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.21299537225382287
+  },
+  {
+   "multiplier": 0.9,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 999.3103448275863,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.1994449509269598
+  },
+  {
+   "multiplier": 0.95,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 1054.8275862068965,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.18742166259015758
+  },
+  {
+   "multiplier": 1.0,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 1110.344827586207,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.1766859159310938
+  },
+  {
+   "multiplier": 1.05,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 1165.8620689655172,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.16704529133537957
+  },
+  {
+   "multiplier": 1.1,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 1221.3793103448277,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.15834353791324532
+  },
+  {
+   "multiplier": 1.15,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 1276.896551724138,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.15045250249110817
+  },
+  {
+   "multiplier": 1.2,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 1332.4137931034484,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.14326611998929278
+  },
+  {
+   "multiplier": 1.25,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 1387.9310344827586,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.13669587750482448
+  },
+  {
+   "multiplier": 1.3,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 1443.448275862069,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.13066734806677083
+  },
+  {
+   "multiplier": 1.35,
+   "eta": 30.0,
+   "rides_per_hr": 63.44827586206897,
+   "revenue_per_hr": 1498.9655172413793,
+   "idle_drivers": 0.00230000000012609,
+   "requests_converted": 0.12511751162920046
+  },
+  {
+   "multiplier": 1.4,
+   "eta": 29.37183966037106,
+   "rides_per_hr": 64.37792317438686,
+   "revenue_per_hr": 1577.2591177724782,
+   "idle_drivers": 0.12138536274155598,
+   "requests_converted": 0.12421071235287408
+  },
+  {
+   "multiplier": 1.45,
+   "eta": 27.791319584337625,
+   "rides_per_hr": 66.84213601753979,
+   "revenue_per_hr": 1696.1192014450721,
+   "idle_drivers": 0.13558457408650781,
+   "requests_converted": 0.13013247928881072
+  },
+  {
+   "multiplier": 1.5,
+   "eta": 23.673395696462087,
+   "rides_per_hr": 74.24664732102153,
+   "revenue_per_hr": 1948.9744921768151,
+   "idle_drivers": 0.18685619602889858,
+   "requests_converted": 0.1569695805965247
+  },
+  {
+   "multiplier": 1.55,
+   "eta": 25.645230797293365,
+   "rides_per_hr": 70.50667332355684,
+   "revenue_per_hr": 1912.4935139014792,
+   "idle_drivers": 0.15922651660841325,
+   "requests_converted": 0.13562487540495
+  },
+  {
+   "multiplier": 1.6,
+   "eta": 24.569732640320797,
+   "rides_per_hr": 72.13993206657234,
+   "revenue_per_hr": 2019.9180978640256,
+   "idle_drivers": 0.17347134934686181,
+   "requests_converted": 0.1387306385895622
+  },
+  {
+   "multiplier": 1.65,
+   "eta": 21.593798036203648,
+   "rides_per_hr": 78.64637498491085,
+   "revenue_per_hr": 2270.914077689301,
+   "idle_drivers": 0.22457972601081622,
+   "requests_converted": 0.15772029776666624
+  },
+  {
+   "multiplier": 1.7,
+   "eta": 22.528034920337607,
+   "rides_per_hr": 75.2776135127163,
+   "revenue_per_hr": 2239.50900200331,
+   "idle_drivers": 0.20633932080379225,
+   "requests_converted": 0.14476464137060827
+  },
+  {
+   "multiplier": 1.75,
+   "eta": 21.045328816651676,
+   "rides_per_hr": 78.99590072745629,
+   "revenue_per_hr": 2419.249459778349,
+   "idle_drivers": 0.23643795080344177,
+   "requests_converted": 0.15191519370664672
+  },
+  {
+   "multiplier": 1.8,
+   "eta": 19.363556061569625,
+   "rides_per_hr": 83.88920621597651,
+   "revenue_per_hr": 2642.50999580326,
+   "idle_drivers": 0.2792919276499859,
+   "requests_converted": 0.1613253965691856
+  },
+  {
+   "multiplier": 1.85,
+   "eta": 18.291153980732123,
+   "rides_per_hr": 86.22587000769651,
+   "revenue_per_hr": 2791.5625414991746,
+   "idle_drivers": 0.31300149104758646,
+   "requests_converted": 0.16581898078403176
+  },
+  {
+   "multiplier": 1.9,
+   "eta": 16.99846054777344,
+   "rides_per_hr": 89.78338208140455,
+   "revenue_per_hr": 2985.2974542067013,
+   "idle_drivers": 0.36241772907709446,
+   "requests_converted": 0.1726603501565472
+  },
+  {
+   "multiplier": 1.95,
+   "eta": 15.672857835897613,
+   "rides_per_hr": 93.73168101029029,
+   "revenue_per_hr": 3198.5936144761563,
+   "idle_drivers": 0.4263165861183609,
+   "requests_converted": 0.1802532327120967
+  },
+  {
+   "multiplier": 2.0,
+   "eta": 14.303547326576254,
+   "rides_per_hr": 98.16334158309387,
+   "revenue_per_hr": 3435.7169554082852,
+   "idle_drivers": 0.5118481093262801,
+   "requests_converted": 0.18877565689056514
+  },
+  {
+   "multiplier": 2.05,
+   "eta": 12.87840742733581,
+   "rides_per_hr": 103.19485859701908,
+   "revenue_per_hr": 3702.1155521680594,
+   "idle_drivers": 0.6313995920254385,
+   "requests_converted": 0.1984516511481136
+  },
+  {
+   "multiplier": 2.1,
+   "eta": 11.387384466740047,
+   "rides_per_hr": 108.95262018490708,
+   "revenue_per_hr": 4004.008791795335,
+   "idle_drivers": 0.8075708799919497,
+   "requests_converted": 0.20952426958635975
+  },
+  {
+   "multiplier": 2.15,
+   "eta": 9.836138724170235,
+   "rides_per_hr": 115.4885688821436,
+   "revenue_per_hr": 4345.257404190653,
+   "idle_drivers": 1.0823789251735718,
+   "requests_converted": 0.22209340169643
+  },
+  {
+   "multiplier": 2.2,
+   "eta": 8.285565268142376,
+   "rides_per_hr": 122.4882550774696,
+   "revenue_per_hr": 4715.7978204825795,
+   "idle_drivers": 1.5254020738153002,
+   "requests_converted": 0.23555433668744155
+  },
+  {
+   "multiplier": 2.25,
+   "eta": 6.896266899786058,
+   "rides_per_hr": 128.8414752311371,
+   "revenue_per_hr": 5073.133087226024,
+   "idle_drivers": 2.201914723726027,
+   "requests_converted": 0.24777206775218677
+  },
+  {
+   "multiplier": 2.3,
+   "eta": 5.828236471066358,
+   "rides_per_hr": 133.2262359566473,
+   "revenue_per_hr": 5362.355997255053,
+   "idle_drivers": 3.0828634546640714,
+   "requests_converted": 0.2562042999166294
+  },
+  {
+   "multiplier": 2.35,
+   "eta": 5.077979612431926,
+   "rides_per_hr": 135.44703747569852,
+   "revenue_per_hr": 5570.259416188102,
+   "idle_drivers": 4.0611283202029185,
+   "requests_converted": 0.260475072068651
+  },
+  {
+   "multiplier": 2.4,
+   "eta": 4.551123246457935,
+   "rides_per_hr": 136.09407521509996,
+   "revenue_per_hr": 5715.951159034198,
+   "idle_drivers": 5.055817919658651,
+   "requests_converted": 0.26171937541365375
+  },
+  {
+   "multiplier": 2.45,
+   "eta": 4.16711398593605,
+   "rides_per_hr": 135.74182081421026,
+   "revenue_per_hr": 5819.930567409265,
+   "idle_drivers": 6.030562983614139,
+   "requests_converted": 0.2610419631042505
+  },
+  {
+   "multiplier": 2.5,
+   "eta": 3.875545862725883,
+   "rides_per_hr": 134.76841198077406,
+   "revenue_per_hr": 5896.118024158865,
+   "idle_drivers": 6.972087946355529,
+   "requests_converted": 0.2591700230399501
+  },
+  {
+   "multiplier": 2.55,
+   "eta": 3.6462617892288183,
+   "rides_per_hr": 133.40577737247207,
+   "revenue_per_hr": 5953.232815246566,
+   "idle_drivers": 7.876493616267062,
+   "requests_converted": 0.2565495718701386
+  },
+  {
+   "multiplier": 2.6,
+   "eta": 3.4607514637404573,
+   "rides_per_hr": 131.79763925654385,
+   "revenue_per_hr": 5996.792586172745,
+   "idle_drivers": 8.743549951034055,
+   "requests_converted": 0.25345699857027665
+  },
+  {
+   "multiplier": 2.65,
+   "eta": 3.3071757551585392,
+   "rides_per_hr": 130.03568985260694,
+   "revenue_per_hr": 6030.405116914647,
+   "idle_drivers": 9.57445510339928,
+   "requests_converted": 0.25006863433193643
+  },
+  {
+   "multiplier": 2.7,
+   "eta": 3.177645316960733,
+   "rides_per_hr": 128.1802108775097,
+   "revenue_per_hr": 6056.514963962333,
+   "idle_drivers": 10.370931772194446,
+   "requests_converted": 0.2465004055336725
+  },
+  {
+   "multiplier": 2.75,
+   "eta": 3.0667059467887934,
+   "rides_per_hr": 126.2718758409245,
+   "revenue_per_hr": 6076.834024844491,
+   "idle_drivers": 11.134849393233047,
+   "requests_converted": 0.24283053046331635
+  },
+  {
+   "multiplier": 2.8,
+   "eta": 2.970464624452684,
+   "rides_per_hr": 124.33870310226695,
+   "revenue_per_hr": 6092.59645201108,
+   "idle_drivers": 11.868063151729892,
+   "requests_converted": 0.2391128905812826
+  },
+  {
+   "multiplier": 2.85,
+   "eta": 2.88606518039677,
+   "rides_per_hr": 122.40029427611444,
+   "revenue_per_hr": 6104.7146770212075,
+   "idle_drivers": 12.572346664864135,
+   "requests_converted": 0.23538518130022007
+  },
+  {
+   "multiplier": 2.9,
+   "eta": 2.811361871480571,
+   "rides_per_hr": 120.4705051179073,
+   "revenue_per_hr": 6113.878134733795,
+   "idle_drivers": 13.24936660302945,
+   "requests_converted": 0.23167404830366786
+  },
+  {
+   "multiplier": 2.95,
+   "eta": 2.7447092222763145,
+   "rides_per_hr": 118.5591805112465,
+   "revenue_per_hr": 6120.6176938931,
+   "idle_drivers": 13.90067644939063,
+   "requests_converted": 0.2279984240600894
+  },
+  {
+   "multiplier": 3.0,
+   "eta": 2.684822596399616,
+   "rides_per_hr": 116.6733124285325,
+   "revenue_per_hr": 6125.348902497956,
+   "idle_drivers": 14.527718943498307,
+   "requests_converted": 0.2243717546702548
+  }
+ ],
+ "wgc_peak": {
+  "multiplier": 2.4,
+  "eta": 4.551123246457935,
+  "rides_per_hr": 136.09407521509996,
+  "revenue_per_hr": 5715.951159034198,
+  "idle_drivers": 5.055817919658651,
+  "requests_converted": 0.26171937541365375
+ },
+ "wgc_supply_curve": [
+  {
+   "idle_drivers": 0.05,
+   "eta": 30.0,
+   "rides_per_hr": 63.379310344827594
+  },
+  {
+   "idle_drivers": 0.2,
+   "eta": 22.882280821594225,
+   "rides_per_hr": 75.5312734095813
+  },
+  {
+   "idle_drivers": 0.35,
+   "eta": 17.297378423966016,
+   "rides_per_hr": 88.93614132651483
+  },
+  {
+   "idle_drivers": 0.5,
+   "eta": 14.472025091165353,
+   "rides_per_hr": 97.5975100516494
+  },
+  {
+   "idle_drivers": 0.65,
+   "eta": 12.692805661819113,
+   "rides_per_hr": 103.88348751681703
+  },
+  {
+   "idle_drivers": 0.8,
+   "eta": 11.441140410797113,
+   "rides_per_hr": 108.73600626641615
+  },
+  {
+   "idle_drivers": 0.95,
+   "eta": 10.499110494636641,
+   "rides_per_hr": 112.62917434394372
+  },
+  {
+   "idle_drivers": 1.1,
+   "eta": 9.75703732602827,
+   "rides_per_hr": 115.83590644991533
+  },
+  {
+   "idle_drivers": 1.25,
+   "eta": 9.15291232863769,
+   "rides_per_hr": 118.52780609606816
+  },
+  {
+   "idle_drivers": 1.4,
+   "eta": 8.648689211983008,
+   "rides_per_hr": 120.81979093156517
+  },
+  {
+   "idle_drivers": 1.55,
+   "eta": 8.219557916047819,
+   "rides_per_hr": 122.79255454041481
+  },
+  {
+   "idle_drivers": 1.7,
+   "eta": 7.848557571473949,
+   "rides_per_hr": 124.50489880176416
+  },
+  {
+   "idle_drivers": 1.85,
+   "eta": 7.523647588613779,
+   "rides_per_hr": 126.00097051829744
+  },
+  {
+   "idle_drivers": 2.0,
+   "eta": 7.2360125455826765,
+   "rides_per_hr": 127.31473778754008
+  },
+  {
+   "idle_drivers": 2.15,
+   "eta": 6.979030222484596,
+   "rides_per_hr": 128.4728803765004
+  },
+  {
+   "idle_drivers": 2.3,
+   "eta": 6.747616491243079,
+   "rides_per_hr": 129.4967237814877
+  },
+  {
+   "idle_drivers": 2.45,
+   "eta": 6.537794520455493,
+   "rides_per_hr": 130.40357297468694
+  },
+  {
+   "idle_drivers": 2.6,
+   "eta": 6.346402830909557,
+   "rides_per_hr": 131.2076562279805
+  },
+  {
+   "idle_drivers": 2.75,
+   "eta": 6.1708922331056435,
+   "rides_per_hr": 131.92080812850352
+  },
+  {
+   "idle_drivers": 2.9,
+   "eta": 6.0091813407559584,
+   "rides_per_hr": 132.5529736400408
+  },
+  {
+   "idle_drivers": 3.05,
+   "eta": 5.859551684290536,
+   "rides_per_hr": 133.11258659419926
+  },
+  {
+   "idle_drivers": 3.2,
+   "eta": 5.720570205398556,
+   "rides_per_hr": 133.60685830635325
+  },
+  {
+   "idle_drivers": 3.35,
+   "eta": 5.5910310671582115,
+   "rides_per_hr": 134.04200071740382
+  },
+  {
+   "idle_drivers": 3.5,
+   "eta": 5.469911336958626,
+   "rides_per_hr": 134.423401074727
+  },
+  {
+   "idle_drivers": 3.65,
+   "eta": 5.3563367956468095,
+   "rides_per_hr": 134.75576022733205
+  },
+  {
+   "idle_drivers": 3.8,
+   "eta": 5.2495552473183205,
+   "rides_per_hr": 135.04320324409522
+  },
+  {
+   "idle_drivers": 3.95,
+   "eta": 5.148915459593452,
+   "rides_per_hr": 135.28936872852344
+  },
+  {
+   "idle_drivers": 4.1,
+   "eta": 5.053850382403688,
+   "rides_per_hr": 135.49748155694172
+  },
+  {
+   "idle_drivers": 4.25,
+   "eta": 4.963863654563491,
+   "rides_per_hr": 135.67041258890956
+  },
+  {
+   "idle_drivers": 4.4,
+   "eta": 4.878518663014135,
+   "rides_per_hr": 135.81072804431608
+  },
+  {
+   "idle_drivers": 4.55,
+   "eta": 4.797429602977997,
+   "rides_per_hr": 135.9207306142732
+  },
+  {
+   "idle_drivers": 4.7,
+   "eta": 4.72025412045048,
+   "rides_per_hr": 136.00249390696936
+  },
+  {
+   "idle_drivers": 4.85,
+   "eta": 4.646687216343251,
+   "rides_per_hr": 136.05789147984936
+  },
+  {
+   "idle_drivers": 5.0,
+   "eta": 4.576456164318845,
+   "rides_per_hr": 136.08862144427397
+  },
+  {
+   "idle_drivers": 5.15,
+   "eta": 4.509316248938817,
+   "rides_per_hr": 136.09622742587038
+  },
+  {
+   "idle_drivers": 5.3,
+   "eta": 4.445047172100646,
+   "rides_per_hr": 136.08211650714426
+  },
+  {
+   "idle_drivers": 5.45,
+   "eta": 4.383450007346958,
+   "rides_per_hr": 136.04757465704122
+  },
+  {
+   "idle_drivers": 5.6,
+   "eta": 4.324344605991504,
+   "rides_per_hr": 135.9937800565858
+  },
+  {
+   "idle_drivers": 5.75,
+   "eta": 4.267567377928346,
+   "rides_per_hr": 135.92181465426825
+  },
+  {
+   "idle_drivers": 5.9,
+   "eta": 4.2129693847962475,
+   "rides_per_hr": 135.83267422486296
+  },
+  {
+   "idle_drivers": 6.05,
+   "eta": 4.160414694835314,
+   "rides_per_hr": 135.72727715736985
+  },
+  {
+   "idle_drivers": 6.2,
+   "eta": 4.1097789580239095,
+   "rides_per_hr": 135.60647215914688
+  },
+  {
+   "idle_drivers": 6.35,
+   "eta": 4.060948167465827,
+   "rides_per_hr": 135.47104503203525
+  },
+  {
+   "idle_drivers": 6.5,
+   "eta": 4.0138175789229305,
+   "rides_per_hr": 135.32172465083713
+  },
+  {
+   "idle_drivers": 6.65,
+   "eta": 3.9682907651709844,
+   "rides_per_hr": 135.15918825369346
+  },
+  {
+   "idle_drivers": 6.8,
+   "eta": 3.9242787857369743,
+   "rides_per_hr": 134.98406613680226
+  },
+  {
+   "idle_drivers": 6.95,
+   "eta": 3.881699455740906,
+   "rides_per_hr": 134.79694583179224
+  },
+  {
+   "idle_drivers": 7.1,
+   "eta": 3.840476700158344,
+   "rides_per_hr": 134.59837583234878
+  },
+  {
+   "idle_drivers": 7.25,
+   "eta": 3.8005399819546475,
+   "rides_per_hr": 134.38886892692915
+  },
+  {
+   "idle_drivers": 7.4,
+   "eta": 3.7618237943068893,
+   "rides_per_hr": 134.1689051862433
+  },
+  {
+   "idle_drivers": 7.55,
+   "eta": 3.724267208594805,
+   "rides_per_hr": 133.93893464732253
+  },
+  {
+   "idle_drivers": 7.7,
+   "eta": 3.6878134710636346,
+   "rides_per_hr": 133.6993797302242
+  },
+  {
+   "idle_drivers": 7.85,
+   "eta": 3.6524096420838714,
+   "rides_per_hr": 133.45063741853977
+  },
+  {
+   "idle_drivers": 8.0,
+   "eta": 3.6180062727913382,
+   "rides_per_hr": 133.1930812307275
+  },
+  {
+   "idle_drivers": 8.15,
+   "eta": 3.58455711461454,
+   "rides_per_hr": 132.92706300576748
+  },
+  {
+   "idle_drivers": 8.3,
+   "eta": 3.552018857808059,
+   "rides_per_hr": 132.65291452362183
+  },
+  {
+   "idle_drivers": 8.45,
+   "eta": 3.5203508956298806,
+   "rides_per_hr": 132.3709489784066
+  },
+  {
+   "idle_drivers": 8.6,
+   "eta": 3.489515111242298,
+   "rides_per_hr": 132.0814623199635
+  },
+  {
+   "idle_drivers": 8.75,
+   "eta": 3.4594756847932033,
+   "rides_per_hr": 131.78473447761263
+  },
+  {
+   "idle_drivers": 8.9,
+   "eta": 3.430198918457425,
+   "rides_per_hr": 131.48103047821834
+  },
+  {
+   "idle_drivers": 9.05,
+   "eta": 3.401653077494957,
+   "rides_per_hr": 131.17060146927287
+  },
+  {
+   "idle_drivers": 9.2,
+   "eta": 3.3738082456215395,
+   "rides_per_hr": 130.8536856564633
+  },
+  {
+   "idle_drivers": 9.35,
+   "eta": 3.346636193192992,
+   "rides_per_hr": 130.53050916410967
+  },
+  {
+   "idle_drivers": 9.5,
+   "eta": 3.320110256882883,
+   "rides_per_hr": 130.20128682591957
+  },
+  {
+   "idle_drivers": 9.65,
+   "eta": 3.2942052296876603,
+   "rides_per_hr": 129.86622291268515
+  },
+  {
+   "idle_drivers": 9.8,
+   "eta": 3.2688972602277464,
+   "rides_per_hr": 129.5255118028257
+  },
+  {
+   "idle_drivers": 9.95,
+   "eta": 3.24416376043017,
+   "rides_per_hr": 129.17933860104762
+  },
+  {
+   "idle_drivers": 10.1,
+   "eta": 3.2199833207805484,
+   "rides_per_hr": 128.82787970983713
+  },
+  {
+   "idle_drivers": 10.25,
+   "eta": 3.1963356324217203,
+   "rides_per_hr": 128.47130335800983
+  },
+  {
+   "idle_drivers": 10.4,
+   "eta": 3.1732014154547783,
+   "rides_per_hr": 128.10977009010952
+  },
+  {
+   "idle_drivers": 10.55,
+   "eta": 3.1505623528672215,
+   "rides_per_hr": 127.74343322006368
+  },
+  {
+   "idle_drivers": 10.7,
+   "eta": 3.128401029573632,
+   "rides_per_hr": 127.37243925216465
+  },
+  {
+   "idle_drivers": 10.85,
+   "eta": 3.106700876107836,
+   "rides_per_hr": 126.99692827214291
+  },
+  {
+   "idle_drivers": 11.0,
+   "eta": 3.0854461165528217,
+   "rides_per_hr": 126.61703431083056
+  },
+  {
+   "idle_drivers": 11.15,
+   "eta": 3.0646217203365778,
+   "rides_per_hr": 126.23288568267486
+  },
+  {
+   "idle_drivers": 11.3,
+   "eta": 3.0442133575591535,
+   "rides_per_hr": 125.84460530114727
+  },
+  {
+   "idle_drivers": 11.45,
+   "eta": 3.0242073575492476,
+   "rides_per_hr": 125.452310972903
+  },
+  {
+   "idle_drivers": 11.6,
+   "eta": 3.0045906703779792,
+   "rides_per_hr": 125.05611567237561
+  },
+  {
+   "idle_drivers": 11.75,
+   "eta": 2.985350831083659,
+   "rides_per_hr": 124.65612779833786
+  },
+  {
+   "idle_drivers": 11.9,
+   "eta": 2.966475926384731,
+   "rides_per_hr": 124.25245141382271
+  },
+  {
+   "idle_drivers": 12.05,
+   "eta": 2.9479545636789135,
+   "rides_per_hr": 123.8451864706747
+  },
+  {
+   "idle_drivers": 12.2,
+   "eta": 2.929775842145268,
+   "rides_per_hr": 123.434429019891
+  },
+  {
+   "idle_drivers": 12.35,
+   "eta": 2.911929325782653,
+   "rides_per_hr": 123.0202714088106
+  },
+  {
+   "idle_drivers": 12.5,
+   "eta": 2.8944050182330705,
+   "rides_per_hr": 122.60280246612027
+  },
+  {
+   "idle_drivers": 12.65,
+   "eta": 2.87719333925191,
+   "rides_per_hr": 122.18210767556361
+  },
+  {
+   "idle_drivers": 12.8,
+   "eta": 2.860285102699278,
+   "rides_per_hr": 121.75826933916578
+  },
+  {
+   "idle_drivers": 12.95,
+   "eta": 2.84367149593755,
+   "rides_per_hr": 121.33136673071914
+  },
+  {
+   "idle_drivers": 13.1,
+   "eta": 2.827344060530174,
+   "rides_per_hr": 120.90147624021473
+  },
+  {
+   "idle_drivers": 13.25,
+   "eta": 2.8112946741457012,
+   "rides_per_hr": 120.46867150984852
+  },
+  {
+   "idle_drivers": 13.4,
+   "eta": 2.7955155335791058,
+   "rides_per_hr": 120.03302356218178
+  },
+  {
+   "idle_drivers": 13.55,
+   "eta": 2.7799991388097602,
+   "rides_per_hr": 119.59460092098914
+  },
+  {
+   "idle_drivers": 13.7,
+   "eta": 2.764738278022093,
+   "rides_per_hr": 119.15346972528563
+  },
+  {
+   "idle_drivers": 13.85,
+   "eta": 2.7497260135209687,
+   "rides_per_hr": 118.70969383698716
+  },
+  {
+   "idle_drivers": 14.0,
+   "eta": 2.734955668479313,
+   "rides_per_hr": 118.2633349426227
+  },
+  {
+   "idle_drivers": 14.15,
+   "eta": 2.7204208144604776,
+   "rides_per_hr": 117.81445264948657
+  },
+  {
+   "idle_drivers": 14.3,
+   "eta": 2.7061152596623828,
+   "rides_per_hr": 117.36310457658833
+  },
+  {
+   "idle_drivers": 14.45,
+   "eta": 2.692033037834615,
+   "rides_per_hr": 116.9093464407329
+  },
+  {
+   "idle_drivers": 14.6,
+   "eta": 2.6781683978234048,
+   "rides_per_hr": 116.45323213803803
+  },
+  {
+   "idle_drivers": 14.75,
+   "eta": 2.6645157937028987,
+   "rides_per_hr": 115.99481382117433
+  },
+  {
+   "idle_drivers": 14.9,
+   "eta": 2.6510698754542332,
+   "rides_per_hr": 115.53414197259305
+  },
+  {
+   "idle_drivers": 15.05,
+   "eta": 2.63782548015686,
+   "rides_per_hr": 115.07126547398688
+  },
+  {
+   "idle_drivers": 15.2,
+   "eta": 2.6247776236591602,
+   "rides_per_hr": 114.60623167221313
+  },
+  {
+   "idle_drivers": 15.35,
+   "eta": 2.6119214926978422,
+   "rides_per_hr": 114.13908644189097
+  },
+  {
+   "idle_drivers": 15.5,
+   "eta": 2.599252437437818,
+   "rides_per_hr": 113.66987424487164
+  },
+  {
+   "idle_drivers": 15.65,
+   "eta": 2.5867659644062986,
+   "rides_per_hr": 113.19863818676535
+  },
+  {
+   "idle_drivers": 15.8,
+   "eta": 2.574457729796726,
+   "rides_per_hr": 112.72542007069708
+  },
+  {
+   "idle_drivers": 15.95,
+   "eta": 2.5623235331198755,
+   "rides_per_hr": 112.25026044845166
+  },
+  {
+   "idle_drivers": 16.1,
+   "eta": 2.5503593111810607,
+   "rides_per_hr": 111.77319866915734
+  },
+  {
+   "idle_drivers": 16.25,
+   "eta": 2.5385611323638226,
+   "rides_per_hr": 111.29427292564866
+  },
+  {
+   "idle_drivers": 16.4,
+   "eta": 2.526925191201844,
+   "rides_per_hr": 110.81352029863811
+  },
+  {
+   "idle_drivers": 16.55,
+   "eta": 2.5154478032220684,
+   "rides_per_hr": 110.33097679881958
+  },
+  {
+   "idle_drivers": 16.7,
+   "eta": 2.5041254000431574,
+   "rides_per_hr": 109.84667740701776
+  },
+  {
+   "idle_drivers": 16.85,
+   "eta": 2.4929545247144698,
+   "rides_per_hr": 109.36065611249062
+  },
+  {
+   "idle_drivers": 17.0,
+   "eta": 2.4819318272817457,
+   "rides_per_hr": 108.87294594948504
+  },
+  {
+   "idle_drivers": 17.15,
+   "eta": 2.4710540605665736,
+   "rides_per_hr": 108.38357903214015
+  },
+  {
+   "idle_drivers": 17.3,
+   "eta": 2.460318076147571,
+   "rides_per_hr": 107.89258658782623
+  },
+  {
+   "idle_drivers": 17.45,
+   "eta": 2.4497208205319723,
+   "rides_per_hr": 107.39999898900213
+  },
+  {
+   "idle_drivers": 17.6,
+   "eta": 2.4392593315070674,
+   "rides_per_hr": 106.9058457836689
+  },
+  {
+   "idle_drivers": 17.75,
+   "eta": 2.428930734661581,
+   "rides_per_hr": 106.4101557244929
+  },
+  {
+   "idle_drivers": 17.9,
+   "eta": 2.418732240067719,
+   "rides_per_hr": 105.91295679666685
+  },
+  {
+   "idle_drivers": 18.05,
+   "eta": 2.4086611391151815,
+   "rides_per_hr": 105.41427624457356
+  },
+  {
+   "idle_drivers": 18.2,
+   "eta": 2.3987148014889983,
+   "rides_per_hr": 104.91414059731312
+  },
+  {
+   "idle_drivers": 18.35,
+   "eta": 2.3888906722835075,
+   "rides_per_hr": 104.41257569315083
+  },
+  {
+   "idle_drivers": 18.5,
+   "eta": 2.379186269245305,
+   "rides_per_hr": 103.9096067029397
+  },
+  {
+   "idle_drivers": 18.65,
+   "eta": 2.3695991801384024,
+   "rides_per_hr": 103.40525815256845
+  },
+  {
+   "idle_drivers": 18.8,
+   "eta": 2.36012706022524,
+   "rides_per_hr": 102.89955394448289
+  },
+  {
+   "idle_drivers": 18.95,
+   "eta": 2.3507676298575895,
+   "rides_per_hr": 102.39251737832598
+  },
+  {
+   "idle_drivers": 19.1,
+   "eta": 2.3415186721717136,
+   "rides_per_hr": 101.88417117073895
+  },
+  {
+   "idle_drivers": 19.25,
+   "eta": 2.332378030882508,
+   "rides_per_hr": 101.37453747436423
+  },
+  {
+   "idle_drivers": 19.4,
+   "eta": 2.3233436081716254,
+   "rides_per_hr": 100.86363789608792
+  },
+  {
+   "idle_drivers": 19.55,
+   "eta": 2.3144133626648955,
+   "rides_per_hr": 100.35149351455765
+  },
+  {
+   "idle_drivers": 19.7,
+   "eta": 2.3055853074946095,
+   "rides_per_hr": 99.83812489701045
+  },
+  {
+   "idle_drivers": 19.85,
+   "eta": 2.2968575084424923,
+   "rides_per_hr": 99.32355211544206
+  },
+  {
+   "idle_drivers": 20.0,
+   "eta": 2.2882280821594225,
+   "rides_per_hr": 98.80779476214865
+  },
+  {
+   "idle_drivers": 20.15,
+   "eta": 2.2796951944581805,
+   "rides_per_hr": 98.29087196466953
+  },
+  {
+   "idle_drivers": 20.3,
+   "eta": 2.2712570586757073,
+   "rides_per_hr": 97.77280240015818
+  },
+  {
+   "idle_drivers": 20.45,
+   "eta": 2.2629119341015587,
+   "rides_per_hr": 97.25360430920765
+  },
+  {
+   "idle_drivers": 20.6,
+   "eta": 2.2546581244694086,
+   "rides_per_hr": 96.73329550915443
+  },
+  {
+   "idle_drivers": 20.75,
+   "eta": 2.2464939765086456,
+   "rides_per_hr": 96.21189340688458
+  },
+  {
+   "idle_drivers": 20.9,
+   "eta": 2.238417878553239,
+   "rides_per_hr": 95.68941501116373
+  },
+  {
+   "idle_drivers": 21.05,
+   "eta": 2.23042825920523,
+   "rides_per_hr": 95.16587694451205
+  },
+  {
+   "idle_drivers": 21.2,
+   "eta": 2.222523586050323,
+   "rides_per_hr": 94.64129545464417
+  },
+  {
+   "idle_drivers": 21.35,
+   "eta": 2.2147023644232022,
+   "rides_per_hr": 94.11568642549251
+  },
+  {
+   "idle_drivers": 21.5,
+   "eta": 2.206963136220299,
+   "rides_per_hr": 93.58906538783273
+  },
+  {
+   "idle_drivers": 21.65,
+   "eta": 2.199304478757891,
+   "rides_per_hr": 93.06144752952729
+  },
+  {
+   "idle_drivers": 21.8,
+   "eta": 2.191725003673479,
+   "rides_per_hr": 92.53284770540411
+  },
+  {
+   "idle_drivers": 21.95,
+   "eta": 2.1842233558685407,
+   "rides_per_hr": 92.00328044678571
+  },
+  {
+   "idle_drivers": 22.1,
+   "eta": 2.1767982124908034,
+   "rides_per_hr": 91.47275997068277
+  },
+  {
+   "idle_drivers": 22.25,
+   "eta": 2.1694482819543306,
+   "rides_per_hr": 90.94130018866693
+  },
+  {
+   "idle_drivers": 22.4,
+   "eta": 2.162172302995752,
+   "rides_per_hr": 90.40891471543557
+  },
+  {
+   "idle_drivers": 22.55,
+   "eta": 2.1549690437650835,
+   "rides_per_hr": 89.8756168770814
+  },
+  {
+   "idle_drivers": 22.7,
+   "eta": 2.147837300949644,
+   "rides_per_hr": 89.34141971907886
+  },
+  {
+   "idle_drivers": 22.85,
+   "eta": 2.140775898929653,
+   "rides_per_hr": 88.80633601399875
+  },
+  {
+   "idle_drivers": 23.0,
+   "eta": 2.133783688964173,
+   "rides_per_hr": 88.27037826896228
+  },
+  {
+   "idle_drivers": 23.15,
+   "eta": 2.126859548406103,
+   "rides_per_hr": 87.73355873284459
+  },
+  {
+   "idle_drivers": 23.3,
+   "eta": 2.1200023799450136,
+   "rides_per_hr": 87.19588940323801
+  },
+  {
+   "idle_drivers": 23.45,
+   "eta": 2.1132111108766707,
+   "rides_per_hr": 86.65738203318445
+  },
+  {
+   "idle_drivers": 23.6,
+   "eta": 2.1064846923981237,
+   "rides_per_hr": 86.11804813768592
+  },
+  {
+   "idle_drivers": 23.75,
+   "eta": 2.099822098927328,
+   "rides_per_hr": 85.57789900000186
+  },
+  {
+   "idle_drivers": 23.9,
+   "eta": 2.0932223274462882,
+   "rides_per_hr": 85.03694567774177
+  },
+  {
+   "idle_drivers": 24.05,
+   "eta": 2.0866843968667674,
+   "rides_per_hr": 84.49519900876052
+  },
+  {
+   "idle_drivers": 24.2,
+   "eta": 2.080207347417657,
+   "rides_per_hr": 83.95266961686454
+  },
+  {
+   "idle_drivers": 24.35,
+   "eta": 2.0737902400531305,
+   "rides_per_hr": 83.40936791733547
+  },
+  {
+   "idle_drivers": 24.5,
+   "eta": 2.0674321558807645,
+   "rides_per_hr": 82.86530412227867
+  },
+  {
+   "idle_drivers": 24.65,
+   "eta": 2.061132195608822,
+   "rides_per_hr": 82.32048824580284
+  },
+  {
+   "idle_drivers": 24.8,
+   "eta": 2.0548894790119547,
+   "rides_per_hr": 81.77493010903716
+  },
+  {
+   "idle_drivers": 24.95,
+   "eta": 2.0487031444145973,
+   "rides_per_hr": 81.22863934499225
+  },
+  {
+   "idle_drivers": 25.1,
+   "eta": 2.04257234819137,
+   "rides_per_hr": 80.68162540327008
+  },
+  {
+   "idle_drivers": 25.25,
+   "eta": 2.0364962642838242,
+   "rides_per_hr": 80.13389755462924
+  },
+  {
+   "idle_drivers": 25.4,
+   "eta": 2.0304740837329134,
+   "rides_per_hr": 79.58546489540997
+  },
+  {
+   "idle_drivers": 25.55,
+   "eta": 2.0245050142265795,
+   "rides_per_hr": 79.03633635182463
+  },
+  {
+   "idle_drivers": 25.7,
+   "eta": 2.0185882796618824,
+   "rides_per_hr": 78.48652068411842
+  },
+  {
+   "idle_drivers": 25.85,
+   "eta": 2.012723119721129,
+   "rides_per_hr": 77.93602649060458
+  }
+ ],
+ "wgc_supply_peak": {
+  "idle_drivers": 5.15,
+  "eta": 4.509316248938817,
+  "rides_per_hr": 136.09622742587038
+ },
+ "deviation_curve": [
+  {
+   "deviation": -0.4,
+   "total_welfare": 12241932.512761377,
+   "rides": 612254.0,
+   "gross_bookings": 8678100.197486838,
+   "avg_eta": 14.39946767596168,
+   "unavailability": 0.051412593783913704,
+   "welfare_index": 0.34276438029184525,
+   "welfare_loss_pct": 65.72356197081548
+  },
+  {
+   "deviation": -0.3,
+   "total_welfare": 17602667.5780336,
+   "rides": 755985.0,
+   "gross_bookings": 11374843.683395179,
+   "avg_eta": 10.787625971288502,
+   "unavailability": 0.0266908719392467,
+   "welfare_index": 0.49286070132950516,
+   "welfare_loss_pct": 50.71392986704948
+  },
+  {
+   "deviation": -0.2,
+   "total_welfare": 24469765.606687684,
+   "rides": 920995.0,
+   "gross_bookings": 14774285.631328853,
+   "avg_eta": 7.1631412489262845,
+   "unavailability": 0.010164403113035507,
+   "welfare_index": 0.6851339880627311,
+   "welfare_loss_pct": 31.486601193726894
+  },
+  {
+   "deviation": -0.1,
+   "total_welfare": 31958772.56423089,
+   "rides": 1048200.0,
+   "gross_bookings": 18246176.87898442,
+   "avg_eta": 4.562038508999369,
+   "unavailability": 0.002499014130928435,
+   "welfare_index": 0.8948202305026178,
+   "welfare_loss_pct": 10.517976949738216
+  },
+  {
+   "deviation": 0.0,
+   "total_welfare": 35715299.53706986,
+   "rides": 1051952.0,
+   "gross_bookings": 20058646.98916726,
+   "avg_eta": 3.1934731220355395,
+   "unavailability": 0.00040311248481589426,
+   "welfare_index": 1.0,
+   "welfare_loss_pct": 0.0
+  },
+  {
+   "deviation": 0.1,
+   "total_welfare": 36688947.55112988,
+   "rides": 1001651.0,
+   "gross_bookings": 20858878.216847405,
+   "avg_eta": 2.584035653453132,
+   "unavailability": 5.258938345766255e-05,
+   "welfare_index": 1.0272613705241207,
+   "welfare_loss_pct": -2.72613705241207
+  },
+  {
+   "deviation": 0.2,
+   "total_welfare": 35758256.38299633,
+   "rides": 921087.0,
+   "gross_bookings": 20968483.818593316,
+   "avg_eta": 2.336792113983091,
+   "unavailability": 7.402864253340794e-06,
+   "welfare_index": 1.0012027575432172,
+   "welfare_loss_pct": -0.12027575432171922
+  },
+  {
+   "deviation": 0.3,
+   "total_welfare": 34454934.60663631,
+   "rides": 848594.0,
+   "gross_bookings": 20922107.475063644,
+   "avg_eta": 2.2226589029224373,
+   "unavailability": 0.0,
+   "welfare_index": 0.9647107837041831,
+   "welfare_loss_pct": 3.528921629581694
+  },
+  {
+   "deviation": 0.4,
+   "total_welfare": 32923486.090585195,
+   "rides": 781162.0,
+   "gross_bookings": 20752880.351148155,
+   "avg_eta": 2.1598404043090618,
+   "unavailability": 0.0,
+   "welfare_index": 0.9218314424722389,
+   "welfare_loss_pct": 7.8168557527761084
+  }
+ ],
+ "meta": {
+  "n_days": 150,
+  "seed": 11,
+  "take_rate": 0.14,
+  "reservation_wage": 24.0,
+  "region_hours": 21600
+ }
+}

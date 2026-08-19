@@ -1,0 +1,366 @@
+{
+ "truth": {
+  "structural": 1.3061638597991023,
+  "structural_ride_weighted": 1.2207922389926713,
+  "sustained_region": 0.43117399211987034,
+  "global_equilibrium": 0.3633144080604815,
+  "region_elasticities": [
+   {
+    "region": "Downtown Core",
+    "elasticity": 0.20760010630111517
+   },
+   {
+    "region": "Financial Dist",
+    "elasticity": 0.03671488486729931
+   },
+   {
+    "region": "Airport",
+    "elasticity": -0.1659841275886797
+   },
+   {
+    "region": "University",
+    "elasticity": 0.5341194717928137
+   },
+   {
+    "region": "Waterfront",
+    "elasticity": 0.7496263350964344
+   },
+   {
+    "region": "Suburb North",
+    "elasticity": 1.2249672822502393
+   }
+  ]
+ },
+ "decomposition": {
+  "beta_structural": 1.3144037624124665,
+  "d_eta_d_logp": -6.9634052665007005,
+  "beta_eta": 0.055,
+  "feedback_term": 0.38298728965753853,
+  "implied_total": 0.9314164727549279,
+  "measured_total": 0.8805835681838076
+ },
+ "estimators": [
+  {
+   "method": "Naive OLS (no controls)",
+   "family": "observational",
+   "estimate": 1.55383184078423,
+   "se": 0.008225597369938348,
+   "note": "Surge is set high precisely when demand is high, so the price coefficient absorbs the demand shock that caused the price.",
+   "bias": 0.24766798098512766,
+   "bias_pct": 18.961478617485316,
+   "ci_lo": 1.5377096699391508,
+   "ci_hi": 1.5699540116293091,
+   "covers_truth": false
+  },
+  {
+   "method": "OLS + region/hour/day FE + weather",
+   "family": "observational",
+   "estimate": 1.4364094142826505,
+   "se": 0.010830275108261983,
+   "note": "Fixed effects absorb predictable demand. The engine reacts to the residual shock the fixed effects cannot see, so the bias shrinks but does not vanish.",
+   "bias": 0.13024555448354813,
+   "bias_pct": 9.971609113697333,
+   "ci_lo": 1.415182075070457,
+   "ci_hi": 1.457636753494844,
+   "covers_truth": false
+  },
+  {
+   "method": "OLS + FE + wait time",
+   "family": "observational",
+   "estimate": 1.4213210736551691,
+   "se": 0.008888329999326419,
+   "note": "Correct specification of the conversion curve, wrong identification: price is still endogenous.",
+   "bias": 0.11515721385606681,
+   "bias_pct": 8.816444659078138,
+   "ci_lo": 1.4038999468564894,
+   "ci_hi": 1.4387422004538488,
+   "covers_truth": false
+  },
+  {
+   "method": "Double ML (cross-fitted LightGBM)",
+   "family": "observational",
+   "estimate": 1.3456475410423736,
+   "se": 0.013727923641198158,
+   "note": "Flexible nuisance models beat linear FE, but no amount of ML repairs an unobserved confounder. Orthogonalisation removes regularisation bias, not omitted-variable bias.",
+   "bias": 0.039483681243271285,
+   "bias_pct": 3.0228735045038047,
+   "ci_lo": 1.3187408107056253,
+   "ci_hi": 1.372554271379122,
+   "covers_truth": false
+  },
+  {
+   "method": "2SLS - driver-supply shock IV",
+   "family": "quasi-experimental",
+   "estimate": 1.353616194121587,
+   "se": 0.07730159203602795,
+   "first_stage_f": 395.19133180004377,
+   "note": "A supply shifter is the textbook instrument for demand - and it is INVALID here. In a congested marketplace supply also moves rider conversion directly through wait time, so the exclusion restriction fails.",
+   "bias": 0.047452334322484635,
+   "bias_pct": 3.632954163176981,
+   "ci_lo": 1.2021050737309722,
+   "ci_hi": 1.5051273145122017,
+   "covers_truth": true
+  },
+  {
+   "method": "Fuzzy RD - surge rounding threshold",
+   "family": "quasi-experimental",
+   "estimate": 1.4605178348257903,
+   "se": 0.08530294420869769,
+   "rd_price_jump": -0.26965664874287565,
+   "rd_conv_jump": 0.3938383447683234,
+   "n_in_band": 8405,
+   "note": "Displayed surge is quantised to 0.25x steps. Crossing a rounding threshold moves price -27.0% and conversion 39.4% while latent demand runs smoothly through it. This is the Cohen/Hahn/Hall/Levitt/Metcalfe design used on Uber data to estimate consumer surplus.",
+   "bias": 0.15435397502668802,
+   "bias_pct": 11.817351541974896,
+   "ci_lo": 1.293324064176743,
+   "ci_hi": 1.6277116054748377,
+   "covers_truth": true
+  },
+  {
+   "method": "Randomised price experiment (2SLS)",
+   "family": "experimental",
+   "estimate": 1.3144037624124665,
+   "se": 0.018786045552507576,
+   "first_stage_f": 8767.221754121676,
+   "note": "The perturbation is drawn independently of demand: a valid and very strong instrument. This is the estimate to trust.",
+   "bias": 0.008239902613364158,
+   "bias_pct": 0.6308475427142438,
+   "ci_lo": 1.2775831131295516,
+   "ci_hi": 1.3512244116953813,
+   "covers_truth": true
+  }
+ ],
+ "three_estimands": [
+  {
+   "estimand": "A. Structural (conversion curve, wait time held fixed)",
+   "truth": 1.3061638597991023,
+   "estimate": 1.3144037624124665,
+   "use": "Inverting C(p) inside the pricing controller",
+   "detail": "What PTv1 needs. Measured by regressing conversion on price with wait time in the model."
+  },
+  {
+   "estimand": "B. Short-run local (one region-hour repriced)",
+   "truth": null,
+   "estimate": 0.8805835681838076,
+   "se": 0.020070764551017695,
+   "use": "Sizing a one-off promotion or a transient price move",
+   "detail": "Smaller than A because raising price frees drivers, which cuts wait time and wins back some of the lost demand. This is what a cell-level randomised experiment measures - there is no separate ground truth because the experiment defines the estimand."
+  },
+  {
+   "estimand": "C. Sustained single-region (drivers relocate)",
+   "truth": 0.43117399211987034,
+   "estimate": null,
+   "use": "Deciding a permanent price floor or ceiling in one zone",
+   "detail": "Smaller again. Holding a region's price up for months pulls drivers in from neighbouring zones, wait times fall further, and demand recovers more. A short experiment systematically over-states the long-run loss."
+  },
+  {
+   "estimand": "D. Global equilibrium (whole city, supply re-entry)",
+   "truth": 0.3633144080604815,
+   "estimate": null,
+   "use": "Forecasting the P&L impact of a fare-schedule change",
+   "detail": "Smallest of all: a sustained city-wide price rise pulls more drivers online entirely. Hall, Horton & Knoepfle (NBER 30883) find driver hourly earnings fully re-equilibrate within about eight weeks after a fare change - free entry dissipates the rent."
+  }
+ ],
+ "heterogeneity": [
+  {
+   "region": "Downtown Core",
+   "segment": "peak",
+   "estimate": 1.0408069155585356,
+   "se": 0.04784110466689551,
+   "truth": 1.05,
+   "n": 1302
+  },
+  {
+   "region": "Downtown Core",
+   "segment": "off-peak",
+   "estimate": 1.2108776029202253,
+   "se": 0.029120553933254825,
+   "truth": 1.2389999999999999,
+   "n": 4938
+  },
+  {
+   "region": "Financial Dist",
+   "segment": "peak",
+   "estimate": 0.8298273201577225,
+   "se": 0.04733462030740933,
+   "truth": 0.9500000000000001,
+   "n": 1302
+  },
+  {
+   "region": "Financial Dist",
+   "segment": "off-peak",
+   "estimate": 1.1558333690219609,
+   "se": 0.02945536527411356,
+   "truth": 1.1210000000000002,
+   "n": 4938
+  },
+  {
+   "region": "Airport",
+   "segment": "peak",
+   "estimate": 0.8789653056334313,
+   "se": 0.046232035514145106,
+   "truth": 0.88,
+   "n": 1302
+  },
+  {
+   "region": "Airport",
+   "segment": "off-peak",
+   "estimate": 1.068090521550058,
+   "se": 0.026653374960794146,
+   "truth": 1.0383999999999998,
+   "n": 4938
+  },
+  {
+   "region": "University",
+   "segment": "peak",
+   "estimate": 1.3608001217683656,
+   "se": 0.0686775311397541,
+   "truth": 1.34,
+   "n": 1302
+  },
+  {
+   "region": "University",
+   "segment": "off-peak",
+   "estimate": 1.5915552377771245,
+   "se": 0.04506227685120303,
+   "truth": 1.5812,
+   "n": 4938
+  },
+  {
+   "region": "Waterfront",
+   "segment": "peak",
+   "estimate": 1.4489982044025138,
+   "se": 0.10410212738349378,
+   "truth": 1.42,
+   "n": 1302
+  },
+  {
+   "region": "Waterfront",
+   "segment": "off-peak",
+   "estimate": 1.6987865518467344,
+   "se": 0.04965792019249703,
+   "truth": 1.6755999999999993,
+   "n": 4938
+  },
+  {
+   "region": "Suburb North",
+   "segment": "peak",
+   "estimate": 1.3174756710555395,
+   "se": 0.11039299576205912,
+   "truth": 1.2200000000000002,
+   "n": 1302
+  },
+  {
+   "region": "Suburb North",
+   "segment": "off-peak",
+   "estimate": 1.4071842934322527,
+   "se": 0.07009035976973702,
+   "truth": 1.4396000000000002,
+   "n": 4937
+  }
+ ],
+ "heterogeneity_summary": {
+  "corr_with_truth": 0.9827165057654031,
+  "mae_segment": 0.036356519976677514,
+  "mae_pooled": 0.21556729373541103,
+  "pooled_estimate": 1.3144037624124665,
+  "spread_true": 0.7955999999999993,
+  "spread_est": 0.8689592316890119,
+  "improvement_pct": 83.13449162594128
+ },
+ "policy_value": [
+  {
+   "belief": "Engine default (flat 1.15)",
+   "rides": 2074090.0,
+   "gross_bookings": 39582035.744900025,
+   "rider_surplus": 50779170.05152453,
+   "avg_eta": 3.1759871839862637,
+   "avg_multiplier": 1.1608190957460145,
+   "unavailability": 0.00047924796995226144,
+   "eta_target_rmse": 3.133747329640538,
+   "rides_vs_default": 0.0,
+   "gb_vs_default": 0.0,
+   "cs_vs_default": 0.0,
+   "control_error_vs_default": 0.0
+  },
+  {
+   "belief": "Naive-OLS estimate",
+   "rides": 2051716.0,
+   "gross_bookings": 38409358.10201526,
+   "rider_surplus": 48839219.57929303,
+   "avg_eta": 3.5495109473919335,
+   "avg_multiplier": 1.1174789391561377,
+   "unavailability": 0.001010102789106098,
+   "eta_target_rmse": 3.6729146992613866,
+   "rides_vs_default": -0.010787381454035239,
+   "gb_vs_default": -0.029626511643880304,
+   "cs_vs_default": -0.03820366639043282,
+   "control_error_vs_default": 0.17205195981218258
+  },
+  {
+   "belief": "Observational DML estimate",
+   "rides": 2057669.0,
+   "gross_bookings": 38893322.838321604,
+   "rider_surplus": 49585374.328584194,
+   "avg_eta": 3.3678746225107936,
+   "avg_multiplier": 1.1345946098960191,
+   "unavailability": 0.0007148596220478262,
+   "eta_target_rmse": 3.3766055444229424,
+   "rides_vs_default": -0.007917207064302878,
+   "gb_vs_default": -0.017399633283570082,
+   "cs_vs_default": -0.023509555625446654,
+   "control_error_vs_default": 0.07749770138942935
+  },
+  {
+   "belief": "Experiment, single pooled number",
+   "rides": 2069357.0,
+   "gross_bookings": 39130242.09470144,
+   "rider_surplus": 50028666.03665817,
+   "avg_eta": 3.32431459174083,
+   "avg_multiplier": 1.1378383111483563,
+   "unavailability": 0.000652434123712236,
+   "eta_target_rmse": 3.317911452104376,
+   "rides_vs_default": -0.002281964620628796,
+   "gb_vs_default": -0.011414108488768115,
+   "cs_vs_default": -0.014779761349089426,
+   "control_error_vs_default": 0.0587680189535138
+  },
+  {
+   "belief": "Experiment, per region x peak",
+   "rides": 2099634.0,
+   "gross_bookings": 40056699.87915885,
+   "rider_surplus": 51724559.62626831,
+   "avg_eta": 3.1964587736163135,
+   "avg_multiplier": 1.1346049655014996,
+   "unavailability": 0.00036679886619745653,
+   "eta_target_rmse": 3.048107418433332,
+   "rides_vs_default": 0.012315762575394462,
+   "gb_vs_default": 0.011991908079664215,
+   "cs_vs_default": 0.018617664955620894,
+   "control_error_vs_default": -0.027328275766581922
+  },
+  {
+   "belief": "Ground truth (oracle)",
+   "rides": 2095213.0,
+   "gross_bookings": 39960935.98063932,
+   "rider_surplus": 51528573.396179646,
+   "avg_eta": 3.2065142095973385,
+   "avg_multiplier": 1.1388601978307091,
+   "unavailability": 0.0003976919795374841,
+   "eta_target_rmse": 3.1224173352158764,
+   "rides_vs_default": 0.01018422537112662,
+   "gb_vs_default": 0.009572530280687275,
+   "cs_vs_default": 0.01475808572481041,
+   "control_error_vs_default": -0.0036154779670641846
+  }
+ ],
+ "meta": {
+  "n_days": 260,
+  "seed": 41,
+  "jitter_sd": 0.14,
+  "n_obs": 37432,
+  "n_exp": 37439,
+  "rounding_step": 0.25,
+  "eta_target": 4.5
+ }
+}

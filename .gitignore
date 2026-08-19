@@ -1,0 +1,7 @@
+node_modules/
+dashboard/dist/
+dashboard/dist-single/
+__pycache__/
+*.pyc
+.DS_Store
+analysis/*.log

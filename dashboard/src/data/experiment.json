@@ -1,0 +1,475 @@
+{
+ "truth": {
+  "rides": -0.028165214902563296,
+  "rides_sd": 0.0022250399132306064,
+  "gross_bookings": 0.006761891511785079,
+  "rider_surplus": 0.0013240892328282572,
+  "eta_minutes": -0.39955307182096267
+ },
+ "designs": [
+  {
+   "design": "Rider-level split (50/50 within each region-hour)",
+   "mean_estimate": -0.06497037485248479,
+   "bias": -0.03680515994992149,
+   "bias_pct_of_truth": -130.67594221186604,
+   "sd_across_draws": 0.0026921118264573,
+   "rmse": 0.03689939413150122,
+   "mean_se": 0.006550034800274979,
+   "coverage_95": 0.0,
+   "sign_correct": 1.0,
+   "mde_80": 0.01835319751037049,
+   "n_draws": 24,
+   "note": "Both arms share one driver pool. Treated riders are quoted a higher surge, ride less, and free up drivers - which shortens the wait for CONTROL riders too. The measured contrast is a within-cell price effect at a contaminated wait time, not the effect of running the policy."
+  },
+  {
+   "design": "Geo split (3 of 6 regions treated, naive means)",
+   "mean_estimate": 0.3688190704948748,
+   "bias": 0.3969842853974381,
+   "bias_pct_of_truth": 1409.4843116617187,
+   "sd_across_draws": 0.730241452740916,
+   "rmse": 0.8176981378741156,
+   "mean_se": 0.02197768759087519,
+   "coverage_95": 0.0,
+   "sign_correct": 0.4166666666666667,
+   "mde_80": 0.06158148062963228,
+   "n_draws": 24,
+   "note": "Regions differ by an order of magnitude in size, so a raw difference in means is dominated by which regions happened to be drawn. Six clusters is very little power."
+  },
+  {
+   "design": "Geo split + pre-period normalisation",
+   "mean_estimate": -0.06675539227875918,
+   "bias": -0.03859017737619588,
+   "bias_pct_of_truth": -137.01360884231642,
+   "sd_across_draws": 0.08506359453784294,
+   "rmse": 0.09177976143539143,
+   "mean_se": 0.006253767829478375,
+   "coverage_95": 0.08333333333333333,
+   "sign_correct": 0.6666666666666666,
+   "mde_80": 0.017523057458198408,
+   "n_draws": 24,
+   "note": "Dividing each cell by its pre-period mean removes the between-region level differences. Residual bias is real spillover: drivers relocate out of treated zones."
+  },
+  {
+   "design": "Switchback, 1h blocks",
+   "mean_estimate": -0.02174009781439794,
+   "bias": 0.0064251170881653545,
+   "bias_pct_of_truth": 22.812242371992728,
+   "sd_across_draws": 0.02522980855157477,
+   "rmse": 0.02552063349849562,
+   "mean_se": 0.0258665860676231,
+   "coverage_95": 0.9583333333333334,
+   "sign_correct": 0.7916666666666666,
+   "mde_80": 0.07247817416147992,
+   "n_draws": 24,
+   "block_hours": 1
+  },
+  {
+   "design": "Switchback, 2h blocks",
+   "mean_estimate": -0.03297648650571821,
+   "bias": -0.004811271603154914,
+   "bias_pct_of_truth": -17.08231809982406,
+   "sd_across_draws": 0.03561789202147917,
+   "rmse": 0.03519833528484221,
+   "mean_se": 0.034760867282150006,
+   "coverage_95": 0.9583333333333334,
+   "sign_correct": 0.7916666666666666,
+   "mde_80": 0.09739995012458431,
+   "n_draws": 24,
+   "block_hours": 2
+  },
+  {
+   "design": "Switchback, 4h blocks",
+   "mean_estimate": -0.027724736885195802,
+   "bias": 0.00044047801736749395,
+   "bias_pct_of_truth": 1.563907887411171,
+   "sd_across_draws": 0.042249659830517476,
+   "rmse": 0.04136243912279341,
+   "mean_se": 0.047341056453343404,
+   "coverage_95": 1.0,
+   "sign_correct": 0.75,
+   "mde_80": 0.1326496401822682,
+   "n_draws": 24,
+   "block_hours": 4
+  },
+  {
+   "design": "Switchback, 6h blocks",
+   "mean_estimate": -0.012337606872789666,
+   "bias": 0.015827608029773628,
+   "bias_pct_of_truth": 56.19558765849562,
+   "sd_across_draws": 0.05090287942109961,
+   "rmse": 0.05228435405306768,
+   "mean_se": 0.055647657618685197,
+   "coverage_95": 0.9583333333333334,
+   "sign_correct": 0.7083333333333334,
+   "mde_80": 0.15592473664755593,
+   "n_draws": 24,
+   "block_hours": 6
+  },
+  {
+   "design": "Switchback, 12h blocks",
+   "mean_estimate": -0.009797107364812463,
+   "bias": 0.01836810753775083,
+   "bias_pct_of_truth": 65.21557744648759,
+   "sd_across_draws": 0.07900291194757465,
+   "rmse": 0.07949079590350762,
+   "mean_se": 0.06365022678046627,
+   "coverage_95": 0.9166666666666666,
+   "sign_correct": 0.5,
+   "mde_80": 0.17834793543886648,
+   "n_draws": 24,
+   "block_hours": 12
+  },
+  {
+   "design": "Switchback, 24h blocks",
+   "mean_estimate": -0.02567742799720074,
+   "bias": 0.0024877869053625545,
+   "bias_pct_of_truth": 8.832834806938195,
+   "sd_across_draws": 0.03125365329595833,
+   "rmse": 0.030696584655562714,
+   "mean_se": 0.032590283305775125,
+   "coverage_95": 1.0,
+   "sign_correct": 0.7083333333333334,
+   "mde_80": 0.09131797382278191,
+   "n_draws": 24,
+   "block_hours": 24
+  },
+  {
+   "design": "Switchback 6h + 1h burn-in",
+   "mean_estimate": -0.013037373293992372,
+   "bias": 0.015127841608570924,
+   "bias_pct_of_truth": 53.711081775534936,
+   "sd_across_draws": 0.05806175360907132,
+   "rmse": 0.05881796938482742,
+   "mean_se": 0.06165380012847758,
+   "coverage_95": 0.9166666666666666,
+   "sign_correct": 0.75,
+   "mde_80": 0.1727539479599942,
+   "n_draws": 24,
+   "note": "Dropping the first hour of every block removes the worst of the carryover: the market needs time to settle after a policy flip.",
+   "variance_reduction_vs_base": -0.30105482439452524
+  },
+  {
+   "design": "Switchback 6h + CUPED",
+   "mean_estimate": -0.023221145435867657,
+   "bias": 0.004944069466695639,
+   "bias_pct_of_truth": 17.553814106512224,
+   "sd_across_draws": 0.0152065354823653,
+   "rmse": 0.01568590442224894,
+   "mean_se": 0.014788520897569456,
+   "coverage_95": 0.9583333333333334,
+   "sign_correct": 0.9583333333333334,
+   "mde_80": 0.04143743555498962,
+   "n_draws": 24,
+   "note": "Regression adjustment on the pre-period mean of the same region-hour-of-week cell. Pure variance reduction - it cannot fix bias.",
+   "variance_reduction_vs_base": 0.9107566509416914
+  }
+ ],
+ "block_curve": [
+  {
+   "block_hours": 1,
+   "bias": 0.0064251170881653545,
+   "abs_bias": 0.0064251170881653545,
+   "sd": 0.02522980855157477,
+   "rmse": 0.02552063349849562,
+   "mean_se": 0.0258665860676231,
+   "mde_80": 0.07247817416147992
+  },
+  {
+   "block_hours": 2,
+   "bias": -0.004811271603154914,
+   "abs_bias": 0.004811271603154914,
+   "sd": 0.03561789202147917,
+   "rmse": 0.03519833528484221,
+   "mean_se": 0.034760867282150006,
+   "mde_80": 0.09739995012458431
+  },
+  {
+   "block_hours": 4,
+   "bias": 0.00044047801736749395,
+   "abs_bias": 0.00044047801736749395,
+   "sd": 0.042249659830517476,
+   "rmse": 0.04136243912279341,
+   "mean_se": 0.047341056453343404,
+   "mde_80": 0.1326496401822682
+  },
+  {
+   "block_hours": 6,
+   "bias": 0.015827608029773628,
+   "abs_bias": 0.015827608029773628,
+   "sd": 0.05090287942109961,
+   "rmse": 0.05228435405306768,
+   "mean_se": 0.055647657618685197,
+   "mde_80": 0.15592473664755593
+  },
+  {
+   "block_hours": 12,
+   "bias": 0.01836810753775083,
+   "abs_bias": 0.01836810753775083,
+   "sd": 0.07900291194757465,
+   "rmse": 0.07949079590350762,
+   "mean_se": 0.06365022678046627,
+   "mde_80": 0.17834793543886648
+  },
+  {
+   "block_hours": 24,
+   "bias": 0.0024877869053625545,
+   "abs_bias": 0.0024877869053625545,
+   "sd": 0.03125365329595833,
+   "rmse": 0.030696584655562714,
+   "mean_se": 0.032590283305775125,
+   "mde_80": 0.09131797382278191
+  }
+ ],
+ "carryover": [
+  {
+   "hours_since_switch": 0,
+   "arm": "treatment",
+   "gap_pct": 3.359100948421471
+  },
+  {
+   "hours_since_switch": 0,
+   "arm": "control",
+   "gap_pct": -5.459770114942529
+  },
+  {
+   "hours_since_switch": 1,
+   "arm": "treatment",
+   "gap_pct": 6.160355864164032
+  },
+  {
+   "hours_since_switch": 1,
+   "arm": "control",
+   "gap_pct": -0.41506377809271555
+  },
+  {
+   "hours_since_switch": 2,
+   "arm": "treatment",
+   "gap_pct": 3.235294117647072
+  },
+  {
+   "hours_since_switch": 2,
+   "arm": "control",
+   "gap_pct": -2.315171351559499
+  },
+  {
+   "hours_since_switch": 3,
+   "arm": "treatment",
+   "gap_pct": 3.0265386787125834
+  },
+  {
+   "hours_since_switch": 3,
+   "arm": "control",
+   "gap_pct": -1.6180115670614015
+  },
+  {
+   "hours_since_switch": 4,
+   "arm": "treatment",
+   "gap_pct": 2.320328542094458
+  },
+  {
+   "hours_since_switch": 4,
+   "arm": "control",
+   "gap_pct": -1.2389380530973426
+  },
+  {
+   "hours_since_switch": 5,
+   "arm": "treatment",
+   "gap_pct": 2.5556295802798132
+  },
+  {
+   "hours_since_switch": 5,
+   "arm": "control",
+   "gap_pct": -2.809868807519095
+  },
+  {
+   "hours_since_switch": 6,
+   "arm": "treatment",
+   "gap_pct": 3.3997655334114967
+  },
+  {
+   "hours_since_switch": 6,
+   "arm": "control",
+   "gap_pct": -1.6802301108460682
+  },
+  {
+   "hours_since_switch": 7,
+   "arm": "treatment",
+   "gap_pct": 1.0360609169099746
+  },
+  {
+   "hours_since_switch": 7,
+   "arm": "control",
+   "gap_pct": -1.4967099007264864
+  },
+  {
+   "hours_since_switch": 8,
+   "arm": "treatment",
+   "gap_pct": -2.843163903234583
+  },
+  {
+   "hours_since_switch": 8,
+   "arm": "control",
+   "gap_pct": -1.5808656036446394
+  },
+  {
+   "hours_since_switch": 9,
+   "arm": "treatment",
+   "gap_pct": 0.8589511754068582
+  },
+  {
+   "hours_since_switch": 9,
+   "arm": "control",
+   "gap_pct": 0.15328019619865074
+  },
+  {
+   "hours_since_switch": 10,
+   "arm": "treatment",
+   "gap_pct": 3.6402266288952063
+  },
+  {
+   "hours_since_switch": 10,
+   "arm": "control",
+   "gap_pct": -3.3919389616851845
+  },
+  {
+   "hours_since_switch": 11,
+   "arm": "treatment",
+   "gap_pct": 2.6276475343573082
+  },
+  {
+   "hours_since_switch": 11,
+   "arm": "control",
+   "gap_pct": -1.0987442922374413
+  },
+  {
+   "hours_since_switch": 12,
+   "arm": "treatment",
+   "gap_pct": 3.501226826608473
+  },
+  {
+   "hours_since_switch": 12,
+   "arm": "control",
+   "gap_pct": -4.400052013913722
+  },
+  {
+   "hours_since_switch": 13,
+   "arm": "treatment",
+   "gap_pct": 1.6063567056802412
+  },
+  {
+   "hours_since_switch": 13,
+   "arm": "control",
+   "gap_pct": -2.8594659363231756
+  },
+  {
+   "hours_since_switch": 14,
+   "arm": "treatment",
+   "gap_pct": 2.3728587170668334
+  },
+  {
+   "hours_since_switch": 14,
+   "arm": "control",
+   "gap_pct": -0.8140531276778091
+  },
+  {
+   "hours_since_switch": 15,
+   "arm": "treatment",
+   "gap_pct": 1.8091451292246603
+  },
+  {
+   "hours_since_switch": 15,
+   "arm": "control",
+   "gap_pct": -0.8570284341209486
+  },
+  {
+   "hours_since_switch": 16,
+   "arm": "treatment",
+   "gap_pct": -1.329582469647633
+  },
+  {
+   "hours_since_switch": 16,
+   "arm": "control",
+   "gap_pct": -1.2629304236927936
+  },
+  {
+   "hours_since_switch": 17,
+   "arm": "treatment",
+   "gap_pct": 1.59424225964149
+  },
+  {
+   "hours_since_switch": 17,
+   "arm": "control",
+   "gap_pct": -1.2785803538154568
+  },
+  {
+   "hours_since_switch": 18,
+   "arm": "treatment",
+   "gap_pct": 0.638822675924942
+  },
+  {
+   "hours_since_switch": 18,
+   "arm": "control",
+   "gap_pct": -0.058743876697590736
+  },
+  {
+   "hours_since_switch": 19,
+   "arm": "treatment",
+   "gap_pct": 0.1412286895995436
+  },
+  {
+   "hours_since_switch": 19,
+   "arm": "control",
+   "gap_pct": -0.11489793482154198
+  },
+  {
+   "hours_since_switch": 20,
+   "arm": "treatment",
+   "gap_pct": 2.312658367301964
+  },
+  {
+   "hours_since_switch": 20,
+   "arm": "control",
+   "gap_pct": -3.071093935534009
+  },
+  {
+   "hours_since_switch": 21,
+   "arm": "treatment",
+   "gap_pct": 3.5740363188089646
+  },
+  {
+   "hours_since_switch": 21,
+   "arm": "control",
+   "gap_pct": -3.4717506451174955
+  },
+  {
+   "hours_since_switch": 22,
+   "arm": "treatment",
+   "gap_pct": 2.391257767302335
+  },
+  {
+   "hours_since_switch": 22,
+   "arm": "control",
+   "gap_pct": -1.0999770957397885
+  },
+  {
+   "hours_since_switch": 23,
+   "arm": "treatment",
+   "gap_pct": -0.6694251173112207
+  },
+  {
+   "hours_since_switch": 23,
+   "arm": "control",
+   "gap_pct": -0.9527336385671958
+  }
+ ],
+ "meta": {
+  "n_days": 45,
+  "seed": 77,
+  "n_draws": 24,
+  "control_eta_target": 4.5,
+  "treatment_eta_target": 3.2,
+  "metric": "rides",
+  "n_regions": 6,
+  "region_hours": 6480
+ }
+}
