@@ -12,7 +12,7 @@ export default function Literature() {
 
   return (
     <>
-      <div className="eyebrow">06 · Literature review</div>
+      <div className="eyebrow">07 · Literature review</div>
       <h1>What is already known, and who established it</h1>
       <p className="lede">
         {total} primary sources across four themes, each with the findings actually read

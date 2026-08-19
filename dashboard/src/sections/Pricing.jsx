@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Line, Area, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, ReferenceDot,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, ChartTooltip } from '../components/ui';
+import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtPct, fmtCompact } from '../theme';
 import pricing from '../data/pricing.json';
 
@@ -95,7 +95,7 @@ export default function Pricing({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">01 · Surge pricing engine</div>
+      <div className="eyebrow">02 · Surge pricing engine</div>
       <h1>What should the price be right now?</h1>
       <p className="lede">
         Lyft has published the structure of its pricing engine across four
@@ -104,6 +104,26 @@ export default function Pricing({ dark }) {
         and adds the arm that makes the comparison honest: a grid-searched optimal
         static price.
       </p>
+
+      <Verdict
+        points={[
+          { value: `+${((ptv1.rides / stat.rides - 1) * 100).toFixed(0)}%`,
+            label: 'rides vs. best flat fare', tone: 'var(--good)' },
+          { value: `+${((ptv1.gross_bookings / stat.gross_bookings - 1) * 100).toFixed(1)}%`,
+            label: 'gross bookings', tone: 'var(--good)' },
+          { value: `${flat.avg_eta.toFixed(1)} → ${ptv2.avg_eta.toFixed(1)} min`,
+            label: 'average wait, no surge → PTv2' },
+          { value: `${lossUnder.toFixed(0)}% vs ${lossOver.toFixed(0)}%`,
+            label: 'welfare lost pricing 30% under vs. over' },
+        ]}
+      >
+        <strong>Dynamic pricing beats an optimised flat fare on every axis</strong> — not
+        just on revenue, which the standard theory says should be a wash, but on volume
+        and service level too, because this market is anything but stationary. And in a
+        supply-starved zone, <strong>raising</strong> the price from 1.00× to{' '}
+        {peak.multiplier.toFixed(2)}× takes completed trips from{' '}
+        {lowPrice.rides_per_hr.toFixed(0)} to {peak.rides_per_hr.toFixed(0)} an hour.
+      </Verdict>
 
       <h2>The four generations, as published</h2>
       <div className="grid grid-4">

@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, ComposedChart, Line, Area, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, Cell, ErrorBar,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, ChartTooltip } from '../components/ui';
+import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtPct } from '../theme';
 import ex from '../data/experiment.json';
 
@@ -14,6 +14,7 @@ export default function Experiments({ dark }) {
   const user = D[0];
   const geo = D[1];
   const sb6 = D.find((d) => d.design === 'Switchback, 6h blocks');
+  const sb1 = D.find((d) => d.design === 'Switchback, 1h blocks');
   const cuped = D.find((d) => d.design.includes('CUPED'));
   const burn = D.find((d) => d.design.includes('burn-in'));
 
@@ -62,7 +63,7 @@ export default function Experiments({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">04 · Experiment design</div>
+      <div className="eyebrow">05 · Experiment design</div>
       <h1>How do we measure a pricing change without fooling ourselves?</h1>
       <p className="lede">
         The treatment is a real decision: tighten PTv2's service target from a
@@ -71,6 +72,25 @@ export default function Experiments({ dark }) {
         entirely on control and entirely on treatment. That global effect is the answer
         every design below is graded against.
       </p>
+
+      <Verdict
+        points={[
+          { value: `${(truth * 100).toFixed(2)}%`, label: 'true effect on rides' },
+          { value: `${(user.mean_estimate * 100).toFixed(2)}%`,
+            label: 'what a rider-level A/B reports', tone: 'var(--bad)' },
+          { value: `${(sb1.mean_estimate * 100).toFixed(2)}%`,
+            label: 'what a 1-hour switchback reports', tone: 'var(--good)' },
+          { value: fmtPct(cuped.variance_reduction_vs_base, 0),
+            label: 'variance removed by CUPED', tone: 'var(--good)' },
+        ]}
+      >
+        <strong>Randomise on time, not on riders or on geography.</strong> A rider-level
+        split reports {(user.mean_estimate / truth).toFixed(1)}× the true effect and its
+        95% interval covers the truth {fmtPct(user.coverage_95, 0)} of the time; a naive
+        geo split gets the <em>sign</em> wrong {fmtPct(1 - geo.sign_correct, 0)} of the
+        time. Switchbacks work, and CUPED makes them{' '}
+        {(sb6.mde_80 / cuped.mde_80).toFixed(1)}× more sensitive.
+      </Verdict>
 
       <Tiles cols={4}>
         <Tile

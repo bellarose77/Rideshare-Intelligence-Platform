@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ReferenceLine, Cell, ScatterChart, Scatter, ErrorBar, ZAxis, LabelList,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, ChartTooltip } from '../components/ui';
+import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtNum } from '../theme';
 import el from '../data/elasticity.json';
 
@@ -42,7 +42,7 @@ export default function Causal({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">03 · Price elasticity &amp; causal inference</div>
+      <div className="eyebrow">04 · Price elasticity &amp; causal inference</div>
       <h1>How much does demand actually respond to price?</h1>
       <p className="lede">
         The elasticity is the single parameter a PrimeTime-style controller cannot run
@@ -51,6 +51,28 @@ export default function Causal({ dark }) {
         raises the price precisely when demand is high. Eight estimators, one known
         ground truth, and a couple of uncomfortable surprises.
       </p>
+
+      <Verdict
+        points={[
+          { value: `${naive.bias_pct >= 0 ? '+' : ''}${naive.bias_pct.toFixed(0)}%`,
+            label: 'bias, naive OLS', tone: 'var(--bad)' },
+          { value: `${supplyBad.bias_pct >= 0 ? '+' : ''}${supplyBad.bias_pct.toFixed(0)}%`,
+            label: 'bias, textbook supply-shifter IV', tone: 'var(--bad)' },
+          { value: `${gold.bias_pct >= 0 ? '+' : ''}${gold.bias_pct.toFixed(1)}%`,
+            label: 'bias, randomised price experiment', tone: 'var(--good)' },
+          { value: `${(el.truth.structural / el.truth.global_equilibrium).toFixed(1)}×`,
+            label: 'spread between four valid elasticities' },
+        ]}
+      >
+        <strong>Only randomisation gets it right — and the textbook instrument is
+        invalid here.</strong> A driver-supply shock is the classic way to identify a
+        demand curve; in a congested marketplace supply also moves conversion directly
+        through wait time, so the exclusion restriction fails by construction. Worse,
+        there is no single elasticity to find: four legitimate definitions span{' '}
+        {el.truth.global_equilibrium.toFixed(2)}–{el.truth.structural.toFixed(2)}, and
+        quoting the wrong one to a finance team is a{' '}
+        {(el.truth.structural / el.truth.global_equilibrium).toFixed(1)}× error.
+      </Verdict>
 
       <Callout>
         <strong>The setup.</strong> The simulator's true elasticity is heterogeneous by

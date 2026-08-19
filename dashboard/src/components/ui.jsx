@@ -38,6 +38,29 @@ export function Tile({ label, value, note, tone }) {
   );
 }
 
+export function Verdict({ label = 'Result', children, points }) {
+  return (
+    <div className="verdict">
+      <div className="verdict-tag">{label}</div>
+      <div className="verdict-body">
+        <div className="verdict-lead">{children}</div>
+        {points && (
+          <div className="verdict-points">
+            {points.map((p) => (
+              <div className="verdict-point" key={p.label}>
+                <span className="verdict-value" style={p.tone ? { color: p.tone } : undefined}>
+                  {p.value}
+                </span>
+                <span className="verdict-label">{p.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function Callout({ children, neutral }) {
   return <div className={`callout${neutral ? ' neutral' : ''}`}>{children}</div>;
 }

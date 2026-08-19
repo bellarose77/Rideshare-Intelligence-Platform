@@ -11,6 +11,40 @@ Python in `analysis/` or quoted from a linked primary source.
 
 ---
 
+## Executive summary
+
+**Five questions a pricing team has to answer, asked in a place where the right
+answer is known.** In every one, the obvious approach is not merely imprecise —
+it is wrong in a specific, measurable direction.
+
+| The obvious approach | What it costs | The better approach |
+|---|---|---|
+| A/B test riders 50/50 | overstates the effect by **131%** | switchback on time blocks, analysed at the block level |
+| Repeat last week (seasonal naive) | **60%** more forecast error | LightGBM with a Poisson objective |
+| One well-chosen flat fare | **31%** fewer rides | a PrimeTime-style controller |
+| Regress rides on price | elasticity **+19%** biased | a randomised price perturbation |
+| Send the nearest free driver | **9%** fewer riders matched | batch bipartite matching |
+
+**Three findings I did not expect.**
+
+1. **Under-pricing destroys trips, it does not just leave money on the table.** In
+   a supply-starved zone, raising the price from 1.00× to 2.40× took
+   completed trips from 63 to 136 per hour. Cheap rides nobody can
+   be matched to are not rides.
+2. **The textbook instrument is invalid in a marketplace.** A driver-supply shock
+   is the classic way to identify a demand curve; here supply also moves rider
+   conversion directly through wait time, so the exclusion restriction fails and
+   the estimate lands +37% high.
+3. **There is no single price elasticity.** Four legitimate definitions differ by
+   4.0×, from 0.32 (city-wide, after supply re-enters) to
+   1.31 (structural, wait time held fixed).
+
+**Three things that did not work,** reported because a benchmark that only shows
+the wins is not a benchmark: burn-in periods made the switchback worse
+(20% more variance); a finer value-function state space made dispatch
+worse; and the value-function dispatch gain is an order of magnitude below the
+−13% unavailability Lyft reports in production.
+
 ## Why a simulator
 
 A causal estimator cannot be graded on real data, because the true parameter is
@@ -35,6 +69,10 @@ that a normal case study cannot:
 ## Repository layout
 
 ```
+start.bat               Windows: double-click to install deps and launch the
+                        dashboard in your browser
+build.bat               Windows: produce dist/ and a single-file dist-single/
+
 analysis/
   simulator.py          the marketplace: demand, supply, wait-time law,
                         conversion curve, PTv0-PTv3 pricing policies, and the
@@ -61,7 +99,19 @@ dashboard/
                         deficiency in both light and dark modes)
 ```
 
-## Reproducing it
+## Running it
+
+**Windows** — double-click **`start.bat`**. It checks for Node, installs the npm
+dependencies on first run, and opens the dashboard in your browser. `build.bat`
+produces a static site and a single self-contained HTML file.
+
+**macOS / Linux**
+
+```bash
+cd dashboard && npm install && npm run dev
+```
+
+## Reproducing the numbers
 
 Requires Python 3.11+ and Node 20+.
 

@@ -3,18 +3,14 @@ import {
   ResponsiveContainer, ComposedChart, Line, Area, XAxis, YAxis,
   CartesianGrid, Tooltip,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, ChartTooltip } from '../components/ui';
-import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtNum, fmtPct } from '../theme';
+import { Card, Callout, Table, Legend, ChartTooltip } from '../components/ui';
+import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtNum } from '../theme';
 import pricing from '../data/pricing.json';
-import forecast from '../data/forecast.json';
-import elasticity from '../data/elasticity.json';
-import experiment from '../data/experiment.json';
-import dispatch from '../data/dispatch.json';
 
 const CHAPTERS = [
   {
     id: 'pricing',
-    n: '01',
+    n: '02',
     title: 'Surge pricing engine',
     q: 'What should the price be right now?',
     a:
@@ -24,7 +20,7 @@ const CHAPTERS = [
   },
   {
     id: 'forecast',
-    n: '02',
+    n: '03',
     title: 'Demand forecasting',
     q: 'How many requests are coming, and how sure are we?',
     a:
@@ -34,7 +30,7 @@ const CHAPTERS = [
   },
   {
     id: 'causal',
-    n: '03',
+    n: '04',
     title: 'Price elasticity',
     q: 'How much does demand actually respond to price?',
     a:
@@ -45,7 +41,7 @@ const CHAPTERS = [
   },
   {
     id: 'experiments',
-    n: '04',
+    n: '05',
     title: 'Experiment design',
     q: 'How do we measure a pricing change without fooling ourselves?',
     a:
@@ -56,7 +52,7 @@ const CHAPTERS = [
   },
   {
     id: 'dispatch',
-    n: '05',
+    n: '06',
     title: 'Dispatch & matching',
     q: 'Which driver should take this ride?',
     a:
@@ -68,19 +64,7 @@ const CHAPTERS = [
 
 export default function Overview({ onNavigate, dark }) {
   const S = dark ? SERIES_DARK : SERIES_LIGHT;
-  const best = pricing.summary.find((r) => r.policy.startsWith('PTv1'));
-  const staticBest = pricing.summary.find((r) => r.policy.startsWith('Best static'));
-  const gbm = forecast.headline[0];
-  const snaive = forecast.headline.find((r) => r.model.startsWith('Seasonal naive'));
-  const gold = elasticity.estimators.find((e) => e.family === 'experimental');
-  const naive = elasticity.estimators[0];
-  const userSplit = experiment.designs[0];
-  const sb = experiment.designs.find((d) => d.design === 'Switchback, 1h blocks');
-  const val = dispatch.policies.find((p) => p.policy === 'value');
-  const hung = dispatch.policies.find((p) => p.policy === 'hungarian');
 
-  const wgcPeak = pricing.wgc_peak;
-  const wgcFlat = pricing.wgc_curve.find((r) => Math.abs(r.multiplier - 1) < 1e-9);
 
   const profile = pricing.hourly_profile.map((r) => ({
     ...r,
@@ -89,7 +73,7 @@ export default function Overview({ onNavigate, dark }) {
 
   return (
     <>
-      <div className="eyebrow">Data science portfolio · marketplace &amp; pricing</div>
+      <div className="eyebrow">01 · The simulated market</div>
       <h1>A ride-hail marketplace, rebuilt from the published record</h1>
       <p className="lede">
         Six city zones, 150 simulated days, 21,600 region-hours of riders, drivers,
@@ -98,50 +82,14 @@ export default function Overview({ onNavigate, dark }) {
         and then used as a test bed where the right answer is known.
       </p>
       <p>
-        Everything on the following pages is computed. The simulator has ground-truth
-        parameters, so a forecasting model can be scored on error, a causal estimator
-        can be scored on <em>bias</em>, and an experiment design can be scored on
-        whether it recovers an effect we can independently calculate. Where a number
-        comes from the literature instead of from this code, it is linked to the
-        primary source it was read from.
+        This page describes the market itself: what arrives, what riders wait, and how
+        the six zones differ. Everything on the following pages is computed from it. The
+        simulator has ground-truth parameters, so a forecasting model can be scored on
+        error, a causal estimator can be scored on <em>bias</em>, and an experiment
+        design can be scored on whether it recovers an effect we can independently
+        calculate. Where a number comes from the literature instead of from this code,
+        it is linked to the primary source it was read from.
       </p>
-
-      <h2>What the benchmarks found</h2>
-      <Tiles cols={4}>
-        <Tile
-          label="Dynamic vs. best static price"
-          value={`+${((best.rides / staticBest.rides - 1) * 100).toFixed(0)}%`}
-          note={`rides, at +${((best.gross_bookings / staticBest.gross_bookings - 1) * 100).toFixed(1)}% bookings`}
-          tone="var(--good)"
-        />
-        <Tile
-          label="Forecast error vs. seasonal naive"
-          value={`−${((1 - gbm.mase / snaive.mase) * 100).toFixed(0)}%`}
-          note={`MASE ${gbm.mase.toFixed(3)} · ${gbm.model}`}
-          tone="var(--good)"
-        />
-        <Tile
-          label="Naive elasticity estimate error"
-          value={`+${naive.bias_pct.toFixed(0)}%`}
-          note={`vs. +${gold.bias_pct.toFixed(1)}% from a randomised price experiment`}
-          tone="var(--bad)"
-        />
-        <Tile
-          label="Rider-level A/B error"
-          value={`${(userSplit.mean_estimate / experiment.truth.rides).toFixed(1)}×`}
-          note={`overstates a −${(-experiment.truth.rides * 100).toFixed(1)}% effect as −${(-userSplit.mean_estimate * 100).toFixed(1)}%`}
-          tone="var(--bad)"
-        />
-      </Tiles>
-
-      <Callout>
-        <strong>The through-line.</strong> Four of the five sections end at the same
-        place: in a marketplace, the thing you measure is not the thing you changed.
-        Prices move wait times, wait times move demand, demand moves driver earnings,
-        and driver earnings move supply — so a price experiment, a demand forecast and
-        an A/B test each measure a different slice of one feedback loop. Most of the
-        engineering here is about being explicit about which slice.
-      </Callout>
 
       <h2>The market being simulated</h2>
       <div className="grid grid-2">
@@ -276,7 +224,7 @@ export default function Overview({ onNavigate, dark }) {
               className="mono"
               style={{ color: 'var(--accent)', fontWeight: 700, fontSize: 13 }}
             >
-              06
+              07
             </span>
             <div>
               <h3 style={{ marginBottom: 4 }}>Literature review</h3>
@@ -300,49 +248,6 @@ export default function Overview({ onNavigate, dark }) {
           </div>
         </Card>
       </div>
-
-      <h2>Headline results, all in one place</h2>
-      <Card sub="Each row links to the section that produced it. Percentages are computed from the simulation outputs shipped with this dashboard.">
-        <Table
-          columns={[
-            { key: 'q', label: 'Question' },
-            { key: 'r', label: 'Result' },
-            { key: 'w', label: 'Why it matters' },
-          ]}
-          rows={[
-            {
-              q: 'Is surge worth building over a well-chosen flat price?',
-              r: `Yes on every axis: +${((best.rides / staticBest.rides - 1) * 100).toFixed(0)}% rides, +${((best.gross_bookings / staticBest.gross_bookings - 1) * 100).toFixed(1)}% bookings and +${((best.rider_surplus / staticBest.rider_surplus - 1) * 100).toFixed(0)}% rider surplus vs. the revenue-optimal constant price`,
-              w: 'The static-equals-dynamic result assumes a stationary market. This one swings six-fold a day, which is exactly where reacting to a forecast pays.',
-            },
-            {
-              q: 'Can under-pricing reduce the number of trips?',
-              r: `Yes — in a stressed market, moving from 1.00× to ${wgcPeak.multiplier.toFixed(2)}× raised completed trips from ${wgcFlat.rides_per_hr.toFixed(0)} to ${wgcPeak.rides_per_hr.toFixed(0)} per hour (+${((wgcPeak.rides_per_hr / wgcFlat.rides_per_hr - 1) * 100).toFixed(0)}%)`,
-              w: 'The wild goose chase. Cheap rides that nobody can be matched to are not rides.',
-            },
-            {
-              q: 'How well can demand be forecast an hour ahead?',
-              r: `MASE ${gbm.mase.toFixed(3)} (${((1 - gbm.mase / snaive.mase) * 100).toFixed(0)}% better than seasonal naive), WAPE ${fmtPct(gbm.wape, 1)}`,
-              w: 'Sets the ceiling on how well any surge controller can pre-position price and supply.',
-            },
-            {
-              q: 'Does flexible ML fix a confounded elasticity?',
-              r: `Not reliably — the textbook supply-shifter IV lands ${elasticity.estimators.find((e) => e.method.includes('no wait control')).bias_pct.toFixed(0)}% off, while double ML happens to land ${elasticity.estimators.find((e) => e.method.startsWith('Double ML')).bias_pct.toFixed(1)}% off by accidentally exploiting the engine's own forecast noise`,
-              w: 'Orthogonalisation removes regularisation bias, never omitted-variable bias. Getting close by luck is not identification.',
-            },
-            {
-              q: 'Which experiment design measures a pricing change correctly?',
-              r: `Switchback, 1h blocks: bias ${(sb.bias * 100).toFixed(2)} pp on a ${(experiment.truth.rides * 100).toFixed(2)}% effect, 95% CI coverage ${fmtPct(sb.coverage_95, 0)}`,
-              w: 'Rider-level and geo splits both fail; the randomisation unit has to be time.',
-            },
-            {
-              q: 'Does a learned value function beat ETA-greedy dispatch?',
-              r: `Modestly: ${((val.matched / hung.matched - 1) * 100).toFixed(1)}% more rides matched and ${((val.abandon_rate / hung.abandon_rate - 1) * 100).toFixed(1)}% unavailability vs. bipartite matching on wait time alone — an order of magnitude less than Lyft reports in production`,
-              w: 'Same mechanism, far less headroom: six coarse zones and no repositioning lever. Worth knowing before building it.',
-            },
-          ]}
-        />
-      </Card>
 
       <Callout neutral>
         <strong>On synthetic data.</strong> Nothing here uses proprietary data, and

@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Line, Area, Bar, BarChart, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, Cell,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, ChartTooltip } from '../components/ui';
+import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, GRID_PROPS, fmtNum, fmtPct } from '../theme';
 import forecast from '../data/forecast.json';
 
@@ -41,7 +41,7 @@ export default function Forecasting({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">02 · Demand forecasting</div>
+      <div className="eyebrow">03 · Demand forecasting</div>
       <h1>How many requests are coming, and how sure are we?</h1>
       <p className="lede">
         A surge controller is only as good as the demand forecast it prices against.
@@ -50,6 +50,25 @@ export default function Forecasting({ dark }) {
         of six-zone hourly demand — scored on MASE against a seasonal-naive baseline,
         then extended to prediction intervals that are calibrated rather than hoped for.
       </p>
+
+      <Verdict
+        points={[
+          { value: best.mase.toFixed(3), label: `MASE · ${best.model}` },
+          { value: `−${((1 - best.mase / snaive.mase) * 100).toFixed(0)}%`,
+            label: 'error vs. seasonal naive', tone: 'var(--good)' },
+          { value: fmtPct(best.wape, 2), label: 'weighted absolute % error' },
+          { value: `${fmtPct(q.coverage_80, 0)} → ${fmtPct(q.coverage_80_conformal, 0)}`,
+            label: '80% interval coverage, conformalised', tone: 'var(--good)' },
+        ]}
+      >
+        <strong>Gradient boosting on lag, calendar and weather features wins</strong>, in
+        the same order the M5 competition found — and the interesting part is not the
+        point forecast but the interval: raw quantile regression claims 80% coverage and
+        delivers {fmtPct(q.coverage_80, 0)}. Conformalising it on a held-out window fixes
+        that, at the cost of a{' '}
+        {(((q.mean_interval_width_conformal / q.mean_interval_width) - 1) * 100).toFixed(0)}%
+        wider band.
+      </Verdict>
 
       <Callout>
         <strong>Protocol first, models second.</strong> Every number below comes from a

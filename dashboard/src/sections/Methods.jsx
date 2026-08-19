@@ -75,7 +75,7 @@ export default function Methods() {
 
   return (
     <>
-      <div className="eyebrow">07 · Methods &amp; reproduction</div>
+      <div className="eyebrow">08 · Methods &amp; reproduction</div>
       <h1>How every number here was produced</h1>
       <p className="lede">
         Two simulators and five benchmark scripts, all in Python with numpy, pandas,

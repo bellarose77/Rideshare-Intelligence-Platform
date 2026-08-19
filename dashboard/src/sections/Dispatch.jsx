@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis,
   CartesianGrid, Tooltip,
 } from 'recharts';
-import { Card, Tiles, Tile, Callout, Table, Legend, ChartTooltip } from '../components/ui';
+import { Card, Tiles, Tile, Callout, Table, Legend, Verdict, ChartTooltip } from '../components/ui';
 import { SERIES_LIGHT, SERIES_DARK, SEQ, GRID_PROPS, fmtNum, fmtPct } from '../theme';
 import dp from '../data/dispatch.json';
 
@@ -51,7 +51,7 @@ export default function Dispatch({ dark }) {
 
   return (
     <>
-      <div className="eyebrow">05 · Dispatch &amp; matching</div>
+      <div className="eyebrow">06 · Dispatch &amp; matching</div>
       <h1>Which driver should take this ride?</h1>
       <p className="lede">
         A separate, finer-grained simulator: a 14×14-cell city, {dp.meta.n_drivers}{' '}
@@ -64,6 +64,27 @@ export default function Dispatch({ dark }) {
         touch, because sharing one random stream would let each policy quietly perturb
         its own demand.
       </p>
+
+      <Verdict
+        points={[
+          { value: `+${((hung.matched / greedy.matched - 1) * 100).toFixed(1)}%`,
+            label: 'rides, batch matching vs. greedy', tone: 'var(--good)' },
+          { value: `${((hung.avg_pickup_min / greedy.avg_pickup_min - 1) * 100).toFixed(0)}%`,
+            label: 'pickup time', tone: 'var(--good)' },
+          { value: `+${((val.matched / hung.matched - 1) * 100).toFixed(1)}%`,
+            label: 'further gain from the value function' },
+          { value: `${((val.abandon_rate / hung.abandon_rate - 1) * 100).toFixed(1)}%`,
+            label: 'unavailability from the value function' },
+        ]}
+      >
+        <strong>Almost all of the gain is in batching, not in the clever part.</strong>{' '}
+        Solving the whole batch jointly instead of one request at a time serves{' '}
+        {((hung.matched / greedy.matched - 1) * 100).toFixed(1)}% more riders with the
+        same fleet. The learned value function adds a genuine but small further{' '}
+        {((val.matched / hung.matched - 1) * 100).toFixed(1)}% — an order of magnitude
+        less than Lyft reports in production, and this section is mostly about why that
+        gap exists.
+      </Verdict>
 
       <Callout>
         <strong>Three policies, increasing in sophistication.</strong> Greedy hands the

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './styles.css';
 
+import Summary from './sections/Summary';
 import Overview from './sections/Overview';
 import Pricing from './sections/Pricing';
 import Forecasting from './sections/Forecasting';
@@ -11,7 +12,8 @@ import Literature from './sections/Literature';
 import Methods from './sections/Methods';
 
 const SECTIONS = [
-  { id: 'overview', label: 'Overview', el: Overview },
+  { id: 'summary', label: 'Executive summary', el: Summary },
+  { id: 'overview', label: 'The simulated market', el: Overview },
   { id: 'pricing', label: 'Surge pricing engine', el: Pricing },
   { id: 'forecast', label: 'Demand forecasting', el: Forecasting },
   { id: 'causal', label: 'Price elasticity', el: Causal },
@@ -24,7 +26,7 @@ const SECTIONS = [
 export default function App() {
   const [active, setActive] = useState(() => {
     const h = window.location.hash.replace('#', '');
-    return SECTIONS.some((s) => s.id === h) ? h : 'overview';
+    return SECTIONS.some((s) => s.id === h) ? h : 'summary';
   });
   const [dark, setDark] = useState(
     () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
