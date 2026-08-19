@@ -12,8 +12,8 @@ export default function Causal({ dark }) {
   const truth = el.truth.structural;
   const gold = el.estimators.find((e) => e.family === 'experimental');
   const naive = el.estimators[0];
-  const dml = el.estimators.find((e) => e.method.startsWith('Double ML'));
   const rd = el.estimators.find((e) => e.method.startsWith('Fuzzy RD'));
+  const supplyBad = el.estimators.find((e) => e.method.includes('no wait control'));
   const hs = el.heterogeneity_summary;
   const dec = el.decomposition;
 
@@ -47,23 +47,28 @@ export default function Causal({ dark }) {
       <p className="lede">
         The elasticity is the single parameter a PrimeTime-style controller cannot run
         without: it is what you invert to turn a service target into a price. It is also
-        the parameter that observational data is structurally incapable of identifying,
-        because the surge engine raises the price precisely when demand is high. Seven
-        estimators, one known ground truth.
+        the parameter observational data struggles to identify, because the surge engine
+        raises the price precisely when demand is high. Eight estimators, one known
+        ground truth, and a couple of uncomfortable surprises.
       </p>
 
       <Callout>
         <strong>The setup.</strong> The simulator's true elasticity is heterogeneous by
         construction — it varies by zone and between peak and off-peak, spanning{' '}
         {Math.min(...het.map((r) => r.truth)).toFixed(2)}–
-        {Math.max(...het.map((r) => r.truth)).toFixed(2)}, inside the 0.9–1.4 band List,
-        Muir, Pope &amp; Sun estimate for Lyft Standard rides on 21M passengers. The
+        {Math.max(...het.map((r) => r.truth)).toFixed(2)}. The peak-hour values
+        straddle the 0.9–1.4 band List, Muir, Pope &amp; Sun estimate for Lyft Standard
+        rides on 21M passengers — five of six sit inside it, the Airport a little below
+        — and off-peak trips are scaled 1.18× more elastic on the reasoning that
+        discretionary travel is more price-sensitive than a commute, which pushes the
+        upper half of the range above the band. That scaling is a modelling choice, not
+        a published figure. The
         observation-weighted average is <strong>{truth.toFixed(4)}</strong>. Because we
         know it, each estimator can be scored on bias rather than on how tight its
         standard errors look.
       </Callout>
 
-      <h2>Seven estimators, one answer</h2>
+      <h2>Eight estimators, one answer</h2>
       <Tiles cols={4}>
         <Tile label="Ground truth" value={truth.toFixed(3)} note="observation-weighted mean elasticity" />
         <Tile
@@ -73,9 +78,9 @@ export default function Causal({ dark }) {
           tone="var(--bad)"
         />
         <Tile
-          label="Double machine learning"
-          value={dml.estimate.toFixed(3)}
-          note={`${dml.bias_pct >= 0 ? '+' : ''}${dml.bias_pct.toFixed(1)}% bias · still excludes truth`}
+          label="Textbook supply-shifter IV"
+          value={supplyBad.estimate.toFixed(3)}
+          note={`${supplyBad.bias_pct >= 0 ? '+' : ''}${supplyBad.bias_pct.toFixed(0)}% bias · exclusion restriction fails`}
           tone="var(--bad)"
         />
         <Tile
@@ -88,7 +93,7 @@ export default function Causal({ dark }) {
 
       <Card
         title="Estimate with 95% confidence interval, against the true value"
-        sub="Standard errors clustered by day. The dashed line is ground truth; an interval that does not cross it is an estimator that would have been confidently wrong."
+        sub="Standard errors clustered by day throughout (2SLS via linearmodels, so the second stage uses the actual regressor rather than its fitted values). The dashed line is ground truth; an interval that does not cross it is an estimator that would have been confidently wrong."
       >
         <Legend
           items={[
@@ -172,24 +177,32 @@ export default function Causal({ dark }) {
           rows={el.estimators}
         />
         <div className="card-foot">
-          Two results deserve to be read twice. <strong>Double machine learning is
-          still {dml.bias_pct.toFixed(1)}% off</strong> with a confidence interval that
-          excludes the truth — cross-fitting and Neyman-orthogonal scores remove
-          regularisation bias, and no quantity of flexible nuisance modelling removes an
-          unobserved confounder. And <strong>the textbook instrument fails</strong>: a
-          driver-supply shock is the classic supply shifter for identifying demand, but
-          in a congested marketplace supply <em>also</em> moves rider conversion directly
-          through wait time, so the exclusion restriction is violated by the physics of
-          the problem.
+          Three results deserve to be read twice. <strong>The textbook instrument
+          fails outright</strong>: a driver-supply shock is the classic supply shifter
+          for identifying a demand curve, but in a congested marketplace supply{' '}
+          <em>also</em> moves rider conversion directly through wait time. The exclusion
+          restriction is violated by the physics of the problem, and the estimate lands{' '}
+          {supplyBad.bias_pct.toFixed(0)}% high. <strong>Blocking that channel repairs
+          it</strong> — but only because we happen to know the true structural equation;
+          conditioning on a post-treatment variable is not a design you could defend on
+          data alone. And <strong>double machine learning lands close, for a reason
+          worth being nervous about</strong>: once calendar, weather, events and realised
+          wait time are flexibly partialled out, most of the price variation left over is
+          the pricing engine's own demand-forecast error, which happens to be exogenous.
+          DML is exploiting an accidental natural experiment. Orthogonalisation removes
+          regularisation bias; it never removes omitted-variable bias, and here it looks
+          right by luck rather than by design.
         </div>
       </Card>
 
       <h2>There is no such thing as "the" elasticity</h2>
       <Callout>
-        <strong>Four different numbers, differing by roughly 4×, all correctly called
-        "the price elasticity of demand".</strong> Which one you need depends entirely on
-        the decision. Quoting a structural elasticity to a finance team sizing a fare
-        change overstates the impact by a factor of three and a half.
+        <strong>Four different numbers, differing by{' '}
+        {(el.truth.structural / el.truth.global_equilibrium).toFixed(1)}×, all correctly
+        called "the price elasticity of demand".</strong> Which one you need depends
+        entirely on the decision. Quoting the structural elasticity to a finance team
+        sizing a city-wide fare change overstates the volume impact by exactly that
+        factor.
       </Callout>
 
       <Card>
@@ -220,16 +233,48 @@ export default function Causal({ dark }) {
           rows={ladder}
         />
         <div className="card-foot">
-          <strong>The arithmetic closes.</strong> Since rides = demand × C(price, wait),
-          the total price effect is the structural elasticity minus the wait-time
-          feedback: β<sub>total</sub> = β − β<sub>wait</sub> · (∂wait/∂ log p). Estimating
+          <strong>The arithmetic closes.</strong> Since rides = demand × C(price, wait)
+          and conversion falls in wait, the total price effect is
+          β<sub>total</sub> = β + β<sub>wait</sub> · (∂wait/∂ log p) — and because
+          raising the price frees drivers, ∂wait/∂ log p is negative, so the feedback
+          term shrinks the measured elasticity. Estimating
           the wait-time response from the same experiment gives ∂wait/∂ log p ={' '}
-          {dec.d_eta_d_logp.toFixed(2)} minutes, so the feedback term is{' '}
+          {dec.d_eta_d_logp.toFixed(2)} minutes, so the feedback term is −{' '}
           {dec.feedback_term.toFixed(3)} and the implied total is{' '}
           {dec.implied_total.toFixed(3)} against a directly measured{' '}
           {dec.measured_total.toFixed(3)} — agreement to within{' '}
           {(100 * Math.abs(dec.implied_total / dec.measured_total - 1)).toFixed(0)}%, the
           remainder being second-order terms and capacity censoring.
+        </div>
+      </Card>
+
+      <Card
+        title="Estimand C, zone by zone — and why the average hides the story"
+        sub="Holding one zone's price 12% up or down for 200 simulated days and measuring that zone's rides, averaged over two market seeds. Drivers are free to relocate between zones in response."
+      >
+        <Table
+          columns={[
+            { key: 'region', label: 'Zone' },
+            { key: 'elasticity', label: 'Sustained own-price elasticity', num: true,
+              render: (r) => (
+                <span className={r.elasticity < 0 ? 'down cell-strong' : 'cell-strong'}>
+                  {r.elasticity.toFixed(3)}
+                </span>
+              ) },
+          ]}
+          rows={el.truth.region_elasticities}
+        />
+        <div className="card-foot">
+          The Airport comes out <strong>negative</strong>: holding its price up for
+          months there raises its rides. That is not a bug, it is the wild goose chase
+          from the supply side. The Airport is the least price-sensitive zone in the
+          simulator (structural β {Math.min(...het.map((r) => r.truth)).toFixed(2)}), so
+          a sustained price rise costs it little demand while pulling drivers in from
+          neighbouring zones, and the shorter wait wins back more than the price lost.
+          Averaging these six numbers into a single "sustained elasticity" of{' '}
+          {el.truth.sustained_region.toFixed(3)} is exactly the kind of aggregation that
+          makes a marketplace metric look well-behaved when it is not — which is why the
+          per-zone values are printed rather than buried.
         </div>
       </Card>
 
@@ -393,11 +438,16 @@ export default function Causal({ dark }) {
           {(pv[1].control_error_vs_default * 100).toFixed(0)}% more control error. The
           segment-level experimental estimates deliver{' '}
           +{(bestBelief.gb_vs_default * 100).toFixed(2)}% bookings and{' '}
-          +{(bestBelief.cs_vs_default * 100).toFixed(2)}% rider surplus, and are
-          statistically indistinguishable from feeding the engine the true parameters.
-          These are low-single-digit gains — which is the right order of magnitude:
-          Lyft's own published incentive-optimisation work reports +0.5% incremental
-          bookings, and Uber's marketplace RL reports +0.52% driver earnings.
+          +{(bestBelief.cs_vs_default * 100).toFixed(2)}% rider surplus — the same
+          low-single-digit territory as feeding the engine its true parameters, and in
+          this particular run slightly ahead of it. Do not read anything into that
+          ordering: each row is a single deterministic simulation, not a replicated
+          experiment, so a gap of a few tenths of a percent between the last two rows is
+          noise. The finding that survives is the sign and the magnitude — a
+          well-identified elasticity is worth about a percent, a badly identified one
+          costs about three. That is the right order: Lyft's own published
+          incentive-optimisation work reports +0.5% incremental bookings for a lever of
+          comparable scope.
         </div>
       </Card>
 
@@ -407,7 +457,11 @@ export default function Causal({ dark }) {
         rider-experience cost, and would more likely lean on the surge-rounding
         discontinuity, which is exactly why the fuzzy RD arm is included (it lands{' '}
         {rd.bias_pct.toFixed(1)}% off with an interval that does cover the truth, at{' '}
-        {fmtNum(rd.n_in_band)} observations inside the bandwidth). All of this is
+        {fmtNum(rd.n_in_band)} observations inside the bandwidth — and note that its
+        running variable has to be centred on the rounding BOUNDARY, not on the displayed
+        surge level; centre it wrongly and both sides of the "discontinuity" face the
+        identical price, which identifies nothing while still returning a plausible
+        number). All of this is
         conditional on the simulator's functional form being right; the defensible claim
         is about the <em>relative ordering</em> of estimators under a known confounding
         structure, not about the numeric value of any elasticity in the real world.

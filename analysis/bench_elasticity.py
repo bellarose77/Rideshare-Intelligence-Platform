@@ -1,7 +1,7 @@
 """Benchmark 3 - recovering price elasticity in a two-sided marketplace.
 
 Ground truth is heterogeneous by construction: elasticity varies by region and
-between peak and off-peak, inside the 0.9-1.4 band List, Muir, Pope & Sun
+between peak and off-peak, straddling the 0.9-1.4 band List, Muir, Pope & Sun
 estimate for Lyft Standard rides ("Left-Digit Bias at Lyft", RESTUD 90(6),
 21M passengers / 177M sessions). Knowing the truth means every estimator can be
 scored on BIAS, not merely on standard errors.
@@ -35,6 +35,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 import lightgbm as lgb
+from linearmodels.iv import IV2SLS
 from sklearn.model_selection import KFold
 
 from simulator import simulate, latent_demand, TRUE_PARAMS, REGIONS
@@ -58,32 +59,52 @@ def _ols(y, X, cluster=None):
 
 
 def _iv2sls(y, d, Z, X, cluster=None):
-    """Hand-rolled 2SLS; returns (coef, se, first-stage F)."""
+    """2SLS via linearmodels; returns (coef, se, first-stage F).
+
+    Note on why this is not hand-rolled: plugging the fitted first stage into
+    a second OLS gives the right POINT estimate but the wrong standard error,
+    because statsmodels then forms residuals from the fitted regressor rather
+    than the actual one. The correct 2SLS variance uses y - X*b - d*c, and
+    getting it wrong understates the SE by roughly a factor of two here.
+    """
     y, d = np.asarray(y, float), np.asarray(d, float)
     Z, X = np.asarray(Z, float), np.asarray(X, float)
-    X1 = sm.add_constant(X if X.size else np.ones((len(y), 0)),
-                         has_constant="add")
-    first_rhs = np.column_stack([X1, Z])
-    first = sm.OLS(d, first_rhs).fit()
-    dhat = first.predict(first_rhs)
-    second_rhs = np.column_stack([X1, dhat])
-    kw = dict(cov_type="HC1")
+    exog = sm.add_constant(X if X.size else np.ones((len(y), 0)),
+                           has_constant="add")
+    kw = dict(cov_type="unadjusted")
     if cluster is not None:
-        kw = dict(cov_type="cluster",
-                  cov_kwds={"groups": np.asarray(cluster)})
-    second = sm.OLS(y, second_rhs).fit(**kw)
-    restricted = sm.OLS(d, X1).fit()
-    q = Z.shape[1]
-    n, k = first_rhs.shape
-    fstat = ((restricted.ssr - first.ssr) / q) / (first.ssr / (n - k))
-    return float(second.params[-1]), float(second.bse[-1]), float(fstat)
+        kw = dict(cov_type="clustered", clusters=np.asarray(cluster))
+    res = IV2SLS(y, exog, d.reshape(-1, 1), Z).fit(**kw)
+    coef = float(res.params.iloc[-1])
+    se = float(res.std_errors.iloc[-1])
+    try:
+        fs = res.first_stage.diagnostics
+        fstat = float(fs["f.stat"].iloc[0])
+    except Exception:                                    # pragma: no cover
+        first = sm.OLS(d, np.column_stack([exog, Z])).fit()
+        restricted = sm.OLS(d, exog).fit()
+        q = Z.shape[1]
+        n, k = len(y), exog.shape[1] + q
+        fstat = ((restricted.ssr - first.ssr) / q) / (first.ssr / (n - k))
+    return coef, se, fstat
 
 
 def _fe(df, cols):
     return pd.get_dummies(df[cols].astype(str), drop_first=True).to_numpy(float)
 
 
-def _dml(y, d, X, n_splits=5, seed=0):
+def _drop_collinear(X):
+    """Remove columns that are exact linear combinations of earlier ones."""
+    X = np.asarray(X, float)
+    keep, basis = [], None
+    for j in range(X.shape[1]):
+        cand = X[:, keep + [j]] if keep else X[:, [j]]
+        if np.linalg.matrix_rank(cand) == len(keep) + 1:
+            keep.append(j)
+    return X[:, keep]
+
+
+def _dml(y, d, X, n_splits=5, seed=0, cluster=None):
     """Cross-fitted partialling-out, Chernozhukov et al. (2018)."""
     y, d, X = np.asarray(y, float), np.asarray(d, float), np.asarray(X, float)
     ry, rd = np.zeros_like(y), np.zeros_like(d)
@@ -94,7 +115,11 @@ def _dml(y, d, X, n_splits=5, seed=0):
     for tr, te in kf.split(X):
         ry[te] = y[te] - lgb.LGBMRegressor(**prm).fit(X[tr], y[tr]).predict(X[te])
         rd[te] = d[te] - lgb.LGBMRegressor(**prm).fit(X[tr], d[tr]).predict(X[te])
-    m = sm.OLS(ry, rd).fit(cov_type="HC1")
+    kw = dict(cov_type="HC1")
+    if cluster is not None:
+        kw = dict(cov_type="cluster",
+                  cov_kwds={"groups": np.asarray(cluster)})
+    m = sm.OLS(ry, rd).fit(**kw)
     return float(m.params[0]), float(m.bse[0])
 
 
@@ -128,32 +153,41 @@ def run() -> dict:
 
     # C: global equilibrium. Scale every price in the city and measure.
     glob = {}
-    for sc in (0.95, 1.05):
-        d = simulate(policy="ptv2", seed=SEED + 3, demand=dem, n_days=140,
-                     price_scale=sc)
-        glob[sc] = float(d.rides.sum())
-    truth_global = float(-np.log(glob[1.05] / glob[0.95]) / np.log(1.05 / 0.95))
+    for sc in (0.88, 1.12):
+        vals = [float(simulate(policy="ptv2", seed=sd, demand=dem, n_days=200,
+                               price_scale=sc).rides.sum())
+                for sd in (SEED + 3, SEED + 4)]
+        glob[sc] = float(np.mean(vals))
+    truth_global = float(-np.log(glob[1.12] / glob[0.88]) / np.log(1.12 / 0.88))
 
     # C: sustained single-region change. Perturb ONE region for the whole
     #    horizon, so drivers have time to relocate toward or away from it.
+    # A +-5% shock on one region for 140 days is too small to separate from
+    # simulation noise, so this uses +-12% and averages two market seeds.
     n_r = len(REGIONS)
     local_est = []
     for r in range(n_r):
-        qs = {}
-        for sc in (0.95, 1.05):
-            v = np.ones(n_r)
-            v[r] = sc
-            d = simulate(policy="ptv2", seed=SEED + 3, demand=dem, n_days=140,
-                         price_scale=v)
-            qs[sc] = float(d[d.region_id == r].rides.sum())
-        local_est.append(-np.log(qs[1.05] / qs[0.95]) / np.log(1.05 / 0.95))
+        per_seed = []
+        for sd in (SEED + 3, SEED + 4):
+            qs = {}
+            for sc in (0.88, 1.12):
+                v = np.ones(n_r)
+                v[r] = sc
+                d = simulate(policy="ptv2", seed=sd, demand=dem, n_days=200,
+                             price_scale=v)
+                qs[sc] = float(d[d.region_id == r].rides.sum())
+            per_seed.append(-np.log(qs[1.12] / qs[0.88]) / np.log(1.12 / 0.88))
+        local_est.append(float(np.mean(per_seed)))
     truth_region = float(np.mean(local_est))
 
     # ------------------------------------------------ estimand A: structural
+    # `is_weekend` is deliberately absent: it is an exact linear combination
+    # of the day-of-week dummies, and a rank-deficient control matrix silently
+    # produces pseudo-inverse estimates in OLS while breaking 2SLS outright.
     ctrl_o = np.column_stack([_fe(obs, ["region_id", "hod", "dow"]),
-                              obs[["rain", "event", "is_weekend"]].to_numpy(float)])
+                              obs[["rain", "event"]].to_numpy(float)])
     ctrl_e = np.column_stack([_fe(exp, ["region_id", "hod", "dow"]),
-                              exp[["rain", "event", "is_weekend"]].to_numpy(float)])
+                              exp[["rain", "event"]].to_numpy(float)])
     rows = []
 
     m = _ols(obs.log_conv.to_numpy(), obs[["log_p"]].to_numpy(), cluster=obs.day)
@@ -184,36 +218,62 @@ def run() -> dict:
     Xd = np.column_stack([obs[["region_id", "hod", "dow", "is_weekend",
                                "rain", "event"]].to_numpy(float),
                           obs.eta.to_numpy()])
-    c, se = _dml(obs.log_conv.to_numpy(), obs.log_p.to_numpy(), Xd, seed=SEED)
+    c, se = _dml(obs.log_conv.to_numpy(), obs.log_p.to_numpy(), Xd, seed=SEED,
+                 cluster=obs.day)
     rows.append(dict(
         method="Double ML (cross-fitted LightGBM)", family="observational",
         estimate=float(-c), se=float(se),
-        note="Flexible nuisance models beat linear FE, but no amount of ML "
-             "repairs an unobserved confounder. Orthogonalisation removes "
-             "regularisation bias, not omitted-variable bias."))
+        note="Lands close - but for a reason worth being nervous about. Once "
+             "calendar, weather, events and realised wait time are partialled "
+             "out flexibly, most of the price variation left over is the "
+             "pricing engine's own demand-forecast error, which is exogenous. "
+             "DML is exploiting an accidental natural experiment, not solving "
+             "identification: it removes regularisation bias, never "
+             "omitted-variable bias."))
 
     c, se, f = _iv2sls(obs.log_conv.to_numpy(), obs.log_p.to_numpy(),
                        obs[["supply_shock"]].to_numpy(),
-                       np.column_stack([ctrl_o, obs.eta.to_numpy()]),
+                       _drop_collinear(ctrl_o), cluster=obs.day)
+    rows.append(dict(
+        method="2SLS - supply IV, no wait control", family="quasi-experimental",
+        estimate=float(-c), se=float(se), first_stage_f=f,
+        note="A supply shifter is the textbook instrument for demand, and in a "
+             "congested marketplace it is INVALID: more drivers online also "
+             "shortens the wait, which moves conversion directly. The "
+             "exclusion restriction fails and the estimate collapses."))
+
+    c, se, f = _iv2sls(obs.log_conv.to_numpy(), obs.log_p.to_numpy(),
+                       obs[["supply_shock"]].to_numpy(),
+                       _drop_collinear(np.column_stack(
+                           [ctrl_o, obs.eta.to_numpy()])),
                        cluster=obs.day)
     rows.append(dict(
-        method="2SLS - driver-supply shock IV", family="quasi-experimental",
+        method="2SLS - supply IV + wait control", family="quasi-experimental",
         estimate=float(-c), se=float(se), first_stage_f=f,
-        note="A supply shifter is the textbook instrument for demand - and it "
-             "is INVALID here. In a congested marketplace supply also moves "
-             "rider conversion directly through wait time, so the exclusion "
-             "restriction fails."))
+        note="Adding realised wait time blocks the leaking channel and the "
+             "estimate recovers - but wait time is post-treatment, so this is "
+             "a repair that only works because we happen to know the true "
+             "structural equation. It is not a design you could defend on "
+             "data alone."))
 
+    # The discontinuity is at the ROUNDING BOUNDARY, not at the centre of a
+    # displayed surge level. displayed = round(raw/step)*step, so the jump
+    # happens where raw mod step crosses step/2: below it the fare rounds
+    # down, above it the fare rounds up. Centring on the displayed level
+    # instead would put both sides on the SAME price and identify nothing.
     step = 0.25
     r = rd_df.copy()
-    r["cut"] = np.round(r.multiplier_raw / step) * step
-    r["run"] = r.multiplier_raw - r["cut"]
-    band = r[(r.run.abs() <= 0.09) & (r.multiplier_raw > 1.02)].copy()
+    r["run"] = (r.multiplier_raw % step) - step / 2.0
+    # Drop the floor and cap: the 1.00x and 3.00x point masses are not
+    # produced by rounding and would enter the comparison on one side only.
+    band = r[(r.run.abs() <= 0.09)
+             & (r.multiplier_raw > 1.02)
+             & (r.multiplier_raw < 2.98)].copy()
     band["above"] = (band.run > 0).astype(float)
-    Xrd = np.column_stack([band.run.to_numpy(), band.above.to_numpy(),
-                           (band.run * band.above).to_numpy(),
-                           band.eta.to_numpy(),
-                           _fe(band, ["region_id", "hod"])])
+    Xrd = _drop_collinear(np.column_stack([
+        band.run.to_numpy(), band.above.to_numpy(),
+        (band.run * band.above).to_numpy(), band.eta.to_numpy(),
+        _fe(band, ["region_id", "hod"])]))
     mq = _ols(band.log_conv.to_numpy(), Xrd, cluster=band.day)
     mp = _ols(band.log_p.to_numpy(), Xrd, cluster=band.day)
     jq, jp = float(mq.params[2]), float(mp.params[2])
@@ -225,14 +285,15 @@ def run() -> dict:
         estimate=float(fuzzy), se=float(se_f),
         rd_price_jump=jp, rd_conv_jump=jq, n_in_band=int(len(band)),
         note=f"Displayed surge is quantised to {step:g}x steps. Crossing a "
-             f"rounding threshold moves price {100*jp:.1f}% and conversion "
-             f"{100*jq:.1f}% while latent demand runs smoothly through it. "
+             f"rounding boundary moves the fare {100*jp:+.1f}% and conversion "
+             f"{100*jq:+.1f}% while latent demand runs smoothly through it. "
              f"This is the Cohen/Hahn/Hall/Levitt/Metcalfe design used on "
              f"Uber data to estimate consumer surplus."))
 
     c, se, f = _iv2sls(exp.log_conv.to_numpy(), exp.log_p.to_numpy(),
                        exp[["price_jitter"]].to_numpy(),
-                       np.column_stack([ctrl_e, exp.eta.to_numpy()]),
+                       _drop_collinear(np.column_stack(
+                           [ctrl_e, exp.eta.to_numpy()])),
                        cluster=exp.day)
     rows.append(dict(
         method="Randomised price experiment (2SLS)", family="experimental",
@@ -251,15 +312,19 @@ def run() -> dict:
 
     # ------------------------------------- estimands B and C from experiment
     cB, seB, _ = _iv2sls(exp.log_q.to_numpy(), exp.log_p.to_numpy(),
-                         exp[["price_jitter"]].to_numpy(), ctrl_e,
-                         cluster=exp.day)
+                         exp[["price_jitter"]].to_numpy(),
+                         _drop_collinear(ctrl_e), cluster=exp.day)
     # Decomposition check: log q = log(demand) + log C(p, ETA), so
     #   d log q / d log p = -beta_struct - beta_eta * (d ETA / d log p).
     # Estimate the wait-time response to price from the same experiment and
     # verify the arithmetic closes.
     cE, seE, _ = _iv2sls(exp.eta.to_numpy(), exp.log_p.to_numpy(),
-                         exp[["price_jitter"]].to_numpy(), ctrl_e,
-                         cluster=exp.day)
+                         exp[["price_jitter"]].to_numpy(),
+                         _drop_collinear(ctrl_e), cluster=exp.day)
+    # log q = log(demand) + log C(p, wait), and C falls in wait, so
+    #     d log q / d log p = -beta  -  beta_wait * (d wait / d log p).
+    # Raising price frees drivers => d wait / d log p < 0 => the feedback term
+    # is POSITIVE and shrinks the measured total elasticity.
     decomposition = dict(
         beta_structural=gold,
         d_eta_d_logp=float(cE),
@@ -312,8 +377,8 @@ def run() -> dict:
                 cc, ss, _ = _iv2sls(
                     sub.log_conv.to_numpy(), sub.log_p.to_numpy(),
                     sub[["price_jitter"]].to_numpy(),
-                    np.column_stack([_fe(sub, ["hod", "dow"]),
-                                     sub.eta.to_numpy()]),
+                    _drop_collinear(np.column_stack(
+                        [_fe(sub, ["hod", "dow"]), sub.eta.to_numpy()])),
                     cluster=sub.day)
                 est, se_ = -cc, ss
             het.append(dict(region=name, segment="peak" if peak else "off-peak",

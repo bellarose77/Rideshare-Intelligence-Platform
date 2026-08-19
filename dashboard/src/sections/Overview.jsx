@@ -28,7 +28,7 @@ const CHAPTERS = [
     title: 'Demand forecasting',
     q: 'How many requests are coming, and how sure are we?',
     a:
-      'Eight models, four rolling-origin folds, six horizons. MASE against a ' +
+      'Nine models, four rolling-origin folds, six horizons. MASE against a ' +
       'seasonal-naive baseline, plus quantile heads that are conformalised so the ' +
       '80% interval actually covers 80%.',
   },
@@ -38,9 +38,10 @@ const CHAPTERS = [
     title: 'Price elasticity',
     q: 'How much does demand actually respond to price?',
     a:
-      'Seven estimators scored against a known ground truth — naive OLS, fixed effects, ' +
-      'double ML, a supply-shock IV, a fuzzy RD on surge rounding, and a randomised ' +
-      'price experiment. Then the finding that there is no single elasticity at all.',
+      'Eight estimators scored against a known ground truth — naive OLS, fixed effects, ' +
+      'double ML, a supply-shock IV with and without its leaking channel blocked, a ' +
+      'fuzzy RD on surge rounding, and a randomised price experiment. Then the finding ' +
+      'that there is no single elasticity at all.',
   },
   {
     id: 'experiments',
@@ -48,9 +49,10 @@ const CHAPTERS = [
     title: 'Experiment design',
     q: 'How do we measure a pricing change without fooling ourselves?',
     a:
-      'A real pricing decision measured eleven ways. Rider-level randomisation gets the ' +
-      'magnitude wrong by 2.3×; a geo split gets the sign wrong 58% of the time; ' +
-      'switchbacks work, and CUPED cuts their variance by 91%.',
+      'A real pricing decision measured eleven ways, each over 60 randomisation draws. ' +
+      'Rider-level randomisation gets the magnitude wrong by more than 2×; a naive geo ' +
+      'split gets the sign wrong about half the time; switchbacks work, and CUPED cuts ' +
+      'their variance by more than 90%.',
   },
   {
     id: 'dispatch',
@@ -58,9 +60,9 @@ const CHAPTERS = [
     title: 'Dispatch & matching',
     q: 'Which driver should take this ride?',
     a:
-      'A discrete-event city with individual riders and drivers. Greedy nearest vs. ' +
-      'bipartite matching vs. an online temporal-difference value function — the ' +
-      'structure Lyft reports at >$30M/yr.',
+      'A discrete-event city with individual riders and drivers, all three policies ' +
+      'facing the identical realised demand stream. Greedy nearest vs. bipartite ' +
+      'matching vs. an online temporal-difference value function.',
   },
 ];
 
@@ -73,7 +75,7 @@ export default function Overview({ onNavigate, dark }) {
   const gold = elasticity.estimators.find((e) => e.family === 'experimental');
   const naive = elasticity.estimators[0];
   const userSplit = experiment.designs[0];
-  const sb = experiment.designs.find((d) => d.design === 'Switchback, 4h blocks');
+  const sb = experiment.designs.find((d) => d.design === 'Switchback, 1h blocks');
   const val = dispatch.policies.find((p) => p.policy === 'value');
   const hung = dispatch.policies.find((p) => p.policy === 'hungarian');
 
@@ -109,7 +111,7 @@ export default function Overview({ onNavigate, dark }) {
         <Tile
           label="Dynamic vs. best static price"
           value={`+${((best.rides / staticBest.rides - 1) * 100).toFixed(0)}%`}
-          note={`rides, at ${((best.gross_bookings / staticBest.gross_bookings - 1) * 100).toFixed(1)}% higher bookings`}
+          note={`rides, at +${((best.gross_bookings / staticBest.gross_bookings - 1) * 100).toFixed(1)}% bookings`}
           tone="var(--good)"
         />
         <Tile
@@ -121,7 +123,7 @@ export default function Overview({ onNavigate, dark }) {
         <Tile
           label="Naive elasticity estimate error"
           value={`+${naive.bias_pct.toFixed(0)}%`}
-          note={`vs. ${gold.bias_pct.toFixed(1)}% from a randomised price experiment`}
+          note={`vs. +${gold.bias_pct.toFixed(1)}% from a randomised price experiment`}
           tone="var(--bad)"
         />
         <Tile
@@ -194,9 +196,14 @@ export default function Overview({ onNavigate, dark }) {
             </ComposedChart>
           </ResponsiveContainer>
           <div className="card-foot">
-            Demand doubles between 03:00 and the evening peak, and without surge the
-            wait more than triples with it. PTv2 holds the wait nearly flat all day by
-            letting price absorb the load instead of the queue.
+            Demand swings about{' '}
+            {(Math.max(...profile.map((r) => r.demand))
+              / Math.min(...profile.map((r) => r.demand))).toFixed(1)}-fold across the
+            day, and without surge the average wait swings with it — from{' '}
+            {Math.min(...profile.map((r) => r.flat_eta)).toFixed(1)} minutes overnight to{' '}
+            {Math.max(...profile.map((r) => r.flat_eta)).toFixed(1)} in the morning peak,
+            with the worst individual zone-hours pinned at the 30-minute ceiling. PTv2
+            holds it nearly flat by letting price absorb the load instead of the queue.
           </div>
         </Card>
 
@@ -305,8 +312,8 @@ export default function Overview({ onNavigate, dark }) {
           rows={[
             {
               q: 'Is surge worth building over a well-chosen flat price?',
-              r: `Yes on volume, roughly neutral on revenue: +${((best.rides / staticBest.rides - 1) * 100).toFixed(0)}% rides and +${((best.rider_surplus / staticBest.rider_surplus - 1) * 100).toFixed(0)}% rider surplus at +${((best.gross_bookings / staticBest.gross_bookings - 1) * 100).toFixed(1)}% bookings`,
-              w: 'Matches the theory: a static price can match dynamic on revenue, but not on throughput or service level.',
+              r: `Yes on every axis: +${((best.rides / staticBest.rides - 1) * 100).toFixed(0)}% rides, +${((best.gross_bookings / staticBest.gross_bookings - 1) * 100).toFixed(1)}% bookings and +${((best.rider_surplus / staticBest.rider_surplus - 1) * 100).toFixed(0)}% rider surplus vs. the revenue-optimal constant price`,
+              w: 'The static-equals-dynamic result assumes a stationary market. This one swings six-fold a day, which is exactly where reacting to a forecast pays.',
             },
             {
               q: 'Can under-pricing reduce the number of trips?',
@@ -320,18 +327,18 @@ export default function Overview({ onNavigate, dark }) {
             },
             {
               q: 'Does flexible ML fix a confounded elasticity?',
-              r: `No — double ML still lands ${elasticity.estimators[3].bias_pct.toFixed(1)}% off; the randomised experiment lands ${gold.bias_pct.toFixed(1)}% off`,
-              w: 'Orthogonalisation removes regularisation bias, not omitted-variable bias.',
+              r: `Not reliably — the textbook supply-shifter IV lands ${elasticity.estimators.find((e) => e.method.includes('no wait control')).bias_pct.toFixed(0)}% off, while double ML happens to land ${elasticity.estimators.find((e) => e.method.startsWith('Double ML')).bias_pct.toFixed(1)}% off by accidentally exploiting the engine's own forecast noise`,
+              w: 'Orthogonalisation removes regularisation bias, never omitted-variable bias. Getting close by luck is not identification.',
             },
             {
               q: 'Which experiment design measures a pricing change correctly?',
-              r: `Switchback, 4h blocks: bias ${(sb.bias * 100).toFixed(2)} pp on a ${(experiment.truth.rides * 100).toFixed(2)}% effect, 95% CI coverage ${fmtPct(sb.coverage_95, 0)}`,
+              r: `Switchback, 1h blocks: bias ${(sb.bias * 100).toFixed(2)} pp on a ${(experiment.truth.rides * 100).toFixed(2)}% effect, 95% CI coverage ${fmtPct(sb.coverage_95, 0)}`,
               w: 'Rider-level and geo splits both fail; the randomisation unit has to be time.',
             },
             {
               q: 'Does a learned value function beat ETA-greedy dispatch?',
-              r: `Yes: ${((val.matched / hung.matched - 1) * 100).toFixed(1)}% more rides matched and ${((val.abandon_rate / hung.abandon_rate - 1) * 100).toFixed(1)}% unavailability vs. bipartite matching on wait time alone`,
-              w: 'Same mechanism Lyft reports in production at −13% unavailability.',
+              r: `Modestly: ${((val.matched / hung.matched - 1) * 100).toFixed(1)}% more rides matched and ${((val.abandon_rate / hung.abandon_rate - 1) * 100).toFixed(1)}% unavailability vs. bipartite matching on wait time alone — an order of magnitude less than Lyft reports in production`,
+              w: 'Same mechanism, far less headroom: six coarse zones and no repositioning lever. Worth knowing before building it.',
             },
           ]}
         />

@@ -15,8 +15,8 @@ const PARAMS = [
   },
   {
     p: 'Price elasticity β (true)',
-    v: '0.88 – 1.68 by zone × peak, obs-weighted mean 1.306',
-    src: 'Range anchored to List, Muir, Pope & Sun: 1% price rise → 0.9–1.4% conversion drop, Lyft Standard',
+    v: '0.88–1.42 at peak, ×1.18 off-peak; obs-weighted mean 1.306',
+    src: 'Peak values anchored to List, Muir, Pope & Sun (0.9–1.4 for Lyft Standard); the off-peak scaling is a modelling choice, on the reasoning that discretionary travel is more price-sensitive',
   },
   {
     p: 'Wait-time law',
@@ -51,24 +51,24 @@ const PARAMS = [
   {
     p: 'Rider surplus',
     v: '∫ demand curve from p to a 6× choke price, minus the model-implied value of waiting',
-    src: 'Bounded WTP keeps the integral finite; the resulting $/ride ratio lands near the $1.60-per-$1 Cohen et al. report for UberX',
+    src: 'Bounded WTP keeps the integral finite; the resulting surplus-per-dollar-spent lands at 1.1–1.3 across arms, the same order as the $1.60 Cohen et al. estimate for UberX',
   },
 ];
 
 const FILES = [
   ['analysis/simulator.py', 'The marketplace itself: demand, supply, wait-time law, conversion, the four PrimeTime policies, and the experiment hooks (rider split, geo/time masks, price perturbation, surge rounding).'],
   ['analysis/bench_pricing.py', 'Policy comparison, static-price grid search, the wild-goose-chase curves, the ETA-target frontier, and the price-deviation welfare curve.'],
-  ['analysis/bench_forecast.py', 'Feature construction, rolling-origin backtest, eight models across six horizons, quantile heads and split-conformal calibration.'],
-  ['analysis/bench_elasticity.py', 'Seven estimators (OLS, FE, DML, supply IV, fuzzy RD, randomised experiment), the four-estimand ladder, segment-level heterogeneity, and the policy-value replay.'],
-  ['analysis/bench_experiment.py', 'Ground-truth global treatment effect, eleven designs × 24 randomisation draws, block-length sweep, carryover profile, burn-in and CUPED.'],
+  ['analysis/bench_forecast.py', 'Feature construction, rolling-origin backtest, nine models across six horizons, quantile heads and split-conformal calibration.'],
+  ['analysis/bench_elasticity.py', 'Eight estimators (OLS, FE, DML, supply IV with and without the leaking channel blocked, fuzzy RD, randomised experiment), the four-estimand ladder, segment-level heterogeneity, and the policy-value replay.'],
+  ['analysis/bench_experiment.py', 'Ground-truth global treatment effect, eleven designs × 60 randomisation draws with Monte-Carlo standard errors, block-length sweep, carryover profile, burn-in and CUPED.'],
   ['analysis/bench_dispatch.py', 'Discrete-event city, three matching policies, online TD value learning, batch-window and fleet-size sweeps.'],
 ];
 
 export default function Methods() {
   const scale = [
     ['Pricing benchmark', `${pricing.meta.n_days} days × 24 h × 6 zones = ${fmtNum(pricing.meta.region_hours)} region-hours, 6 policy arms + ${pricing.static_curve.length}-point static grid + ${pricing.deviation_curve.length}-point deviation sweep + ${pricing.eta_frontier.length}-point service frontier`],
-    ['Forecasting benchmark', `${forecast.meta.n_days} days, ${forecast.meta.n_folds} rolling-origin folds × ${forecast.meta.test_days}-day test windows, ${forecast.meta.horizons.length} horizons, 8 model families`],
-    ['Elasticity benchmark', `${fmtNum(elasticity.meta.n_obs)} observational region-hours + ${fmtNum(elasticity.meta.n_exp)} with randomised price perturbation (σ = ${elasticity.meta.jitter_sd}), plus 14 counterfactual runs for the estimand ladder`],
+    ['Forecasting benchmark', `${forecast.meta.n_days} days, ${forecast.meta.n_folds} rolling-origin folds × ${forecast.meta.test_days}-day test windows, ${forecast.meta.horizons.length} horizons, 9 model families (the random forest at the 1-hour horizon only)`],
+    ['Elasticity benchmark', `${fmtNum(elasticity.meta.n_obs)} observational region-hours + ${fmtNum(elasticity.meta.n_exp)} with randomised price perturbation (σ = ${elasticity.meta.jitter_sd}), plus 28 counterfactual runs for the estimand ladder`],
     ['Experiment benchmark', `${experiment.meta.n_days} days × ${experiment.meta.n_draws} randomisation draws × 11 designs, plus 8 full-arm runs for ground truth`],
     ['Dispatch benchmark', `${dispatch.meta.grid}×${dispatch.meta.grid} cells, ${dispatch.meta.n_drivers} drivers, ${dispatch.meta.n_days} days at a ${dispatch.meta.batch_min}-minute batch, ${fmtNum(dispatch.policies[0].requests)} individual requests`],
   ];
@@ -79,7 +79,7 @@ export default function Methods() {
       <h1>How every number here was produced</h1>
       <p className="lede">
         Two simulators and five benchmark scripts, all in Python with numpy, pandas,
-        scikit-learn, LightGBM, statsmodels and scipy. Each script writes a JSON file
+        scikit-learn, LightGBM, statsmodels, linearmodels and scipy. Each script writes a JSON file
         that this dashboard reads directly — there is no manual step between the
         computation and the chart, which is the only way a portfolio piece can honestly
         claim its numbers are real.
@@ -91,8 +91,10 @@ export default function Methods() {
         bench_forecast.py &amp;&amp; python bench_elasticity.py &amp;&amp; python
         bench_experiment.py &amp;&amp; python bench_dispatch.py</code>, then{' '}
         <code>cd dashboard &amp;&amp; npm install &amp;&amp; npm run dev</code>. Every
-        script fixes its seeds; a clean run reproduces the figures on this site exactly.
-        Total runtime is about twelve minutes on a laptop.
+        script fixes its seeds, so a clean run on the same library versions reproduces
+        the figures on this site. Results are not bit-identical across numpy / pandas /
+        LightGBM upgrades — a caveat worth stating rather than papering over. Total
+        runtime is about eighteen minutes on a laptop.
       </Callout>
 
       <h2>Where the structural assumptions come from</h2>
@@ -154,21 +156,41 @@ export default function Methods() {
           </li>
           <li>
             <strong>Switchbacks are analysed at the randomisation unit.</strong> Analysing
-            at the region-hour level would roughly quadruple the apparent sample size and
-            produce badly anti-conservative inference — DoorDash measured a 0.62
-            false-positive rate from exactly this mistake. The coverage column is the
-            diagnostic that catches it.
+            a 6-hour switchback at the region-hour level would inflate the apparent
+            sample size 36-fold (six zones × six hours per block) and produce badly
+            anti-conservative inference — DoorDash measured a 0.62 false-positive rate
+            from exactly this mistake. The coverage column is the diagnostic that
+            catches it.
           </li>
           <li>
-            <strong>Negative results are reported.</strong> The burn-in arm did not help.
-            A finer value-function state space made dispatch worse. Recency-weighting cut
-            forecast bias at a cost in accuracy. All three are in the dashboard, because a
-            benchmark that only reports the wins is not a benchmark.
+            <strong>Negative results are reported.</strong> The burn-in arm did not help
+            — it cost 20% in variance. A finer value-function state space made dispatch
+            worse. Recency-weighting cut forecast bias at a cost in accuracy. The
+            value-function dispatch gain is an order of magnitude below what Lyft
+            reports. All four are in the dashboard, because a benchmark that only reports
+            the wins is not a benchmark.
           </li>
           <li>
-            <strong>Charts use one y-axis per comparison.</strong> Where a second scale
-            appears it is hidden and used only for background context, and the text says
-            so. A dual-axis chart can make any two series appear to move together.
+            <strong>Findings that survived an adversarial review are the only ones
+            here.</strong> An earlier draft had a fuzzy RD centred on the displayed surge
+            level rather than the rounding boundary (both sides faced the same price, so
+            it identified nothing while returning a plausible number), 2SLS standard
+            errors formed from fitted rather than actual regressors (understating them
+            about two-fold), and a dispatch comparison in which each policy drew its own
+            demand. All three are fixed; the corrected numbers are what is shown.
+          </li>
+          <li>
+            <strong>No chart uses two y-scales.</strong> Where two measures of different
+            magnitude belong in one story they are either indexed to a common base or
+            split into stacked panels sharing one x-axis. A dual-axis chart can make any
+            two series appear to move together, which is why there are none here.
+          </li>
+          <li>
+            <strong>Estimators are graded on a ground truth computed independently.</strong>{' '}
+            Every "true value" comes from a separate counterfactual simulation run, never
+            from the same fit being evaluated. Where a ground truth is itself noisy — the
+            sustained single-region elasticity, for instance — the per-unit values are
+            printed rather than only their average.
           </li>
         </ul>
       </Card>

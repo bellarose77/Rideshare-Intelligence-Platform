@@ -45,7 +45,8 @@ export default function Forecasting({ dark }) {
       <h1>How many requests are coming, and how sure are we?</h1>
       <p className="lede">
         A surge controller is only as good as the demand forecast it prices against.
-        Eight models, six horizons, four rolling-origin folds over 400 simulated days
+        Nine models (eight of them at every horizon), six horizons, four
+        rolling-origin folds over 400 simulated days
         of six-zone hourly demand — scored on MASE against a seasonal-naive baseline,
         then extended to prediction intervals that are calibrated rather than hoped for.
       </p>
@@ -102,7 +103,7 @@ export default function Forecasting({ dark }) {
                     <div className="bar-fill" style={{
                       width: `${(r.mase / worstMase) * 100}%`,
                       background: r.model.includes('LightGBM') ? S[0]
-                        : r.model.includes('naive') ? S[1] : S[2],
+                        : r.model.toLowerCase().includes('naive') ? S[1] : S[2],
                     }} />
                   </div>
                 </div>
@@ -168,8 +169,13 @@ export default function Forecasting({ dark }) {
             </ComposedChart>
           </ResponsiveContainer>
           <div className="card-foot">
-            Five of the eight models are drawn; the rest are in the table above.
-            At a 1-hour horizon, dropping weather and events costs{' '}
+            Five of the nine models are drawn; the rest are in the table above.
+            The weather feature here is a <em>forecast</em>, not the realised value:
+            it carries additive noise growing as √h, so a dry hour can be forecast wet
+            and vice versa, and the ablation measures the worth of a weather feed rather
+            than of clairvoyance. It is still a generous forecast — a real one is worse
+            — so treat this as an upper bound on the value of the feed. Even so, at a
+            1-hour horizon dropping weather and events costs{' '}
             {(((noexo.mase - withexo.mase) / withexo.mase) * 100).toFixed(1)}% of
             accuracy; at 24 hours it costs{' '}
             {(() => {
@@ -213,10 +219,17 @@ export default function Forecasting({ dark }) {
             </BarChart>
           </ResponsiveContainer>
           <div className="card-foot">
-            Rolling means dominate lags — the model wants a level, not a last value.
+            Lags dominate: the eight <code>lag_*</code> features take{' '}
+            {fmtPct(imp.filter((r) => r.feature.startsWith('lag_'))
+              .reduce((a, b) => a + b.importance, 0), 0)} of the splits against{' '}
+            {fmtPct(imp.filter((r) => r.feature.startsWith('roll'))
+              .reduce((a, b) => a + b.importance, 0), 0)} for the rolling statistics, and{' '}
+            <code>lag_1</code> is the single largest. Split count is a crude importance
+            measure — it rewards features with many usable thresholds — so read this as
+            "where the model spends its capacity", not "what matters".
             <span className="swatch" style={{ background: S[1], marginLeft: 8, marginRight: 4 }} />
-            weather and event features earn a visible share despite firing rarely, which
-            is why removing them costs accuracy out of proportion to their frequency.
+            The weather feature earns a visible share despite firing rarely, which is why
+            removing it costs accuracy out of proportion to its frequency.
           </div>
         </Card>
       </div>
@@ -327,7 +340,7 @@ export default function Forecasting({ dark }) {
             wider band.
           </div>
         </Card>
-        <Card title="Rolling-origin folds" sub="Each fold trains on everything before its test window.">
+        <Card title="Rolling-origin folds" sub="Each fold trains on everything before its test window. All nine models are fitted on all four.">
           <Table
             columns={[
               { key: 'fold', label: 'Fold', render: (r) => `#${r.fold + 1}` },
@@ -345,18 +358,19 @@ export default function Forecasting({ dark }) {
 
       <Callout neutral>
         <strong>The bias column, honestly.</strong> Every tree-based model here
-        under-forecasts by roughly {withexo.bias.toFixed(1)} rides per region-hour. That
-        is not a tuning failure — the simulated market grows about 0.035% a day, and a
-        tree cannot extrapolate beyond levels it saw in training. Exponentially
-        recency-weighting the training rows cuts the bias from{' '}
-        {withexo.bias.toFixed(2)} to{' '}
-        {h.find((r) => r.model.includes('recency')).bias.toFixed(2)} at a small cost in
-        MASE ({withexo.mase.toFixed(3)} → {h.find((r) => r.model.includes('recency')).mase.toFixed(3)}).
+        under-forecasts by roughly {withexo.bias.toFixed(1)} rides per region-hour on a
+        mean of {q.mean_actual.toFixed(0)}. That is not a tuning failure — the simulated
+        market grows about 0.035% a day, and a tree cannot extrapolate beyond levels it
+        saw in training. Exponentially recency-weighting the training rows cuts the bias
+        from {withexo.bias.toFixed(2)} to{' '}
+        {h.find((r) => r.model.includes('recency')).bias.toFixed(2)} at a cost in MASE
+        ({withexo.mase.toFixed(3)} → {h.find((r) => r.model.includes('recency')).mase.toFixed(3)}).
         Which trade you want depends on the consumer: a surge controller that inverts a
-        conversion curve cares about the level, so it should take the recency-weighted
-        model; a ranking use case should take the sharper one. Notably the model
-        <em> without</em> weather and events has near-zero bias and worse accuracy —
-        proof that low bias alone is not a quality signal.
+        conversion curve to hit a service target cares about the level, so it should take
+        the recency-weighted model; a ranking use case should take the sharper one.
+        Notably the model <em>without</em> weather and events has near-zero bias
+        ({noexo.bias.toFixed(2)}) and worse accuracy — proof that low bias alone is not a
+        quality signal.
       </Callout>
     </>
   );

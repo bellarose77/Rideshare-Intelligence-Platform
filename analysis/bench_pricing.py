@@ -188,22 +188,41 @@ def run() -> dict:
     supply_peak = max(supply_curve, key=lambda r: r["rides_per_hr"])
 
     # ---- welfare asymmetry around the optimum ----------------------------
-    # Castillo/Knoepfle/Weyl report a sharp asymmetry: under-pricing destroys
-    # far more welfare than over-pricing. Reproduce it on our simulator.
-    base = None
+    # Castillo, Knoepfle & Weyl report a sharp asymmetry: under-pricing
+    # destroys far more welfare than over-pricing. To make the same statement
+    # here the sweep has to be centred on the ACTUAL optimum, not on the
+    # reference fare -- so it runs in two passes.
+    def _welfare_at(scale, days=70):
+        d = simulate(policy="ptv2", seed=SEED, demand=dem, n_days=days,
+                     price_scale=float(scale))
+        return _summarise(d, f"scale_{scale:.3f}")
+
+    coarse = {}
+    for sc in np.round(np.arange(0.80, 1.61, 0.10), 2):
+        coarse[float(sc)] = _welfare_at(sc)["total_welfare"]
+    s_star = max(coarse, key=coarse.get)
+    for sc in np.round(np.arange(s_star - 0.08, s_star + 0.09, 0.04), 3):
+        if float(sc) not in coarse:
+            coarse[float(sc)] = _welfare_at(sc)["total_welfare"]
+    s_star = max(coarse, key=coarse.get)
+
     dev_curve = []
+    base = None
     for dev in [-0.40, -0.30, -0.20, -0.10, 0.0, 0.10, 0.20, 0.30, 0.40]:
-        d = simulate(policy="ptv2", seed=SEED, demand=dem, n_days=60,
-                     price_scale=1.0 + dev)
-        s = _summarise(d, f"dev_{dev}")
+        r = _welfare_at(s_star * (1 + dev))
         if dev == 0.0:
-            base = s
-        dev_curve.append(dict(deviation=dev, **{
-            k: s[k] for k in ("total_welfare", "rides", "gross_bookings",
-                              "avg_eta", "unavailability")}))
+            base = r
+        dev_curve.append(dict(deviation=dev,
+                              price_scale=float(s_star * (1 + dev)),
+                              **{k: r[k] for k in
+                                 ("total_welfare", "rides", "gross_bookings",
+                                  "rider_surplus", "avg_eta",
+                                  "unavailability")}))
     for row in dev_curve:
         row["welfare_index"] = row["total_welfare"] / base["total_welfare"]
         row["welfare_loss_pct"] = 100 * (1 - row["welfare_index"])
+        row["rides_index"] = row["rides"] / base["rides"]
+        row["surplus_index"] = row["rider_surplus"] / base["rider_surplus"]
 
     # ---- service-level frontier: sweep the PTv2 ETA target ---------------
     frontier = []
@@ -230,6 +249,7 @@ def run() -> dict:
         wgc_supply_curve=supply_curve,
         wgc_supply_peak=supply_peak,
         deviation_curve=dev_curve,
+        deviation_optimum_scale=float(s_star),
         meta=dict(n_days=N_DAYS, seed=SEED, take_rate=TAKE_RATE,
                   reservation_wage=RESERVATION_WAGE,
                   region_hours=int(N_DAYS * 24 * len(REGIONS))),

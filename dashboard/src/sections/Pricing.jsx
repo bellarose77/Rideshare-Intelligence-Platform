@@ -140,7 +140,7 @@ export default function Pricing({ dark }) {
         <Tile
           label="PTv1 rides vs. best static"
           value={`+${((ptv1.rides / stat.rides - 1) * 100).toFixed(0)}%`}
-          note={`at ${((ptv1.gross_bookings / stat.gross_bookings - 1) * 100).toFixed(1)}% bookings`}
+          note={`and +${((ptv1.gross_bookings / stat.gross_bookings - 1) * 100).toFixed(1)}% bookings`}
           tone="var(--good)"
         />
         <Tile
@@ -195,14 +195,22 @@ export default function Pricing({ dark }) {
           rows={sum}
         />
         <div className="card-foot">
-          The revenue-optimal static price (
-          {pricing.best_static_revenue.multiplier.toFixed(2)}×) earns slightly more per
-          ride than any dynamic arm and serves{' '}
-          {((1 - stat.rides / ptv1.rides) * 100).toFixed(0)}% fewer riders to do it —
-          which is exactly Banerjee, Riquelme &amp; Johari's point that dynamic pricing
-          does not beat an optimal static price on revenue. What it buys is throughput
-          and service level: PTv1 serves {fmtCompact(ptv1.rides - stat.rides)} more
-          rides at a P95 wait of {ptv1.p95_eta.toFixed(1)} minutes.
+          The revenue-optimal static price ({pricing.best_static_revenue.multiplier.toFixed(2)}×)
+          charges {(100 * (stat.avg_price / ptv1.avg_price - 1)).toFixed(0)}% more per
+          ride than PTv1 and serves{' '}
+          {((1 - stat.rides / ptv1.rides) * 100).toFixed(0)}% fewer riders to do it.
+          Banerjee, Riquelme &amp; Johari prove that in a <em>stationary</em> queueing
+          model no dynamic policy can beat the optimal static price; this market is
+          emphatically not stationary — demand swings{' '}
+          {(Math.max(...pricing.hourly_profile.map((r) => r.demand))
+            / Math.min(...pricing.hourly_profile.map((r) => r.demand))).toFixed(1)}× over
+          a day and is shocked by weather and events — and that is precisely the regime
+          in which their result says dynamic pricing earns its keep. Here PTv1 beats the
+          best static price on every axis at once:{' '}
+          <strong>+{((ptv1.rides / stat.rides - 1) * 100).toFixed(0)}% rides</strong>,{' '}
+          +{((ptv1.gross_bookings / stat.gross_bookings - 1) * 100).toFixed(1)}% bookings
+          and +{((ptv1.rider_surplus / stat.rider_surplus - 1) * 100).toFixed(0)}% rider
+          surplus. The gap is the value of reacting to a forecast, not of charging more.
         </div>
       </Card>
 
@@ -323,7 +331,7 @@ export default function Pricing({ dark }) {
 
       <Card
         title="The loss from getting the price wrong is wildly asymmetric"
-        sub="Scaling every price in the city by ±40% while PTv2 keeps running. Both series are indexed to 100 at the best point on the curve, so welfare and trips share one honest scale."
+        sub="A two-pass sweep: first grid-search the welfare-maximising city-wide price level, then move ±40% away from THAT point while PTv2 keeps running. Both series are indexed to 100 at the optimum, so welfare and trips share one honest scale."
       >
         <Legend
           items={[
@@ -365,12 +373,18 @@ export default function Pricing({ dark }) {
           </ComposedChart>
         </ResponsiveContainer>
         <div className="card-foot">
-          Pricing <strong>30% below</strong> the optimum costs{' '}
-          <strong>{lossUnder.toFixed(0)}%</strong> of welfare. Pricing{' '}
-          <strong>30% above</strong> costs <strong>{lossOver.toFixed(1)}%</strong>. That
-          is the same asymmetry Castillo, Knoepfle &amp; Weyl report on Uber data (41%
-          versus under 4%) — reproduced here from an independent simulator, and the
-          reason a surge engine should err high when it is uncertain.
+          The optimum sits at{' '}
+          {pricing.deviation_optimum_scale.toFixed(2)}× the price PTv2 would otherwise
+          set — the sweep scales the engine's own output, it does not replace it.
+          Pricing{' '}
+          <strong>30% below</strong> it costs <strong>{lossUnder.toFixed(0)}%</strong> of
+          welfare; pricing <strong>30% above</strong> costs only{' '}
+          <strong>{lossOver.toFixed(1)}%</strong> — a{' '}
+          {(lossUnder / lossOver).toFixed(1)}× asymmetry. Castillo, Knoepfle &amp; Weyl
+          report the same shape on Uber data, more extreme still (41% versus under 4%).
+          The practical consequence: when the demand forecast is uncertain, a surge
+          engine should err high. The cost of being 30% too expensive is a rounding
+          error next to the cost of being 30% too cheap.
         </div>
       </Card>
 
@@ -395,7 +409,7 @@ export default function Pricing({ dark }) {
               <XAxis dataKey="eta_target" tick={false} tickLine={false} height={4}
                 axisLine={{ stroke: 'var(--axis)' }} />
               <YAxis tick={{ fontSize: 10 }} axisLine={false} tickLine={false}
-                width={44} domain={[95, 101]} ticks={[95, 97, 99, 101]}
+                width={44} domain={[93, 101]} ticks={[93, 95, 97, 99, 101]}
                 tickFormatter={(v) => v.toFixed(0)} />
               <Tooltip
                 content={
@@ -440,13 +454,16 @@ export default function Pricing({ dark }) {
             </ComposedChart>
           </ResponsiveContainer>
           <div className="card-foot">
-            Rides and rider surplus both peak around a 3.5-minute target — tighter than
-            that and the surge needed to protect the wait costs more demand than the
-            shorter wait wins back. Note the axis on the top panel: the whole frontier
-            spans about five index points, so this is a genuine but small trade, and it
-            is only visible because the two panels are scaled separately from the wait
-            below. The realised wait always sits well under the target, which only binds
-            in the busiest hours.
+            Rides peak at a{' '}
+            {fr.reduce((a, b) => (b.rides > a.rides ? b : a)).eta_target}-minute target
+            and rider surplus at{' '}
+            {fr.reduce((a, b) => (b.rider_surplus > a.rider_surplus ? b : a)).eta_target}{' '}
+            minutes — tighter than that and the surge needed to protect the wait costs
+            more demand than the shorter wait wins back; looser and the wait itself
+            starts driving riders away. Note the axis on the top panel: the whole
+            frontier spans about six index points, so this is a real but small trade,
+            visible only because the two panels are scaled separately. The realised wait
+            always sits well under the target, which only binds in the busiest hours.
           </div>
         </Card>
 
@@ -500,10 +517,14 @@ export default function Pricing({ dark }) {
             </ComposedChart>
           </ResponsiveContainer>
           <div className="card-foot">
-            Surge fires almost entirely in the 07–09 and 16–19 commute peaks and the late
-            evening — the hours where the no-surge wait blows out in the chart at the top
-            of this page. Overnight it never leaves 1.00×, which is what distinguishes a
-            controller from a blanket price rise.
+            The multiplier peaks in the 07–09 commute, as expected. What is less
+            obvious is the overnight flank: surge rises steadily from 01:00 to 06:00 and
+            sits <em>higher</em> at 04:00 ({prof[4].ptv2_multiplier.toFixed(2)}×) than in
+            the 18:00 evening peak ({prof[18].ptv2_multiplier.toFixed(2)}×), even though
+            demand at 04:00 is a fifth as large. Driver supply is thinner still at that
+            hour, so holding a 4.5-minute wait costs more price pressure there. A
+            controller responds to the RATIO of demand to supply, not to demand; a
+            blanket peak-hour price rise would surge the wrong hours entirely.
           </div>
         </Card>
       </div>

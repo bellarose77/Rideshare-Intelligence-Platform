@@ -25,12 +25,12 @@ that a normal case study cannot:
 
 | # | Section | Question | Headline result |
 |---|---------|----------|-----------------|
-| 01 | Surge pricing engine | What should the price be right now? | Dynamic pricing serves **+52% more rides** than the revenue-optimal *static* price at +3.1% bookings; under-pricing 30% costs **52% of welfare**, over-pricing 30% costs 6% |
-| 02 | Demand forecasting | How many requests are coming, and how sure are we? | LightGBM (Poisson) at **MASE 0.599**, 37% better than seasonal naive; conformal calibration lifts 80% interval coverage from 69.8% → **82.4%** |
-| 03 | Price elasticity | How much does demand respond to price? | Naive OLS **+19% biased**, double ML still **+3.0%**, randomised price experiment **+0.6%**; four distinct elasticities differ by ~4× |
-| 04 | Experiment design | How do we measure a pricing change honestly? | Rider-level A/B overstates a −2.82% effect as −6.50%; a naive geo split gets the **sign wrong 58%** of the time; switchback + CUPED cuts variance **91%** |
-| 05 | Dispatch & matching | Which driver should take this ride? | Bipartite matching **+12.7% rides** over greedy; an online TD value function adds **+1.7% rides** and **−7.6% unavailability** on top |
-| 06 | Literature review | What is already known? | 31 primary sources, 90 verified figures, plus an explicit list of widely repeated numbers that could **not** be verified |
+| 01 | Surge pricing engine | What should the price be right now? | Dynamic pricing beats the revenue-optimal **static** price on every axis: **+46% rides**, +5.4% bookings, +25% rider surplus. Pricing 30% below the optimum costs **45% of welfare**; 30% above costs 11% |
+| 02 | Demand forecasting | How many requests are coming, and how sure are we? | LightGBM (Poisson) at **MASE 0.597**, 37% better than seasonal naive; conformal calibration lifts 80% interval coverage from 70.5% → **80.1%** |
+| 03 | Price elasticity | How much does demand respond to price? | The textbook supply-shifter IV is **+37% biased** because the exclusion restriction fails in a congested market; a randomised price experiment lands **+0.3%**. Four distinct elasticities differ by **4.0×** |
+| 04 | Experiment design | How do we measure a pricing change honestly? | Rider-level A/B overstates a -2.82% effect as -6.50%; a naive geo split gets the **sign wrong 52%** of the time; switchback + CUPED cuts variance **94%** |
+| 05 | Dispatch & matching | Which driver should take this ride? | Bipartite matching **+8.6% rides** over greedy; an online TD value function adds a further **+1.3% rides** and **-6.2% unavailability** — an order of magnitude below what Lyft reports, and the section says why |
+| 06 | Literature review | What is already known? | 32 primary sources, 94 verified facts and figures, plus an explicit list of widely repeated numbers that could **not** be verified |
 
 ## Repository layout
 
@@ -43,13 +43,13 @@ analysis/
   bench_pricing.py      policy comparison, static-price grid search, the wild
                         goose chase, the service-level frontier, the price
                         deviation / welfare asymmetry curve
-  bench_forecast.py     feature construction, rolling-origin backtest, 8 models
+  bench_forecast.py     feature construction, rolling-origin backtest, 9 models
                         x 6 horizons, quantile heads + split-conformal
-  bench_elasticity.py   7 estimators scored on bias, the four-estimand ladder,
+  bench_elasticity.py   8 estimators scored on bias, the four-estimand ladder,
                         segment heterogeneity, and the policy-value replay
-  bench_experiment.py   ground-truth global treatment effect, 11 designs x 24
-                        randomisation draws, block-length sweep, carryover
-                        profile, burn-in and CUPED
+  bench_experiment.py   ground-truth global treatment effect, 11 designs x 60
+                        randomisation draws with Monte-Carlo standard errors,
+                        block-length sweep, carryover profile, burn-in, CUPED
   bench_dispatch.py     discrete-event city, 3 matching policies, online TD
                         value learning, batch-window and fleet-size sweeps
 
@@ -66,14 +66,14 @@ dashboard/
 Requires Python 3.11+ and Node 20+.
 
 ```bash
-pip install numpy pandas scipy scikit-learn lightgbm statsmodels
+pip install numpy pandas scipy scikit-learn lightgbm statsmodels linearmodels
 
 cd analysis
-python bench_pricing.py       # ~70s
-python bench_forecast.py      # ~5m
-python bench_elasticity.py    # ~60s
-python bench_experiment.py    # ~2m40s
-python bench_dispatch.py      # ~2m
+python bench_pricing.py       # ~95s
+python bench_forecast.py      # ~8m
+python bench_elasticity.py    # ~2m10s
+python bench_experiment.py    # ~5m
+python bench_dispatch.py      # ~80s
 
 cd ../dashboard
 npm install
@@ -82,8 +82,9 @@ npm run build                 # static site in dist/
 npm run build:single          # one self-contained HTML in dist-single/
 ```
 
-Every script fixes its seeds, so a clean run reproduces the published figures
-exactly. Total runtime is about twelve minutes.
+Every script fixes its seeds, so a clean run on the same library versions
+reproduces the published figures. Results are not bit-identical across
+numpy / pandas / LightGBM upgrades. Total runtime is about eighteen minutes.
 
 ## Where the model comes from
 
@@ -92,7 +93,7 @@ exactly. Total runtime is about twelve minutes.
 | Conversion curve | `C(p, w) = α·(p/p₀)^(−β)·exp(−β_w·w)` | PTv1, Lyft Engineering (2020) |
 | Wait-time law | `ETA(a) = √(π/(γ·a))` | PTv2, Lyft Engineering (2020) |
 | Capacity identity | `L = I + (t+T)·Q` | Castillo, Knoepfle & Weyl, EC 2017 |
-| Price elasticity range | 0.88–1.68 by zone × peak | List, Muir, Pope & Sun, *RESTUD* 90(6) |
+| Price elasticity range | 0.88–1.42 at peak, ×1.18 off-peak | Peak band from List, Muir, Pope & Sun, *RESTUD* 90(6); the off-peak scaling is a modelling choice |
 | Driver labour supply elasticity | 1.20 | Angrist, Caldwell & Hall, *AEJ:Applied* 13(3) |
 | Spatial supply response | softmax on zone earnings | Besbes, Castro & Lobel, *Management Science* |
 | Platform take rate | 14% | Lyft, "Let's talk about Lyft pricing" (2026) |
@@ -122,6 +123,13 @@ literature section and in `dashboard/src/data/literature.js`.
 - The categorical palette and its slot ordering were run through a
   colour-vision-deficiency validator (adjacent-pair ΔE ≥ 8, normal-vision
   ΔE ≥ 15) in both light and dark modes.
-- Negative results are reported: the burn-in arm did not help, a finer
-  value-function state space made dispatch worse, and recency weighting traded
-  accuracy for lower bias.
+- Negative results are reported: the burn-in arm cost 20% in variance, a finer
+  value-function state space made dispatch worse, recency weighting traded
+  accuracy for lower bias, and the value-function dispatch gain is an order of
+  magnitude below what Lyft reports in production.
+- The project was put through an adversarial correctness review. Three real
+  bugs were found and fixed: a fuzzy RD centred on the displayed surge level
+  rather than the rounding boundary (both sides faced the same price), 2SLS
+  standard errors formed from fitted rather than actual regressors, and a
+  dispatch comparison in which each policy drew its own demand stream. The
+  numbers here are the corrected ones.

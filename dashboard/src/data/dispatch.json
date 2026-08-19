@@ -3,186 +3,186 @@
   {
    "policy": "greedy",
    "batch_min": 1.0,
-   "requests": 88612,
-   "matched": 67050,
-   "abandoned": 21562,
-   "fill_rate": 0.7566695255721573,
-   "abandon_rate": 0.24333047442784272,
-   "avg_pickup_min": 9.89250387196855,
-   "avg_total_wait_min": 12.755098950267774,
-   "rides_per_driver_hour": 1.4703947368421053,
-   "utilization": 0.761136133603239,
-   "pickup_share_of_driving": 0.31851257143426437,
-   "driver_earnings_hr": 27.079457565789475,
-   "gross_bookings": 1234823.2650000711,
+   "requests": 88848,
+   "matched": 67336,
+   "abandoned": 21491,
+   "fill_rate": 0.7578786241671168,
+   "abandon_rate": 0.2418850171078696,
+   "avg_pickup_min": 10.597224253115657,
+   "avg_total_wait_min": 13.506363181970203,
+   "rides_per_driver_hour": 1.4766666666666666,
+   "utilization": 0.7802396255060727,
+   "pickup_share_of_driving": 0.33426841580057765,
+   "driver_earnings_hr": 27.135035526315793,
+   "gross_bookings": 1237357.6200001072,
    "hourly": [
     {
      "hod": 0,
-     "matched": 1205.0,
+     "matched": 1198.0,
      "abandoned": 0.0,
-     "requests": 1065.0,
-     "avg_pickup": 3.3265240983083064
+     "requests": 1071.0,
+     "avg_pickup": 4.084499807371225
     },
     {
      "hod": 1,
-     "matched": 1107.0,
+     "matched": 1093.0,
      "abandoned": 0.0,
-     "requests": 1107.0,
-     "avg_pickup": 1.9043151969981342
+     "requests": 1093.0,
+     "avg_pickup": 3.758603701879063
     },
     {
      "hod": 2,
-     "matched": 1075.0,
+     "matched": 1108.0,
      "abandoned": 0.0,
-     "requests": 1075.0,
-     "avg_pickup": 2.4285509838998123
+     "requests": 1108.0,
+     "avg_pickup": 5.070466537072992
     },
     {
      "hod": 3,
-     "matched": 1153.0,
-     "abandoned": 0.0,
-     "requests": 1153.0,
-     "avg_pickup": 3.1000733871505486
+     "matched": 1172.0,
+     "abandoned": 6.0,
+     "requests": 1178.0,
+     "avg_pickup": 6.758860593331536
     },
     {
      "hod": 4,
-     "matched": 1320.0,
-     "abandoned": 0.0,
-     "requests": 1320.0,
-     "avg_pickup": 4.279720279720237
+     "matched": 1324.0,
+     "abandoned": 9.0,
+     "requests": 1335.0,
+     "avg_pickup": 8.480246339762923
     },
     {
      "hod": 5,
-     "matched": 1813.0,
-     "abandoned": 0.0,
-     "requests": 1813.0,
-     "avg_pickup": 5.8355466926895065
+     "matched": 1783.0,
+     "abandoned": 24.0,
+     "requests": 1807.0,
+     "avg_pickup": 10.183096768626774
     },
     {
      "hod": 6,
-     "matched": 3084.0,
-     "abandoned": 0.0,
-     "requests": 3107.0,
-     "avg_pickup": 9.961688117330153
+     "matched": 2942.0,
+     "abandoned": 93.0,
+     "requests": 3084.0,
+     "avg_pickup": 12.794043821576063
     },
     {
      "hod": 7,
-     "matched": 3511.0,
-     "abandoned": 1225.0,
-     "requests": 4996.0,
-     "avg_pickup": 11.895427557347169
+     "matched": 3402.0,
+     "abandoned": 1561.0,
+     "requests": 5090.0,
+     "avg_pickup": 11.977411477411447
     },
     {
      "hod": 8,
-     "matched": 3342.0,
-     "abandoned": 2995.0,
-     "requests": 6332.0,
-     "avg_pickup": 12.48142521751136
+     "matched": 3449.0,
+     "abandoned": 2699.0,
+     "requests": 6166.0,
+     "avg_pickup": 11.585966946941136
     },
     {
      "hod": 9,
-     "matched": 3302.0,
-     "abandoned": 2168.0,
-     "requests": 5461.0,
-     "avg_pickup": 12.522550435633399
+     "matched": 3437.0,
+     "abandoned": 2122.0,
+     "requests": 5585.0,
+     "avg_pickup": 11.522481591728003
     },
     {
      "hod": 10,
-     "matched": 3407.0,
-     "abandoned": 463.0,
-     "requests": 3815.0,
-     "avg_pickup": 11.645277821679311
+     "matched": 3431.0,
+     "abandoned": 425.0,
+     "requests": 3803.0,
+     "avg_pickup": 11.90099320673492
     },
     {
      "hod": 11,
-     "matched": 3086.0,
-     "abandoned": 24.0,
-     "requests": 2896.0,
-     "avg_pickup": 8.194625853731505
+     "matched": 2988.0,
+     "abandoned": 5.0,
+     "requests": 2827.0,
+     "avg_pickup": 9.278730305838765
     },
     {
      "hod": 12,
-     "matched": 2656.0,
-     "abandoned": 0.0,
-     "requests": 2656.0,
-     "avg_pickup": 4.720777340129745
+     "matched": 2673.0,
+     "abandoned": 1.0,
+     "requests": 2673.0,
+     "avg_pickup": 7.554778554778553
     },
     {
      "hod": 13,
-     "matched": 2741.0,
-     "abandoned": 0.0,
-     "requests": 2741.0,
-     "avg_pickup": 5.680661184856723
+     "matched": 2775.0,
+     "abandoned": 2.0,
+     "requests": 2778.0,
+     "avg_pickup": 9.410893970894012
     },
     {
      "hod": 14,
-     "matched": 3260.0,
-     "abandoned": 0.0,
-     "requests": 3260.0,
-     "avg_pickup": 8.284756960830613
+     "matched": 3203.0,
+     "abandoned": 4.0,
+     "requests": 3217.0,
+     "avg_pickup": 11.038881817526809
     },
     {
      "hod": 15,
-     "matched": 3595.0,
-     "abandoned": 504.0,
-     "requests": 4363.0,
-     "avg_pickup": 10.967540387290008
+     "matched": 3465.0,
+     "abandoned": 734.0,
+     "requests": 4331.0,
+     "avg_pickup": 11.811188811188785
     },
     {
      "hod": 16,
-     "matched": 3368.0,
-     "abandoned": 2415.0,
-     "requests": 5794.0,
-     "avg_pickup": 12.159373287045469
+     "matched": 3391.0,
+     "abandoned": 2401.0,
+     "requests": 5810.0,
+     "avg_pickup": 11.374384683438114
     },
     {
      "hod": 17,
-     "matched": 3319.0,
-     "abandoned": 3509.0,
-     "requests": 6843.0,
-     "avg_pickup": 12.731244350708035
+     "matched": 3524.0,
+     "abandoned": 3462.0,
+     "requests": 6954.0,
+     "avg_pickup": 11.43191740155416
     },
     {
      "hod": 18,
-     "matched": 3279.0,
-     "abandoned": 3686.0,
-     "requests": 6959.0,
-     "avg_pickup": 12.801674994721662
+     "matched": 3480.0,
+     "abandoned": 3482.0,
+     "requests": 6994.0,
+     "avg_pickup": 11.507824933686953
     },
     {
      "hod": 19,
-     "matched": 3370.0,
-     "abandoned": 2584.0,
-     "requests": 5930.0,
-     "avg_pickup": 12.178041543026666
+     "matched": 3478.0,
+     "abandoned": 2241.0,
+     "requests": 5748.0,
+     "avg_pickup": 11.438603087539247
     },
     {
      "hod": 20,
-     "matched": 3453.0,
-     "abandoned": 1078.0,
-     "requests": 4544.0,
-     "avg_pickup": 11.518412083138395
+     "matched": 3460.0,
+     "abandoned": 1134.0,
+     "requests": 4631.0,
+     "avg_pickup": 11.272409959982193
     },
     {
      "hod": 21,
-     "matched": 3524.0,
-     "abandoned": 534.0,
-     "requests": 4040.0,
-     "avg_pickup": 10.80719025582815
+     "matched": 3488.0,
+     "abandoned": 549.0,
+     "requests": 3983.0,
+     "avg_pickup": 11.340309633027497
     },
     {
      "hod": 22,
-     "matched": 3541.0,
-     "abandoned": 308.0,
-     "requests": 3816.0,
-     "avg_pickup": 10.995785632046562
+     "matched": 3569.0,
+     "abandoned": 376.0,
+     "requests": 3940.0,
+     "avg_pickup": 10.747742310925295
     },
     {
      "hod": 23,
-     "matched": 3539.0,
-     "abandoned": 69.0,
-     "requests": 3526.0,
-     "avg_pickup": 10.365835633707892
+     "matched": 3503.0,
+     "abandoned": 161.0,
+     "requests": 3642.0,
+     "avg_pickup": 10.547069544785808
     }
    ],
    "matched_vs_greedy": 0.0,
@@ -193,1268 +193,1276 @@
   {
    "policy": "hungarian",
    "batch_min": 1.0,
-   "requests": 88693,
-   "matched": 75560,
-   "abandoned": 13133,
-   "fill_rate": 0.8519274350850687,
-   "abandon_rate": 0.1480725649149313,
-   "avg_pickup_min": 5.932864356398896,
-   "avg_total_wait_min": 6.71933868143899,
-   "rides_per_driver_hour": 1.657017543859649,
-   "utilization": 0.7425518724696356,
-   "pickup_share_of_driving": 0.22065485003734508,
-   "driver_earnings_hr": 30.281252960526327,
-   "gross_bookings": 1380825.1350001167,
+   "requests": 88848,
+   "matched": 73151,
+   "abandoned": 15691,
+   "fill_rate": 0.823327480641095,
+   "abandon_rate": 0.17660498829461552,
+   "avg_pickup_min": 7.726105011449072,
+   "avg_total_wait_min": 8.861256159331992,
+   "rides_per_driver_hour": 1.6041885964912281,
+   "utilization": 0.7662087550607287,
+   "pickup_share_of_driving": 0.26959862380394595,
+   "driver_earnings_hr": 29.291081250000016,
+   "gross_bookings": 1335673.305000152,
    "hourly": [
     {
      "hod": 0,
-     "matched": 1063.0,
+     "matched": 1072.0,
      "abandoned": 0.0,
-     "requests": 1063.0,
-     "avg_pickup": 1.772125334684141
+     "requests": 1071.0,
+     "avg_pickup": 2.958452927669328
     },
     {
      "hod": 1,
-     "matched": 1099.0,
+     "matched": 1093.0,
      "abandoned": 0.0,
-     "requests": 1099.0,
-     "avg_pickup": 1.9729824315811615
+     "requests": 1093.0,
+     "avg_pickup": 4.001829826166486
     },
     {
      "hod": 2,
-     "matched": 1139.0,
-     "abandoned": 0.0,
-     "requests": 1139.0,
-     "avg_pickup": 2.6476666441547803
+     "matched": 1105.0,
+     "abandoned": 3.0,
+     "requests": 1108.0,
+     "avg_pickup": 5.2101635920640055
     },
     {
      "hod": 3,
-     "matched": 1215.0,
-     "abandoned": 0.0,
-     "requests": 1215.0,
-     "avg_pickup": 3.1982905982905687
+     "matched": 1173.0,
+     "abandoned": 4.0,
+     "requests": 1178.0,
+     "avg_pickup": 7.008066102695213
     },
     {
      "hod": 4,
-     "matched": 1376.0,
-     "abandoned": 0.0,
-     "requests": 1376.0,
-     "avg_pickup": 4.677605098389936
+     "matched": 1329.0,
+     "abandoned": 6.0,
+     "requests": 1335.0,
+     "avg_pickup": 8.570237888522293
     },
     {
      "hod": 5,
-     "matched": 1874.0,
-     "abandoned": 0.0,
-     "requests": 1874.0,
-     "avg_pickup": 6.02352023643377
+     "matched": 1784.0,
+     "abandoned": 24.0,
+     "requests": 1807.0,
+     "avg_pickup": 10.106372887202495
     },
     {
      "hod": 6,
-     "matched": 3032.0,
-     "abandoned": 4.0,
-     "requests": 3036.0,
-     "avg_pickup": 9.249568703064787
+     "matched": 2959.0,
+     "abandoned": 124.0,
+     "requests": 3084.0,
+     "avg_pickup": 12.010918449580167
     },
     {
      "hod": 7,
-     "matched": 4106.0,
-     "abandoned": 933.0,
-     "requests": 5102.0,
-     "avg_pickup": 7.032504027876671
+     "matched": 3825.0,
+     "abandoned": 1235.0,
+     "requests": 5090.0,
+     "avg_pickup": 8.295746606334868
     },
     {
      "hod": 8,
-     "matched": 4294.0,
-     "abandoned": 1988.0,
-     "requests": 6353.0,
-     "avg_pickup": 4.830998531045093
+     "matched": 4055.0,
+     "abandoned": 2097.0,
+     "requests": 6166.0,
+     "avg_pickup": 6.5263018116285725
     },
     {
      "hod": 9,
-     "matched": 4268.0,
-     "abandoned": 1056.0,
-     "requests": 5297.0,
-     "avg_pickup": 5.754848244538978
+     "matched": 4013.0,
+     "abandoned": 1527.0,
+     "requests": 5585.0,
+     "avg_pickup": 7.0557419156970855
     },
     {
      "hod": 10,
-     "matched": 3752.0,
-     "abandoned": 115.0,
-     "requests": 3801.0,
-     "avg_pickup": 7.926849270132895
+     "matched": 3654.0,
+     "abandoned": 206.0,
+     "requests": 3803.0,
+     "avg_pickup": 9.578059871163276
     },
     {
      "hod": 11,
-     "matched": 2895.0,
-     "abandoned": 6.0,
-     "requests": 2861.0,
-     "avg_pickup": 5.136707851733769
+     "matched": 2858.0,
+     "abandoned": 0.0,
+     "requests": 2827.0,
+     "avg_pickup": 7.469074662216734
     },
     {
      "hod": 12,
-     "matched": 2618.0,
-     "abandoned": 0.0,
-     "requests": 2617.0,
-     "avg_pickup": 4.782159017453121
+     "matched": 2672.0,
+     "abandoned": 2.0,
+     "requests": 2673.0,
+     "avg_pickup": 7.890286734223879
     },
     {
      "hod": 13,
-     "matched": 2706.0,
-     "abandoned": 0.0,
-     "requests": 2706.0,
-     "avg_pickup": 6.4410711239979594
+     "matched": 2770.0,
+     "abandoned": 5.0,
+     "requests": 2778.0,
+     "avg_pickup": 9.00799777839491
     },
     {
      "hod": 14,
-     "matched": 3302.0,
-     "abandoned": 5.0,
-     "requests": 3312.0,
-     "avg_pickup": 8.444183012626407
+     "matched": 3200.0,
+     "abandoned": 17.0,
+     "requests": 3217.0,
+     "avg_pickup": 10.43004807692312
     },
     {
      "hod": 15,
-     "matched": 3946.0,
-     "abandoned": 440.0,
-     "requests": 4423.0,
-     "avg_pickup": 7.502924090607853
+     "matched": 3713.0,
+     "abandoned": 614.0,
+     "requests": 4331.0,
+     "avg_pickup": 9.195964283494565
     },
     {
      "hod": 16,
-     "matched": 4190.0,
-     "abandoned": 1531.0,
-     "requests": 5774.0,
-     "avg_pickup": 5.40446117128697
+     "matched": 4023.0,
+     "abandoned": 1774.0,
+     "requests": 5810.0,
+     "avg_pickup": 6.494062983995877
     },
     {
      "hod": 17,
-     "matched": 4457.0,
-     "abandoned": 2477.0,
-     "requests": 6975.0,
-     "avg_pickup": 4.212095062218455
+     "matched": 4234.0,
+     "abandoned": 2681.0,
+     "requests": 6954.0,
+     "avg_pickup": 5.776043748410309
     },
     {
      "hod": 18,
-     "matched": 4441.0,
-     "abandoned": 2429.0,
-     "requests": 6874.0,
-     "avg_pickup": 4.362427034798127
+     "matched": 4315.0,
+     "abandoned": 2670.0,
+     "requests": 6994.0,
+     "avg_pickup": 5.638256529102411
     },
     {
      "hod": 19,
-     "matched": 4387.0,
-     "abandoned": 1545.0,
-     "requests": 5895.0,
-     "avg_pickup": 4.868720520418748
+     "matched": 4165.0,
+     "abandoned": 1558.0,
+     "requests": 5748.0,
+     "avg_pickup": 6.4018099547511556
     },
     {
      "hod": 20,
-     "matched": 4145.0,
-     "abandoned": 458.0,
-     "requests": 4580.0,
-     "avg_pickup": 6.4036373758931395
+     "matched": 3955.0,
+     "abandoned": 704.0,
+     "requests": 4631.0,
+     "avg_pickup": 7.619235631625051
     },
     {
      "hod": 21,
-     "matched": 3921.0,
-     "abandoned": 98.0,
-     "requests": 3980.0,
-     "avg_pickup": 7.319286681184213
+     "matched": 3777.0,
+     "abandoned": 242.0,
+     "requests": 3983.0,
+     "avg_pickup": 8.217510844993011
     },
     {
      "hod": 22,
-     "matched": 3735.0,
-     "abandoned": 41.0,
-     "requests": 3754.0,
-     "avg_pickup": 6.969786839666383
+     "matched": 3792.0,
+     "abandoned": 155.0,
+     "requests": 3940.0,
+     "avg_pickup": 8.135163096397317
     },
     {
      "hod": 23,
-     "matched": 3599.0,
-     "abandoned": 7.0,
-     "requests": 3587.0,
-     "avg_pickup": 6.087075469681781
+     "matched": 3615.0,
+     "abandoned": 43.0,
+     "requests": 3642.0,
+     "avg_pickup": 7.934822853495121
     }
    ],
-   "matched_vs_greedy": 0.12692020879940347,
-   "pickup_vs_greedy": -0.40026666320441984,
-   "abandon_vs_greedy": -0.39147546042844394,
-   "earnings_vs_greedy": 0.11823705799712192
+   "matched_vs_greedy": 0.08635796602114776,
+   "pickup_vs_greedy": -0.2709312526648151,
+   "abandon_vs_greedy": -0.26988041505746596,
+   "earnings_vs_greedy": 0.07945615997418809
   },
   {
    "policy": "value",
    "batch_min": 1.0,
-   "requests": 88994,
-   "matched": 76817,
-   "abandoned": 12177,
-   "fill_rate": 0.863170550823651,
-   "abandon_rate": 0.13682944917634896,
-   "avg_pickup_min": 5.641140132246056,
-   "avg_total_wait_min": 6.471399059306902,
-   "rides_per_driver_hour": 1.6845833333333333,
-   "utilization": 0.7379220647773278,
-   "pickup_share_of_driving": 0.21463356591363833,
-   "driver_earnings_hr": 30.430680592105272,
-   "gross_bookings": 1387639.0350001045,
+   "requests": 88848,
+   "matched": 74135,
+   "abandoned": 14712,
+   "fill_rate": 0.8344025751845849,
+   "abandon_rate": 0.1655861696380335,
+   "avg_pickup_min": 7.776519966176776,
+   "avg_total_wait_min": 8.813287173887954,
+   "rides_per_driver_hour": 1.625767543859649,
+   "utilization": 0.7655035425101214,
+   "pickup_share_of_driving": 0.27526138162871544,
+   "driver_earnings_hr": 29.186259868421068,
+   "gross_bookings": 1330893.450000146,
    "hourly": [
     {
      "hod": 0,
-     "matched": 1053.0,
+     "matched": 1071.0,
      "abandoned": 0.0,
-     "requests": 1053.0,
-     "avg_pickup": 2.550295857988154
+     "requests": 1071.0,
+     "avg_pickup": 3.283128636069792
     },
     {
      "hod": 1,
-     "matched": 1109.0,
+     "matched": 1093.0,
      "abandoned": 0.0,
-     "requests": 1109.0,
-     "avg_pickup": 2.5338836096275164
+     "requests": 1093.0,
+     "avg_pickup": 3.792807375606982
     },
     {
      "hod": 2,
-     "matched": 1135.0,
-     "abandoned": 0.0,
-     "requests": 1135.0,
-     "avg_pickup": 2.8912233141307815
+     "matched": 1107.0,
+     "abandoned": 1.0,
+     "requests": 1108.0,
+     "avg_pickup": 4.793621013133169
     },
     {
      "hod": 3,
-     "matched": 1231.0,
-     "abandoned": 0.0,
-     "requests": 1231.0,
-     "avg_pickup": 3.4587264887833222
+     "matched": 1175.0,
+     "abandoned": 1.0,
+     "requests": 1178.0,
+     "avg_pickup": 6.50297872340421
     },
     {
      "hod": 4,
-     "matched": 1390.0,
-     "abandoned": 0.0,
-     "requests": 1390.0,
-     "avg_pickup": 4.234532374100672
+     "matched": 1332.0,
+     "abandoned": 5.0,
+     "requests": 1335.0,
+     "avg_pickup": 8.502598752598718
     },
     {
      "hod": 5,
-     "matched": 1848.0,
-     "abandoned": 0.0,
-     "requests": 1849.0,
-     "avg_pickup": 5.033841158841114
+     "matched": 1780.0,
+     "abandoned": 26.0,
+     "requests": 1807.0,
+     "avg_pickup": 10.63781331028523
     },
     {
      "hod": 6,
-     "matched": 3013.0,
-     "abandoned": 4.0,
-     "requests": 3017.0,
-     "avg_pickup": 8.265643748883065
+     "matched": 2940.0,
+     "abandoned": 142.0,
+     "requests": 3084.0,
+     "avg_pickup": 12.003061224489803
     },
     {
      "hod": 7,
-     "matched": 3997.0,
-     "abandoned": 989.0,
-     "requests": 5046.0,
-     "avg_pickup": 6.90679548122632
+     "matched": 3896.0,
+     "abandoned": 1191.0,
+     "requests": 5090.0,
+     "avg_pickup": 8.294365029221341
     },
     {
      "hod": 8,
-     "matched": 4475.0,
-     "abandoned": 1721.0,
-     "requests": 6229.0,
-     "avg_pickup": 4.342741727546209
+     "matched": 4209.0,
+     "abandoned": 1916.0,
+     "requests": 6166.0,
+     "avg_pickup": 6.385218487855728
     },
     {
      "hod": 9,
-     "matched": 4371.0,
-     "abandoned": 982.0,
-     "requests": 5401.0,
-     "avg_pickup": 5.513278074019353
+     "matched": 4171.0,
+     "abandoned": 1383.0,
+     "requests": 5585.0,
+     "avg_pickup": 7.168895118307777
     },
     {
      "hod": 10,
-     "matched": 3893.0,
-     "abandoned": 99.0,
-     "requests": 3879.0,
-     "avg_pickup": 7.390068960066449
+     "matched": 3685.0,
+     "abandoned": 165.0,
+     "requests": 3803.0,
+     "avg_pickup": 9.325018265316789
     },
     {
      "hod": 11,
-     "matched": 2900.0,
-     "abandoned": 7.0,
-     "requests": 2878.0,
-     "avg_pickup": 4.80771883289126
+     "matched": 2855.0,
+     "abandoned": 0.0,
+     "requests": 2827.0,
+     "avg_pickup": 7.148834702950283
     },
     {
      "hod": 12,
-     "matched": 2624.0,
-     "abandoned": 0.0,
-     "requests": 2625.0,
-     "avg_pickup": 4.1673018292682835
+     "matched": 2675.0,
+     "abandoned": 1.0,
+     "requests": 2673.0,
+     "avg_pickup": 8.197440690150994
     },
     {
      "hod": 13,
-     "matched": 2700.0,
-     "abandoned": 0.0,
-     "requests": 2699.0,
-     "avg_pickup": 5.30692307692305
+     "matched": 2771.0,
+     "abandoned": 5.0,
+     "requests": 2778.0,
+     "avg_pickup": 9.227354745579248
     },
     {
      "hod": 14,
-     "matched": 3359.0,
-     "abandoned": 23.0,
-     "requests": 3387.0,
-     "avg_pickup": 7.738841688231402
+     "matched": 3190.0,
+     "abandoned": 21.0,
+     "requests": 3217.0,
+     "avg_pickup": 10.288256571015221
     },
     {
      "hod": 15,
-     "matched": 3854.0,
-     "abandoned": 497.0,
-     "requests": 4379.0,
-     "avg_pickup": 7.648616821683801
+     "matched": 3736.0,
+     "abandoned": 591.0,
+     "requests": 4331.0,
+     "avg_pickup": 9.369502553121375
     },
     {
      "hod": 16,
-     "matched": 4378.0,
-     "abandoned": 1460.0,
-     "requests": 5891.0,
-     "avg_pickup": 4.682327722528743
+     "matched": 4124.0,
+     "abandoned": 1686.0,
+     "requests": 5810.0,
+     "avg_pickup": 6.521357158845077
     },
     {
      "hod": 17,
-     "matched": 4717.0,
-     "abandoned": 2226.0,
-     "requests": 7017.0,
-     "avg_pickup": 3.936335023890683
+     "matched": 4501.0,
+     "abandoned": 2426.0,
+     "requests": 6954.0,
+     "avg_pickup": 5.768871874626198
     },
     {
      "hod": 18,
-     "matched": 4860.0,
-     "abandoned": 2056.0,
-     "requests": 6926.0,
-     "avg_pickup": 4.32478632478634
+     "matched": 4494.0,
+     "abandoned": 2516.0,
+     "requests": 6994.0,
+     "avg_pickup": 6.002002670227006
     },
     {
      "hod": 19,
-     "matched": 4616.0,
-     "abandoned": 1299.0,
-     "requests": 5885.0,
-     "avg_pickup": 5.343937475003349
+     "matched": 4175.0,
+     "abandoned": 1536.0,
+     "requests": 5748.0,
+     "avg_pickup": 7.099843390142841
     },
     {
      "hod": 20,
-     "matched": 4096.0,
-     "abandoned": 596.0,
-     "requests": 4627.0,
-     "avg_pickup": 6.910231370192377
+     "matched": 3948.0,
+     "abandoned": 675.0,
+     "requests": 4631.0,
+     "avg_pickup": 7.952595277063426
     },
     {
      "hod": 21,
-     "matched": 3820.0,
-     "abandoned": 186.0,
-     "requests": 3993.0,
-     "avg_pickup": 7.4877970197342085
+     "matched": 3796.0,
+     "abandoned": 229.0,
+     "requests": 3983.0,
+     "avg_pickup": 7.995825565372481
     },
     {
      "hod": 22,
-     "matched": 3754.0,
-     "abandoned": 32.0,
-     "requests": 3735.0,
-     "avg_pickup": 6.4332609319290235
+     "matched": 3762.0,
+     "abandoned": 159.0,
+     "requests": 3940.0,
+     "avg_pickup": 8.335848362164205
     },
     {
      "hod": 23,
-     "matched": 3624.0,
-     "abandoned": 0.0,
-     "requests": 3613.0,
-     "avg_pickup": 5.466250636780456
+     "matched": 3649.0,
+     "abandoned": 37.0,
+     "requests": 3642.0,
+     "avg_pickup": 7.833568733267331
     }
    ],
-   "matched_vs_greedy": 0.14566741237882175,
-   "pickup_vs_greedy": -0.4297560854910738,
-   "abandon_vs_greedy": -0.43768058851615643,
-   "earnings_vs_greedy": 0.12375517560401672
+   "matched_vs_greedy": 0.10097124866341933,
+   "pickup_vs_greedy": -0.26617387908060686,
+   "abandon_vs_greedy": -0.3154343678749244,
+   "earnings_vs_greedy": 0.075593206432915
   }
  ],
  "batch_sweep": [
   {
    "batch_min": 0.5,
-   "matched": 45285,
-   "fill_rate": 0.847557551937114,
-   "avg_pickup_min": 6.283603842333571,
-   "avg_total_wait_min": 7.148956608150633,
-   "abandon_rate": 0.152442448062886,
-   "utilization": 0.7506022267206478
+   "matched": 43996,
+   "fill_rate": 0.8275213482300718,
+   "avg_pickup_min": 7.896140907916711,
+   "avg_total_wait_min": 8.893997094196134,
+   "abandon_rate": 0.172459842756649,
+   "utilization": 0.7730170377867746
   },
   {
    "batch_min": 1.0,
-   "matched": 45515,
-   "fill_rate": 0.8497152991692336,
-   "avg_pickup_min": 5.9572533146316395,
-   "avg_total_wait_min": 6.751650766021941,
-   "abandon_rate": 0.15028470083076637,
-   "utilization": 0.7461112516869097
+   "matched": 43952,
+   "fill_rate": 0.8260722474908845,
+   "avg_pickup_min": 7.709546778305576,
+   "avg_total_wait_min": 8.848485160778894,
+   "abandon_rate": 0.17392775250911552,
+   "utilization": 0.7651699561403509
   },
   {
    "batch_min": 2.0,
-   "matched": 45130,
-   "fill_rate": 0.8437406521088843,
-   "avg_pickup_min": 5.409250200277475,
-   "avg_total_wait_min": 6.020595203601596,
-   "abandon_rate": 0.15625934789111576,
-   "utilization": 0.7263748313090418
+   "matched": 43704,
+   "fill_rate": 0.8207940502572963,
+   "avg_pickup_min": 7.258728298063032,
+   "avg_total_wait_min": 8.690649306064296,
+   "abandon_rate": 0.17920594974270368,
+   "utilization": 0.7508413461538462
   },
   {
    "batch_min": 3.0,
-   "matched": 45212,
-   "fill_rate": 0.8427998881536024,
-   "avg_pickup_min": 5.203102988316154,
-   "avg_total_wait_min": 5.625512967967788,
-   "abandon_rate": 0.15720011184639762,
-   "utilization": 0.7191135290148449
+   "matched": 43423,
+   "fill_rate": 0.822576673170547,
+   "avg_pickup_min": 7.037087753921619,
+   "avg_total_wait_min": 8.763164585119272,
+   "abandon_rate": 0.1774233268294531,
+   "utilization": 0.7380587887989203
   },
   {
    "batch_min": 5.0,
-   "matched": 44862,
-   "fill_rate": 0.8436354062846719,
-   "avg_pickup_min": 4.645646649726851,
-   "avg_total_wait_min": 5.342004368955176,
-   "abandon_rate": 0.15636459371532804,
-   "utilization": 0.6996293016194332
+   "matched": 42505,
+   "fill_rate": 0.8042116814561141,
+   "avg_pickup_min": 6.607698641790297,
+   "avg_total_wait_min": 9.10806637531587,
+   "abandon_rate": 0.19578831854388587,
+   "utilization": 0.7130486673414305
   },
   {
    "batch_min": 8.0,
-   "matched": 43214,
-   "fill_rate": 0.8120032319284466,
-   "avg_pickup_min": 4.412944878975213,
-   "avg_total_wait_min": 4.412944878975213,
-   "abandon_rate": 0.18799676807155338,
-   "utilization": 0.6681228913630229
+   "matched": 31059,
+   "fill_rate": 0.5906549520766773,
+   "avg_pickup_min": 7.362213851058524,
+   "avg_total_wait_min": 9.85962519564356,
+   "abandon_rate": 0.40934504792332266,
+   "utilization": 0.5412196356275305
   }
  ],
  "fleet_sweep": [
   {
    "drivers": 120,
-   "matched": 34394,
-   "fill_rate": 0.6406273282670243,
-   "avg_pickup_min": 5.065436279136666,
-   "utilization": 0.85608640491453,
-   "rides_per_driver_hour": 1.9903935185185184
+   "matched": 33140,
+   "fill_rate": 0.6228620832236966,
+   "avg_pickup_min": 6.570133698529228,
+   "utilization": 0.8652791132478632,
+   "rides_per_driver_hour": 1.9178240740740742
   },
   {
    "drivers": 150,
-   "matched": 40210,
-   "fill_rate": 0.7482322292519539,
-   "avg_pickup_min": 5.610946377672276,
-   "utilization": 0.8201757478632479,
-   "rides_per_driver_hour": 1.861574074074074
+   "matched": 38573,
+   "fill_rate": 0.7249746269217757,
+   "avg_pickup_min": 7.143801263938437,
+   "utilization": 0.8278018162393161,
+   "rides_per_driver_hour": 1.785787037037037
   },
   {
    "drivers": 190,
-   "matched": 45515,
-   "fill_rate": 0.8497152991692336,
-   "avg_pickup_min": 5.9572533146316395,
-   "utilization": 0.7461112516869097,
-   "rides_per_driver_hour": 1.6635599415204678
+   "matched": 43952,
+   "fill_rate": 0.8260722474908845,
+   "avg_pickup_min": 7.709546778305576,
+   "utilization": 0.7651699561403509,
+   "rides_per_driver_hour": 1.6064327485380117
   },
   {
    "drivers": 230,
-   "matched": 48998,
-   "fill_rate": 0.9158162311689283,
-   "avg_pickup_min": 6.028960365731185,
-   "utilization": 0.665355699554069,
-   "rides_per_driver_hour": 1.4794082125603865
+   "matched": 47529,
+   "fill_rate": 0.8933015073487952,
+   "avg_pickup_min": 8.036895692834337,
+   "utilization": 0.6953637123745818,
+   "rides_per_driver_hour": 1.4350543478260869
   },
   {
    "drivers": 280,
-   "matched": 51755,
-   "fill_rate": 0.9625434730048913,
-   "avg_pickup_min": 6.24862703715203,
-   "utilization": 0.5867593864468865,
-   "rides_per_driver_hour": 1.2836061507936507
+   "matched": 50486,
+   "fill_rate": 0.9488779460963049,
+   "avg_pickup_min": 8.406219241284981,
+   "utilization": 0.6176333562271061,
+   "rides_per_driver_hour": 1.2521329365079366
   }
  ],
  "value_surface": [
   {
    "zone": "Downtown Core",
    "hod": 0,
-   "value": 202.41828460837908
+   "value": 227.27875148385195
   },
   {
    "zone": "Downtown Core",
    "hod": 1,
-   "value": 205.71069625597517
+   "value": 234.12726937821353
   },
   {
    "zone": "Downtown Core",
    "hod": 2,
-   "value": 212.8014354824094
+   "value": 235.56994537450706
   },
   {
    "zone": "Downtown Core",
    "hod": 3,
-   "value": 230.77091741656022
+   "value": 245.19122572858916
   },
   {
    "zone": "Downtown Core",
    "hod": 4,
-   "value": 255.47592759240175
+   "value": 263.81968381297895
   },
   {
    "zone": "Downtown Core",
    "hod": 5,
-   "value": 302.6219266432881
+   "value": 296.141052705977
   },
   {
    "zone": "Downtown Core",
    "hod": 6,
-   "value": 358.2993784054925
+   "value": 343.2181834571155
   },
   {
    "zone": "Downtown Core",
    "hod": 7,
-   "value": 417.0482701536065
+   "value": 403.9648935393464
   },
   {
    "zone": "Downtown Core",
    "hod": 8,
-   "value": 467.8256758555524
+   "value": 430.19861352833493
   },
   {
    "zone": "Downtown Core",
    "hod": 9,
-   "value": 439.0316373702948
+   "value": 409.6847923419366
   },
   {
    "zone": "Downtown Core",
    "hod": 10,
-   "value": 324.6128229367977
+   "value": 367.59466787383514
   },
   {
    "zone": "Downtown Core",
    "hod": 11,
-   "value": 351.8023331114029
+   "value": 367.5739046075212
   },
   {
    "zone": "Downtown Core",
    "hod": 12,
-   "value": 348.837281441226
+   "value": 359.8811440201517
   },
   {
    "zone": "Downtown Core",
    "hod": 13,
-   "value": 353.5628861536662
+   "value": 356.26527545195296
   },
   {
    "zone": "Downtown Core",
    "hod": 14,
-   "value": 371.2009214124451
+   "value": 366.3318939271825
   },
   {
    "zone": "Downtown Core",
    "hod": 15,
-   "value": 405.16373344098145
+   "value": 391.085802556246
   },
   {
    "zone": "Downtown Core",
    "hod": 16,
-   "value": 461.6590507117778
+   "value": 429.4756285181479
   },
   {
    "zone": "Downtown Core",
    "hod": 17,
-   "value": 487.13120174425217
+   "value": 447.594315172628
   },
   {
    "zone": "Downtown Core",
    "hod": 18,
-   "value": 489.66215911789874
+   "value": 440.6017753816341
   },
   {
    "zone": "Downtown Core",
    "hod": 19,
-   "value": 440.0549540511006
+   "value": 398.1017959053908
   },
   {
    "zone": "Downtown Core",
    "hod": 20,
-   "value": 326.23380090806853
+   "value": 382.47163669258447
   },
   {
    "zone": "Downtown Core",
    "hod": 21,
-   "value": 332.34567668420493
+   "value": 391.22211529875483
   },
   {
    "zone": "Downtown Core",
    "hod": 22,
-   "value": 379.29463243252604
+   "value": 390.40386869320866
   },
   {
    "zone": "Downtown Core",
    "hod": 23,
-   "value": 347.5028259062244
+   "value": 374.48874815025084
   },
   {
    "zone": "Financial Dist",
    "hod": 0,
-   "value": 200.9758143934894
+   "value": 226.35251398283665
   },
   {
    "zone": "Financial Dist",
    "hod": 1,
-   "value": 205.85774651377136
+   "value": 230.9288057711029
   },
   {
    "zone": "Financial Dist",
    "hod": 2,
-   "value": 209.08216668328794
+   "value": 231.9023050166607
   },
   {
    "zone": "Financial Dist",
    "hod": 3,
-   "value": 226.0875298359319
+   "value": 242.73024406496185
   },
   {
    "zone": "Financial Dist",
    "hod": 4,
-   "value": 248.64084756579572
+   "value": 262.4416547996585
   },
   {
    "zone": "Financial Dist",
    "hod": 5,
-   "value": 299.65630473978496
+   "value": 296.036528936943
   },
   {
    "zone": "Financial Dist",
    "hod": 6,
-   "value": 355.1559565867157
+   "value": 343.6565487749689
   },
   {
    "zone": "Financial Dist",
    "hod": 7,
-   "value": 417.5912618103119
+   "value": 406.78633654699894
   },
   {
    "zone": "Financial Dist",
    "hod": 8,
-   "value": 469.7881705402179
+   "value": 430.8636423105048
   },
   {
    "zone": "Financial Dist",
    "hod": 9,
-   "value": 438.93504015663075
+   "value": 410.2397530072909
   },
   {
    "zone": "Financial Dist",
    "hod": 10,
-   "value": 328.3905085841922
+   "value": 370.0993860822972
   },
   {
    "zone": "Financial Dist",
    "hod": 11,
-   "value": 350.4015431166669
+   "value": 367.61396765014433
   },
   {
    "zone": "Financial Dist",
    "hod": 12,
-   "value": 346.9626148176129
+   "value": 359.7072345980991
   },
   {
    "zone": "Financial Dist",
    "hod": 13,
-   "value": 351.4212037517567
+   "value": 355.9052601990679
   },
   {
    "zone": "Financial Dist",
    "hod": 14,
-   "value": 369.9441481052411
+   "value": 366.6231593188122
   },
   {
    "zone": "Financial Dist",
    "hod": 15,
-   "value": 405.9688754380145
+   "value": 392.3483874688363
   },
   {
    "zone": "Financial Dist",
    "hod": 16,
-   "value": 461.43769458443774
+   "value": 429.30425933977443
   },
   {
    "zone": "Financial Dist",
    "hod": 17,
-   "value": 489.1074861216906
+   "value": 447.25576943997544
   },
   {
    "zone": "Financial Dist",
    "hod": 18,
-   "value": 489.90716930420064
+   "value": 443.4612121778182
   },
   {
    "zone": "Financial Dist",
    "hod": 19,
-   "value": 439.9748099960271
+   "value": 398.71382170611156
   },
   {
    "zone": "Financial Dist",
    "hod": 20,
-   "value": 323.42408556612946
+   "value": 382.67730374363634
   },
   {
    "zone": "Financial Dist",
    "hod": 21,
-   "value": 329.5691360495177
+   "value": 390.73123570300066
   },
   {
    "zone": "Financial Dist",
    "hod": 22,
-   "value": 376.9760157132257
+   "value": 390.1199020181421
   },
   {
    "zone": "Financial Dist",
    "hod": 23,
-   "value": 347.01974821354935
+   "value": 372.3240578806317
   },
   {
    "zone": "Airport",
    "hod": 0,
-   "value": 193.098930117497
+   "value": 214.30492995104274
   },
   {
    "zone": "Airport",
    "hod": 1,
-   "value": 193.4499146534207
+   "value": 226.29038016440973
   },
   {
    "zone": "Airport",
    "hod": 2,
-   "value": 203.89902170546569
+   "value": 231.90050949594036
   },
   {
    "zone": "Airport",
    "hod": 3,
-   "value": 220.84339949121974
+   "value": 238.05806193599327
   },
   {
    "zone": "Airport",
    "hod": 4,
-   "value": 246.21356279515155
+   "value": 258.1449826382652
   },
   {
    "zone": "Airport",
    "hod": 5,
-   "value": 296.8698909346721
+   "value": 295.2018776646029
   },
   {
    "zone": "Airport",
    "hod": 6,
-   "value": 350.78578828878295
+   "value": 338.61852828300647
   },
   {
    "zone": "Airport",
    "hod": 7,
-   "value": 409.86273502722185
+   "value": 401.5294103997481
   },
   {
    "zone": "Airport",
    "hod": 8,
-   "value": 464.1517187766909
+   "value": 427.766447824542
   },
   {
    "zone": "Airport",
    "hod": 9,
-   "value": 355.72662891669256
+   "value": 404.87214429534254
   },
   {
    "zone": "Airport",
    "hod": 10,
-   "value": 289.77477213237876
+   "value": 362.8593992131062
   },
   {
    "zone": "Airport",
    "hod": 11,
-   "value": 345.33540865325944
+   "value": 365.8693639822819
   },
   {
    "zone": "Airport",
    "hod": 12,
-   "value": 341.6247485551331
+   "value": 356.63500100611117
   },
   {
    "zone": "Airport",
    "hod": 13,
-   "value": 347.7257293929444
+   "value": 352.9667269693091
   },
   {
    "zone": "Airport",
    "hod": 14,
-   "value": 366.1119346887898
+   "value": 364.03968244785045
   },
   {
    "zone": "Airport",
    "hod": 15,
-   "value": 401.07979947858706
+   "value": 388.63275415004716
   },
   {
    "zone": "Airport",
    "hod": 16,
-   "value": 457.25754170215816
+   "value": 423.89455578316523
   },
   {
    "zone": "Airport",
    "hod": 17,
-   "value": 457.7433841919384
+   "value": 443.14998032577705
   },
   {
    "zone": "Airport",
    "hod": 18,
-   "value": 50.87084445112202
+   "value": 423.26348195725996
   },
   {
    "zone": "Airport",
    "hod": 19,
-   "value": 153.7846704686128
+   "value": 232.97298241934388
   },
   {
    "zone": "Airport",
    "hod": 20,
-   "value": 269.05511048617484
+   "value": 363.20665321787794
   },
   {
    "zone": "Airport",
    "hod": 21,
-   "value": 297.73992096700806
+   "value": 387.03462248075175
   },
   {
    "zone": "Airport",
    "hod": 22,
-   "value": 373.60647046429295
+   "value": 388.9350930007488
   },
   {
    "zone": "Airport",
    "hod": 23,
-   "value": 340.7534062714836
+   "value": 370.7431340598223
   },
   {
    "zone": "University",
    "hod": 0,
-   "value": 194.27291137008456
+   "value": 218.4699739097109
   },
   {
    "zone": "University",
    "hod": 1,
-   "value": 199.71906887230716
+   "value": 228.98997073538047
   },
   {
    "zone": "University",
    "hod": 2,
-   "value": 204.7138609279952
+   "value": 232.34649706654332
   },
   {
    "zone": "University",
    "hod": 3,
-   "value": 224.59361780583515
+   "value": 239.44227353902946
   },
   {
    "zone": "University",
    "hod": 4,
-   "value": 248.63016247177865
+   "value": 264.45748940195676
   },
   {
    "zone": "University",
    "hod": 5,
-   "value": 299.4992100632161
+   "value": 292.194124914301
   },
   {
    "zone": "University",
    "hod": 6,
-   "value": 356.733945984308
+   "value": 341.76602214424395
   },
   {
    "zone": "University",
    "hod": 7,
-   "value": 413.29835853370884
+   "value": 401.63943491725286
   },
   {
    "zone": "University",
    "hod": 8,
-   "value": 465.60596700514014
+   "value": 424.9222290603135
   },
   {
    "zone": "University",
    "hod": 9,
-   "value": 432.1260721300871
+   "value": 406.72529472922656
   },
   {
    "zone": "University",
    "hod": 10,
-   "value": 322.9133783418763
+   "value": 365.7098760018499
   },
   {
    "zone": "University",
    "hod": 11,
-   "value": 347.7948710787369
+   "value": 366.7402137241457
   },
   {
    "zone": "University",
    "hod": 12,
-   "value": 345.0612593224574
+   "value": 356.27587829162485
   },
   {
    "zone": "University",
    "hod": 13,
-   "value": 350.56078355000733
+   "value": 355.6784555383455
   },
   {
    "zone": "University",
    "hod": 14,
-   "value": 369.56987755932334
+   "value": 365.45545705661084
   },
   {
    "zone": "University",
    "hod": 15,
-   "value": 400.7535752966514
+   "value": 386.6292195933889
   },
   {
    "zone": "University",
    "hod": 16,
-   "value": 457.8287900697377
+   "value": 425.36408368591856
   },
   {
    "zone": "University",
    "hod": 17,
-   "value": 485.5244491066809
+   "value": 443.6110506443529
   },
   {
    "zone": "University",
    "hod": 18,
-   "value": 484.6155961256987
+   "value": 439.39064398614215
   },
   {
    "zone": "University",
    "hod": 19,
-   "value": 307.0462392983878
+   "value": 391.73714972697735
   },
   {
    "zone": "University",
    "hod": 20,
-   "value": 269.8159421121465
+   "value": 375.9554684028701
   },
   {
    "zone": "University",
    "hod": 21,
-   "value": 325.81638594928955
+   "value": 388.30374389542095
   },
   {
    "zone": "University",
    "hod": 22,
-   "value": 375.8949543860618
+   "value": 389.48138308059225
   },
   {
    "zone": "University",
    "hod": 23,
-   "value": 344.6580400639229
+   "value": 373.0274703549428
   },
   {
    "zone": "Waterfront",
    "hod": 0,
-   "value": 196.35924287461998
+   "value": 222.24452870265503
   },
   {
    "zone": "Waterfront",
    "hod": 1,
-   "value": 199.42778409689635
+   "value": 226.71535262832205
   },
   {
    "zone": "Waterfront",
    "hod": 2,
-   "value": 206.11977788735854
+   "value": 233.310968582243
   },
   {
    "zone": "Waterfront",
    "hod": 3,
-   "value": 223.92758190824708
+   "value": 241.565717184525
   },
   {
    "zone": "Waterfront",
    "hod": 4,
-   "value": 247.7854188684784
+   "value": 266.60078681524215
   },
   {
    "zone": "Waterfront",
    "hod": 5,
-   "value": 300.64069037860736
+   "value": 297.1004090503219
   },
   {
    "zone": "Waterfront",
    "hod": 6,
-   "value": 357.62783622793916
+   "value": 340.6798847969002
   },
   {
    "zone": "Waterfront",
    "hod": 7,
-   "value": 414.31903594584395
+   "value": 403.98615023284606
   },
   {
    "zone": "Waterfront",
    "hod": 8,
-   "value": 466.73489372050295
+   "value": 426.94021440851134
   },
   {
    "zone": "Waterfront",
    "hod": 9,
-   "value": 436.33229108247815
+   "value": 406.7172445349662
   },
   {
    "zone": "Waterfront",
    "hod": 10,
-   "value": 325.8963308186394
+   "value": 366.86763651357035
   },
   {
    "zone": "Waterfront",
    "hod": 11,
-   "value": 346.27794996418214
+   "value": 367.7564079516703
   },
   {
    "zone": "Waterfront",
    "hod": 12,
-   "value": 346.50494552315354
+   "value": 358.7716253268603
   },
   {
    "zone": "Waterfront",
    "hod": 13,
-   "value": 349.99779423775817
+   "value": 354.41309791721454
   },
   {
    "zone": "Waterfront",
    "hod": 14,
-   "value": 369.5148243721252
+   "value": 364.3483011064074
   },
   {
    "zone": "Waterfront",
    "hod": 15,
-   "value": 404.32488138720106
+   "value": 388.2310793762158
   },
   {
    "zone": "Waterfront",
    "hod": 16,
-   "value": 458.4756773195665
+   "value": 426.89124521721544
   },
   {
    "zone": "Waterfront",
    "hod": 17,
-   "value": 486.4707086280094
+   "value": 443.25660867618075
   },
   {
    "zone": "Waterfront",
    "hod": 18,
-   "value": 487.3305323838715
+   "value": 439.50597725885626
   },
   {
    "zone": "Waterfront",
    "hod": 19,
-   "value": 438.8319783542712
+   "value": 395.2868640874748
   },
   {
    "zone": "Waterfront",
    "hod": 20,
-   "value": 323.3508306632143
+   "value": 380.201994097448
   },
   {
    "zone": "Waterfront",
    "hod": 21,
-   "value": 327.60505097952915
+   "value": 389.48825262513407
   },
   {
    "zone": "Waterfront",
    "hod": 22,
-   "value": 377.89097837847305
+   "value": 389.56398643112936
   },
   {
    "zone": "Waterfront",
    "hod": 23,
-   "value": 347.2787413630529
+   "value": 373.63300331763946
   },
   {
    "zone": "Suburb North",
    "hod": 0,
-   "value": 191.95463594216392
+   "value": 219.35832100523626
   },
   {
    "zone": "Suburb North",
    "hod": 1,
-   "value": 196.71445534115824
+   "value": 227.42393884632773
   },
   {
    "zone": "Suburb North",
    "hod": 2,
-   "value": 202.27774428090046
+   "value": 231.95189207204717
   },
   {
    "zone": "Suburb North",
    "hod": 3,
-   "value": 218.42258873869423
+   "value": 240.81941066323887
   },
   {
    "zone": "Suburb North",
    "hod": 4,
-   "value": 244.27226071830003
+   "value": 265.8781529358146
   },
   {
    "zone": "Suburb North",
    "hod": 5,
-   "value": 298.1920958269417
+   "value": 299.1241228157762
   },
   {
    "zone": "Suburb North",
    "hod": 6,
-   "value": 356.4675449602664
+   "value": 344.6684047037368
   },
   {
    "zone": "Suburb North",
    "hod": 7,
-   "value": 409.49074598175366
+   "value": 402.8877545894126
   },
   {
    "zone": "Suburb North",
    "hod": 8,
-   "value": 465.8475792443691
+   "value": 426.0846527201182
   },
   {
    "zone": "Suburb North",
    "hod": 9,
-   "value": 435.07410531291464
+   "value": 406.7151471209543
   },
   {
    "zone": "Suburb North",
    "hod": 10,
-   "value": 324.9864207713152
+   "value": 365.83615781707783
   },
   {
    "zone": "Suburb North",
    "hod": 11,
-   "value": 345.8803714608502
+   "value": 366.1806570631169
   },
   {
    "zone": "Suburb North",
    "hod": 12,
-   "value": 343.52928060177413
+   "value": 358.46276273729364
   },
   {
    "zone": "Suburb North",
    "hod": 13,
-   "value": 349.4357931568379
+   "value": 353.97271733387157
   },
   {
    "zone": "Suburb North",
    "hod": 14,
-   "value": 370.1112905133425
+   "value": 364.55036416372513
   },
   {
    "zone": "Suburb North",
    "hod": 15,
-   "value": 403.0488163914291
+   "value": 388.5190749380265
   },
   {
    "zone": "Suburb North",
    "hod": 16,
-   "value": 458.7139528561994
+   "value": 425.8892804593396
   },
   {
    "zone": "Suburb North",
    "hod": 17,
-   "value": 485.35863142189555
+   "value": 442.85874584076333
   },
   {
    "zone": "Suburb North",
    "hod": 18,
-   "value": 486.22996030850953
+   "value": 438.1059302163444
   },
   {
    "zone": "Suburb North",
    "hod": 19,
-   "value": 370.9266908455966
+   "value": 393.3735273900098
   },
   {
    "zone": "Suburb North",
    "hod": 20,
-   "value": 326.1909853502548
+   "value": 377.72016782590975
   },
   {
    "zone": "Suburb North",
    "hod": 21,
-   "value": 328.79507974411393
+   "value": 388.69090473862326
   },
   {
    "zone": "Suburb North",
    "hod": 22,
-   "value": 376.1390536865085
+   "value": 387.9367844226538
   },
   {
    "zone": "Suburb North",
    "hod": 23,
-   "value": 343.09730565110584
+   "value": 372.210867020506
   }
  ],
  "value_tuning": [
   {
-   "pickup_cost": 0.6,
-   "value_weight": 0.5,
-   "fill_rate": 0.7545779281819891,
-   "avg_pickup_min": 6.27366760706024,
-   "driver_earnings_hr": 30.040014802631536,
-   "utilization": 0.7459126180836707
-  },
-  {
-   "pickup_cost": 0.6,
-   "value_weight": 1.0,
-   "fill_rate": 0.857918329519018,
-   "avg_pickup_min": 5.990470892895394,
-   "driver_earnings_hr": 30.00412828947365,
-   "utilization": 0.7372625674763831
-  },
-  {
-   "pickup_cost": 0.9,
-   "value_weight": 0.5,
-   "fill_rate": 0.778597298724817,
-   "avg_pickup_min": 6.056061128454878,
-   "driver_earnings_hr": 30.179901315789433,
-   "utilization": 0.7439267037786772
-  },
-  {
-   "pickup_cost": 0.9,
-   "value_weight": 1.0,
-   "fill_rate": 0.8557149065623642,
-   "avg_pickup_min": 5.727761915035685,
-   "driver_earnings_hr": 30.09642598684207,
-   "utilization": 0.7323169703103913
-  },
-  {
    "pickup_cost": 1.2,
    "value_weight": 0.5,
-   "fill_rate": 0.7950012288960732,
-   "avg_pickup_min": 6.031621695784678,
-   "driver_earnings_hr": 30.235425986842067,
-   "utilization": 0.7445854419703105
+   "fill_rate": 0.7953200462553568,
+   "avg_pickup_min": 8.25600015790013,
+   "driver_earnings_hr": 29.0138684210526,
+   "utilization": 0.7713021255060727
   },
   {
    "pickup_cost": 1.2,
    "value_weight": 1.0,
-   "fill_rate": 0.8588133063830591,
-   "avg_pickup_min": 5.735739460154152,
-   "driver_earnings_hr": 30.067986842105235,
-   "utilization": 0.7317758940620783
+   "fill_rate": 0.8244337119923815,
+   "avg_pickup_min": 8.04230769230901,
+   "driver_earnings_hr": 29.130045394736808,
+   "utilization": 0.7703851214574897
   },
   {
-   "pickup_cost": 1.6,
+   "pickup_cost": 1.2,
+   "value_weight": 1.5,
+   "fill_rate": 0.834387683377548,
+   "avg_pickup_min": 8.047674790495263,
+   "driver_earnings_hr": 29.022262499999968,
+   "utilization": 0.7684291497975709
+  },
+  {
+   "pickup_cost": 2.0,
    "value_weight": 0.5,
-   "fill_rate": 0.808038324437487,
-   "avg_pickup_min": 5.880858375572924,
-   "driver_earnings_hr": 30.2962121710526,
-   "utilization": 0.7420521255060727
+   "fill_rate": 0.8072920209509558,
+   "avg_pickup_min": 8.081473127480528,
+   "driver_earnings_hr": 29.176537499999963,
+   "utilization": 0.7715693319838056
   },
   {
-   "pickup_cost": 1.6,
+   "pickup_cost": 2.0,
    "value_weight": 1.0,
-   "fill_rate": 0.8596514416268575,
-   "avg_pickup_min": 5.683300555534562,
-   "driver_earnings_hr": 30.149363486842073,
-   "utilization": 0.7323203441295547
+   "fill_rate": 0.8248871958823663,
+   "avg_pickup_min": 7.968122806276954,
+   "driver_earnings_hr": 29.154001973684174,
+   "utilization": 0.7690328947368421
+  },
+  {
+   "pickup_cost": 2.0,
+   "value_weight": 1.5,
+   "fill_rate": 0.8337754801260685,
+   "avg_pickup_min": 7.981288020150498,
+   "driver_earnings_hr": 29.065379605263118,
+   "utilization": 0.7676791497975709
+  },
+  {
+   "pickup_cost": 3.0,
+   "value_weight": 0.5,
+   "fill_rate": 0.8131419631317598,
+   "avg_pickup_min": 7.969646465297787,
+   "driver_earnings_hr": 29.220821052631546,
+   "utilization": 0.7700814777327935
+  },
+  {
+   "pickup_cost": 3.0,
+   "value_weight": 1.0,
+   "fill_rate": 0.8260209056073283,
+   "avg_pickup_min": 7.889229080007256,
+   "driver_earnings_hr": 29.20141184210523,
+   "utilization": 0.7681710526315789
+  },
+  {
+   "pickup_cost": 3.0,
+   "value_weight": 1.5,
+   "fill_rate": 0.8340248962655602,
+   "avg_pickup_min": 7.901884022511802,
+   "driver_earnings_hr": 29.13968486842102,
+   "utilization": 0.7674018218623482
   }
  ],
  "meta": {

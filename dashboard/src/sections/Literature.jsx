@@ -15,10 +15,12 @@ export default function Literature() {
       <div className="eyebrow">06 · Literature review</div>
       <h1>What is already known, and who established it</h1>
       <p className="lede">
-        {total} primary sources across four themes, each with the numbers actually read
-        off it — {facts} verified figures in total. Every structural choice in the
-        simulator and every design decision in the benchmarks traces back to something
-        here.
+        {total} primary sources across four themes, each with the findings actually read
+        off it — {facts} verified facts and figures in total; about four in five carry a
+        number, and the rest are stated results, formulas or qualitative
+        conclusions.
+        Every structural choice in the simulator and every design decision in the
+        benchmarks traces back to something here.
       </p>
 
       <Callout>

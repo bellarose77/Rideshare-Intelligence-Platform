@@ -85,7 +85,7 @@ def demand_field(hod: int) -> np.ndarray:
                + 1.7 * np.exp(-0.5 * ((hod - 17.5) / 1.8) ** 2))
     night = 1.2 * np.exp(-0.5 * ((hod - 22.5) / 2.2) ** 2)
     base = 0.35 + 0.5 * np.exp(-0.5 * ((hod - 13.0) / 4.5) ** 2)
-    w = np.array([1.00, 1.05, 0.75, 0.70, 0.60, 0.45])       # zone weights
+    w = np.array([1.05, 1.05, 0.78, 0.72, 0.62, 0.20])       # zone weights
     nightw = np.array([0.9, 0.2, 0.4, 1.1, 1.25, 0.3])
     comw = np.array([1.0, 1.4, 0.6, 0.6, 0.45, 0.9])
     per_zone = w * (base + comw * commute + nightw * night)
@@ -93,12 +93,19 @@ def demand_field(hod: int) -> np.ndarray:
     return field * 0.031        # scale to a workable arrival rate per cell/min
 
 
-DEST_W = np.array([                      # origin zone -> destination zone
-    [0.24, 0.20, 0.10, 0.14, 0.18, 0.14],
-    [0.28, 0.16, 0.12, 0.12, 0.14, 0.18],
-    [0.34, 0.26, 0.02, 0.12, 0.14, 0.12],
-    [0.26, 0.14, 0.08, 0.20, 0.18, 0.14],
-    [0.28, 0.14, 0.08, 0.16, 0.20, 0.14],
+# Origin zone -> destination zone. The matrix is deliberately asymmetric so
+# that some destinations are worse places for a driver to be left than others:
+# Suburb North originates little demand but absorbs a large share of trips, and
+# the Airport sits in a corner of the grid with few outbound trips. A matcher
+# that only minimises pickup time cannot see that cost; a value function can.
+# (In the learned surface the Airport ends up lowest-valued, not Suburb North --
+# corner geometry beats trip-flow imbalance here.)
+DEST_W = np.array([
+    [0.18, 0.16, 0.09, 0.12, 0.15, 0.30],
+    [0.22, 0.13, 0.10, 0.10, 0.12, 0.33],
+    [0.28, 0.22, 0.02, 0.10, 0.12, 0.26],
+    [0.22, 0.12, 0.07, 0.16, 0.15, 0.28],
+    [0.24, 0.12, 0.07, 0.13, 0.16, 0.28],
     [0.30, 0.22, 0.10, 0.12, 0.12, 0.14],
 ])
 CELLS_BY_ZONE = [np.where(CELL_ZONE == z)[0] for z in range(6)]
@@ -109,6 +116,12 @@ def simulate_dispatch(policy="hungarian", batch_min=BATCH_MIN_DEFAULT,
                       learn_value=True, warm_V=None,
                       pickup_cost=0.42, value_weight=1.0):
     rng = np.random.default_rng(seed)
+    # A SECOND generator drives everything about the demand process -
+    # arrival counts, arrival times, destinations. It is advanced once per
+    # batch regardless of what the matcher does, so every policy faces the
+    # identical realised stream of riders. Sharing one generator would let
+    # the policy perturb its own demand and quietly break the comparison.
+    arr_rng = np.random.default_rng(seed + 500_000)
     total_min = n_days * 24 * 60
     n_batches = int(total_min / batch_min)
 
@@ -134,10 +147,16 @@ def simulate_dispatch(policy="hungarian", batch_min=BATCH_MIN_DEFAULT,
 
         # --- arrivals -----------------------------------------------------
         lam = demand_field(hod) * batch_min
-        n_new = rng.poisson(lam)
+        n_new = arr_rng.poisson(lam)
         new_cells = np.repeat(np.arange(N_CELLS), n_new)
-        for c in new_cells:
-            waiting.append([int(c), t])
+        # Riders arrive uniformly through the window that just elapsed and are
+        # only visible to this batch, so the batching delay is really paid.
+        offsets = arr_rng.random(len(new_cells)) * batch_min
+        for c, off in zip(new_cells, offsets):
+            z = CELL_ZONE[int(c)]
+            dz = int(arr_rng.choice(6, p=DEST_W[z]))
+            dc = int(arr_rng.choice(CELLS_BY_ZONE[dz]))
+            waiting.append([int(c), t - float(off), dz, dc])
         stats["requests"] += len(new_cells)
         hourly[hod, 3] += len(new_cells)
 
@@ -166,10 +185,10 @@ def simulate_dispatch(policy="hungarian", batch_min=BATCH_MIN_DEFAULT,
                       - CELL_XY[r_cells][None, :, :]).sum(-1)
         pickup = dist / SPEED_KMH * 60.0
 
-        # Trip destinations / fares are sampled once per waiting rider.
-        z_o = CELL_ZONE[r_cells]
-        dest_zone = np.array([rng.choice(6, p=DEST_W[z]) for z in z_o])
-        dest_cell = np.array([rng.choice(CELLS_BY_ZONE[z]) for z in dest_zone])
+        # Destination and fare were fixed when the rider appeared, so they do
+        # not change with who ends up matching them.
+        dest_zone = np.array([w[2] for w in waiting])
+        dest_cell = np.array([w[3] for w in waiting])
         trip_km = np.abs(CELL_XY[r_cells] - CELL_XY[dest_cell]).sum(-1) + 0.6
         trip_min = trip_km / SPEED_KMH * 60.0
         fare = FARE_BASE + FARE_PER_KM * trip_km
@@ -289,8 +308,8 @@ def run() -> dict:
     # Hyper-parameters (pickup cost per minute, weight on the value term)
     # were selected on a held-out validation seed and are applied unchanged
     # to the reported test run.
-    PICKUP_COST, VALUE_W = 1.2, 1.0
-    warm = simulate_dispatch(policy="value", n_days=6, seed=SEED - 1,
+    PICKUP_COST, VALUE_W = 2.0, 1.5
+    warm = simulate_dispatch(policy="value", n_days=10, seed=SEED - 1,
                              pickup_cost=PICKUP_COST, value_weight=VALUE_W)
     V = np.array(warm["value_table"])
 
@@ -338,9 +357,9 @@ def run() -> dict:
     value_surface = [dict(zone=ZONES[z], hod=h, value=float(vt[z, h]))
                      for z in range(6) for h in range(N_TB)]
     tuning = []
-    for c in (0.6, 0.9, 1.2, 1.6):
-        for lw in (0.5, 1.0):
-            r = simulate_dispatch(policy="value", seed=SEED + 6, n_days=6,
+    for c in (1.2, 2.0, 3.0):
+        for lw in (0.5, 1.0, 1.5):
+            r = simulate_dispatch(policy="value", seed=SEED + 6, n_days=5,
                                   warm_V=V, pickup_cost=c, value_weight=lw)
             tuning.append(dict(pickup_cost=c, value_weight=lw,
                                fill_rate=r["fill_rate"],

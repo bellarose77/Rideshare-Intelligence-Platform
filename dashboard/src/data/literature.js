@@ -83,7 +83,8 @@ export const THEMES = [
           'switchback design tested in this project.',
         facts: [
           ['True effect of a Prime Time subsidy', '+33% rides'],
-          ['Naive rider-level estimate', '+100% (6× overstated)'],
+          ['Naive rider-level estimate', '+200% rides'],
+          ['Overstatement, in the post\'s own words', '"by a factor of 6"'],
         ],
       },
       {
@@ -137,7 +138,7 @@ export const THEMES = [
         url: 'https://investor.lyft.com/news-events-presentations/press-releases/detail/202/lyft-reports-strong-q2-2026-results',
         body:
           'Scale context for the numbers in this dashboard. The simulated city here runs ' +
-          'about 2.3M rides over 150 days across six zones — roughly one thousandth of ' +
+          'about 2.6M rides over 150 days across six zones — roughly one hundredth of ' +
           "Lyft's quarterly volume, which is the right order for a design study.",
         facts: [
           ['Q2 2026 rides', '262M (+12% YoY)'],
@@ -248,11 +249,31 @@ export const THEMES = [
         body:
           'Drivers work more when earnings are high — against the income-targeting story. ' +
           'The 2SLS estimates (surge instrumented by the mechanical generator threshold) ' +
-          'are the credible ones and set the supply elasticity used in the simulator.',
+          'are the credible ones. Note these measure a different margin from the ' +
+          'intertemporal substitution elasticity the simulator uses: this is how many ' +
+          'hours drivers supply in response to a level of earnings, whereas the ' +
+          'simulator is driven by how they shift hours BETWEEN periods.',
         facts: [
           ['Labour supply elasticity, 2SLS', '0.503–0.585'],
           ['Labour supply elasticity, OLS (biased)', '0.145–0.197'],
           ['Sample', '25M trips, 2.4M sessions, 63,830 drivers'],
+        ],
+      },
+      {
+        title: 'Reinforcement Learning for Modeling Marketplace Balance',
+        meta: 'Bakhtiari, Sadeghi & Jain — Uber Engineering, 2 July 2025',
+        url: 'https://www.uber.com/us/en/blog/reinforcement-learning-for-modeling-marketplace-balance/',
+        body:
+          'The closest public analogue to the dispatch benchmark in this project, and ' +
+          'the source of the effect size it is sanity-checked against. An MDP over ' +
+          'driver context embeddings with rewards discounted by ETA-to-destination and ' +
+          'zero reward for idling; the learned VALUE FUNCTION is used as a signal inside ' +
+          'the online matching algorithm rather than learning a policy directly — ' +
+          'exactly the structure used here.',
+        facts: [
+          ['Driver earnings', '+0.52%'],
+          ['Rider cancellations', '−2.2%'],
+          ['Deployment scale', '400+ cities'],
         ],
       },
       {
@@ -265,8 +286,11 @@ export const THEMES = [
           'driver supply in the simulator.',
         facts: [
           ['Intertemporal substitution elasticity', '1.16 (opt-in) / 1.81 (taxi weeks)'],
-          ['Value used in the wild-goose-chase calibration', 'δ ≈ 1.2'],
+          ['Lease aversion parameter', 'κ ≈ 1.4'],
         ],
+        caveat:
+          'The simulator uses δ = 1.20, a rounding of the 1.16 opt-in-week estimate. ' +
+          'That is this project\'s modelling choice, not a figure stated in the paper.',
       },
       {
         title: 'Spatial Pricing in Ride-Sharing Networks / Surge Pricing and Its Spatial Supply Response',

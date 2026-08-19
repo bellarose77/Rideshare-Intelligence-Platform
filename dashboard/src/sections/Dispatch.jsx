@@ -58,7 +58,11 @@ export default function Dispatch({ dark }) {
         individual drivers with locations and busy-until times, riders who give up after{' '}
         {dp.meta.patience_min} minutes, and matching run in {dp.meta.batch_min}-minute
         batches over {dp.meta.n_days} days. Pricing decides how much demand shows up;
-        dispatch decides how much of it gets served.
+        dispatch decides how much of it gets served. All three policies face the{' '}
+        <em>identical</em> realised stream of {fmtNum(greedy.requests)} riders — arrival
+        times, origins and destinations are drawn from a generator the matcher cannot
+        touch, because sharing one random stream would let each policy quietly perturb
+        its own demand.
       </p>
 
       <Callout>
@@ -88,7 +92,7 @@ export default function Dispatch({ dark }) {
         <Tile
           label="Value-function matching"
           value={fmtPct(val.fill_rate, 1)}
-          note={`${((val.matched / hung.matched - 1) * 100).toFixed(2)}% more rides than bipartite`}
+          note={`+${((val.matched / hung.matched - 1) * 100).toFixed(2)}% rides over bipartite`}
           tone="var(--good)"
         />
         <Tile
@@ -271,11 +275,17 @@ export default function Dispatch({ dark }) {
           </div>
           <div className="card-foot">
             One hue, light to dark — a sequential encoding for a magnitude, never a
-            rainbow. The learned surface has the shape you would hope for: Downtown and
-            the Waterfront are worth being in during the evening; the Airport corner is
-            the least valuable place to end a trip, because trips out of it are rare and
-            a driver who lands there waits. That is precisely the information a
-            pickup-time-only matcher throws away.
+            rainbow, and shaded by rank because the surface is skewed. Read it honestly:
+            the variation is <strong>overwhelmingly hour-of-day, not zone</strong>. Zone
+            means span only {(100 * (Math.max(...zones.map((z) => vs.filter((r) => r.zone === z)
+              .reduce((a, b) => a + b.value, 0) / 24))
+              / Math.min(...zones.map((z) => vs.filter((r) => r.zone === z)
+              .reduce((a, b) => a + b.value, 0) / 24)) - 1)).toFixed(0)}% top to bottom,
+            with the Airport consistently lowest — it is a corner of the grid with few
+            outbound trips, so a driver who lands there waits. That few-percent spread is
+            the entire edge the value term has to work with, and it is why the gain over
+            plain bipartite matching below is measured in fractions of a percent rather
+            than in the double digits Lyft reports.
           </div>
         </Card>
       </div>
@@ -320,12 +330,19 @@ export default function Dispatch({ dark }) {
             </ComposedChart>
           </ResponsiveContainer>
           <div className="card-foot">
-            Pickup time falls monotonically as the window lengthens — a thicker market
-            really does match better. But total rider wait, which includes the batching
-            delay, bottoms out and then unavailability starts climbing: past{' '}
-            {dp.batch_sweep[dp.batch_sweep.length - 1].batch_min} minutes, riders give up
-            before the solver ever considers them. All three quantities are in minutes or
-            percent on one axis; the shapes, not the levels, are the point.
+            Pickup time falls as the window lengthens up to about five minutes — a
+            thicker market really does match better — and then turns back up, because
+            past the {dp.meta.patience_min}-minute patience limit the riders who would
+            have been easy matches have already left. Total rider wait{' '}
+            <em>includes</em> the batching delay
+            (riders arrive uniformly through the window and wait for it to close), so it
+            is U-shaped: it bottoms at{' '}
+            {dp.batch_sweep.reduce((a, b) =>
+              (b.avg_total_wait_min < a.avg_total_wait_min ? b : a)).batch_min}{' '}
+            minutes and then rises as unavailability climbs — past the{' '}
+            {dp.meta.patience_min}-minute patience limit riders give up before the solver
+            ever considers them. All three quantities are in minutes or percent on one
+            axis; the shapes, not the levels, are the point.
           </div>
         </Card>
 
@@ -409,17 +426,25 @@ export default function Dispatch({ dark }) {
       </Card>
 
       <Callout neutral>
-        <strong>Honest scoping.</strong> The value-function gain here —{' '}
-        {((val.matched / hung.matched - 1) * 100).toFixed(1)}% more rides and{' '}
-        {((val.abandon_rate / hung.abandon_rate - 1) * 100).toFixed(1)}% unavailability
-        against bipartite matching — is a fraction of the −13% unavailability Lyft
-        reports in production. The mechanism is the same; the headroom is not. This city
-        has six coarse zones, no driver-repositioning lever, no heterogeneous vehicle
-        types, and a value function over 144 states rather than millions of geohashes.
-        A finer state space was tried and performed <em>worse</em>: most fine cells never
-        accumulate enough transitions, so their value stays at its initialisation and the
-        policy refuses to send drivers there — the coverage problem that makes function
-        approximation and coarse coding necessary rather than optional.
+        <strong>Honest scoping, and a result that changed once a bug was fixed.</strong>{' '}
+        The value-function gain here — {((val.matched / hung.matched - 1) * 100).toFixed(1)}%
+        more rides and {((val.abandon_rate / hung.abandon_rate - 1) * 100).toFixed(1)}%
+        unavailability against bipartite matching — is a fraction of the −13%
+        unavailability Lyft reports in production. The mechanism is the same; the
+        headroom is not. This city has six coarse zones, no driver-repositioning lever,
+        no heterogeneous vehicle types, and a value function over 144 states rather than
+        millions of geohashes. Two things are worth saying out loud. First, an earlier
+        version of this benchmark had the matcher and the demand process sharing one
+        random number generator, so each policy drew a slightly different set of riders
+        and the comparison was not paired at all. Fixing that — together with a
+        retune of the value weight and a redesign of the trip-destination matrix — moved
+        the measured gain down by about a fifth; the RNG fix alone cannot be credited
+        with the whole delta, but a comparison that is not paired is not a comparison.
+        Second, a finer state space was tried and
+        performed <em>worse</em> — most fine cells never accumulate enough transitions,
+        so their value stays at its initialisation and the policy refuses to send drivers
+        there. That is the coverage problem which makes function approximation and coarse
+        coding necessary rather than optional.
       </Callout>
     </>
   );

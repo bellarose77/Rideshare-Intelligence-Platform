@@ -78,9 +78,20 @@ def make_features(df: pd.DataFrame, h: int) -> pd.DataFrame:
     out["dow_sin"] = np.sin(2 * np.pi * out.dow / 7)
     out["dow_cos"] = np.cos(2 * np.pi * out.dow / 7)
 
-    # Exogenous signals known at forecast time (weather forecast, event
-    # calendar). These are the "does context help?" ablation columns.
-    out["rain_now"] = out["rain"]
+    # Exogenous signals available at forecast time. Events come from a
+    # calendar and are genuinely known in advance; weather comes from a
+    # FORECAST, so it is degraded with horizon-scaled multiplicative noise
+    # rather than handed to the model perfectly. Without this the ablation
+    # would be measuring the value of clairvoyance, not of a weather feed.
+    # ADDITIVE noise, deliberately: multiplicative noise would leave rain == 0
+    # untouched and hand the model a perfect dry/wet classifier, which is the
+    # half of the signal that matters most. This way a dry hour can be
+    # forecast wet and vice versa, at a rate that grows with the horizon.
+    rng = np.random.default_rng(9_000 + h)
+    raw = out["rain"].to_numpy()
+    err = rng.normal(0, 0.045 * np.sqrt(h), len(out))
+    out["rain_now"] = np.clip(raw * np.exp(rng.normal(0, 0.10, len(out))) + err,
+                              0.0, None)
     out["event_now"] = out["event"]
     return out
 
@@ -170,7 +181,7 @@ def run() -> dict:
             ridge = Ridge(alpha=3.0).fit(Xtr, y_tr)
             preds["Ridge regression"] = ridge.predict(Xte)
 
-            if h == HEADLINE_H and fi == len(folds) - 1:
+            if h == HEADLINE_H:
                 rf = RandomForestRegressor(
                     n_estimators=120, min_samples_leaf=6, n_jobs=-1,
                     random_state=0).fit(Xtr, y_tr)
@@ -277,12 +288,16 @@ def run() -> dict:
                 sel = teX[(teX.region_id == 0)].head(24 * 7)
                 idx = sel.index.to_numpy()
                 pos = np.searchsorted(teX.index.to_numpy(), idx)
+                # The plotted band is the CONFORMALISED one, matching the
+                # coverage figure reported alongside it.
                 example_series = [
                     dict(hour=int(r.hour), hod=int(r.hod),
                          actual=float(r.rides),
-                         p10=float(qpred[0.1][j]),
+                         p10=float(lo_c[j]),
                          p50=float(qpred[0.5][j]),
-                         p90=float(qpred[0.9][j]),
+                         p90=float(hi_c[j]),
+                         p10_raw=float(qpred[0.1][j]),
+                         p90_raw=float(qpred[0.9][j]),
                          lgbm=float(preds["LightGBM"][j]),
                          seasonal_naive=float(np.nan_to_num(
                              preds["Seasonal naive (t-168)"][j])))

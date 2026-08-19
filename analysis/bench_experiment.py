@@ -43,7 +43,7 @@ N_DAYS = 45
 SEED = 77
 CONTROL_ETA = 4.5
 TREAT_ETA = 3.2
-N_DRAWS = 24
+N_DRAWS = 60
 BLOCKS = [1, 2, 4, 6, 12, 24]
 METRIC = "rides"
 
@@ -75,6 +75,8 @@ def _summarise(name, ests, ses, truth, extra=None):
         design=name,
         mean_estimate=float(e.mean()),
         bias=bias,
+        bias_mcse=float(e.std(ddof=1) / np.sqrt(len(e))),
+        bias_t=float(abs(bias) / (e.std(ddof=1) / np.sqrt(len(e)))),
         bias_pct_of_truth=float(100 * bias / abs(truth)),
         sd_across_draws=float(e.std(ddof=1)),
         rmse=float(np.sqrt(np.mean((e - truth) ** 2))),
@@ -142,7 +144,7 @@ def run() -> dict:
         treated = g.choice(n_r, size=n_r // 2, replace=False)
         mask = np.zeros((n_hours, n_r))
         mask[:, treated] = 1.0
-        d = simulate(policy="ptv2", seed=SEED, demand=dem, n_days=N_DAYS,
+        d = simulate(policy="ptv2", seed=SEED + r, demand=dem, n_days=N_DAYS,
                      eta_target=CONTROL_ETA, treatment_mask=mask,
                      treatment_eta_target=TREAT_ETA)
         yt = d[d.assigned == 1].rides.to_numpy()
@@ -181,9 +183,9 @@ def run() -> dict:
             n_blocks = int(np.ceil(n_hours / L))
             assign = g.integers(0, 2, size=n_blocks)
             mask = np.repeat(assign, L)[:n_hours].astype(float)
-            d = simulate(policy="ptv2", seed=SEED, demand=dem, n_days=N_DAYS,
-                         eta_target=CONTROL_ETA, treatment_mask=mask,
-                         treatment_eta_target=TREAT_ETA)
+            d = simulate(policy="ptv2", seed=SEED + r, demand=dem,
+                         n_days=N_DAYS, eta_target=CONTROL_ETA,
+                         treatment_mask=mask, treatment_eta_target=TREAT_ETA)
             d["block"] = (d.hour // L).astype(int)
             # Block-level means: the randomisation unit is the block, so the
             # analysis unit must be too (a cell-level t-test here gives
@@ -202,6 +204,8 @@ def run() -> dict:
         designs.append(row)
         block_rows.append(dict(block_hours=L, bias=row["bias"],
                                abs_bias=abs(row["bias"]),
+                               bias_mcse=row["bias_mcse"],
+                               bias_t=row["bias_t"],
                                sd=row["sd_across_draws"], rmse=row["rmse"],
                                mean_se=row["mean_se"], mde_80=row["mde_80"]))
         if L in (4, 6):
@@ -252,39 +256,64 @@ def run() -> dict:
     designs.extend([d_burn, d_cuped])
 
     # ------------------------------------------------- 5. carryover profile -
-    # How long does the market take to reach the new steady state after a flip?
-    L = 24
-    g = np.random.default_rng(4242)
-    assign = g.integers(0, 2, size=int(np.ceil(n_hours / L)))
-    mask = np.repeat(assign, L)[:n_hours].astype(float)
-    d = simulate(policy="ptv2", seed=SEED, demand=dem, n_days=N_DAYS,
-                 eta_target=CONTROL_ETA, treatment_mask=mask,
-                 treatment_eta_target=TREAT_ETA)
-    d["pos"] = (d.hour % L).astype(int)
+    # How long does the market take to reach the new steady state after the
+    # arm actually FLIPS? Blocks that repeat the previous arm are excluded,
+    # and each cell is compared with the same hour-of-day in a full-horizon
+    # run of the arm currently in force.
+    L = 6
     full_t = simulate(policy="ptv2", seed=SEED, demand=dem, n_days=N_DAYS,
                       eta_target=TREAT_ETA)
     full_c = simulate(policy="ptv2", seed=SEED, demand=dem, n_days=N_DAYS,
                       eta_target=CONTROL_ETA)
-    ref_t = full_t.groupby("hod").rides.mean()
-    ref_c = full_c.groupby("hod").rides.mean()
+    ref_t = full_t.groupby(["region_id", "hod"]).rides.mean()
+    ref_c = full_c.groupby(["region_id", "hod"]).rides.mean()
+
+    n_blocks = int(np.ceil(n_hours / L))
+    acc = {(pos, arm): [] for pos in range(L) for arm in (0, 1)}
+    N_CARRY = 16
+    for r in range(N_CARRY):
+        g = np.random.default_rng(4242 + r)
+        assign = g.integers(0, 2, size=n_blocks)
+        mask = np.repeat(assign, L)[:n_hours].astype(float)
+        d = simulate(policy="ptv2", seed=SEED + r, demand=dem, n_days=N_DAYS,
+                     eta_target=CONTROL_ETA, treatment_mask=mask,
+                     treatment_eta_target=TREAT_ETA)
+        flipped = np.zeros(n_blocks, bool)
+        flipped[1:] = assign[1:] != assign[:-1]
+        d["pos"] = (d.hour % L).astype(int)
+        d["after_flip"] = np.repeat(flipped, L)[:n_hours][
+            d.hour.astype(int).to_numpy()]
+        for pos in range(L):
+            sub = d[(d.pos == pos) & d.after_flip]
+            for arm, ref in ((1, ref_t), (0, ref_c)):
+                s2 = sub[sub.assigned == arm]
+                if len(s2) == 0:
+                    continue
+                key = pd.MultiIndex.from_arrays([s2.region_id, s2.hod])
+                expect = ref.reindex(key).to_numpy()
+                ok = np.isfinite(expect) & (expect > 0)
+                if ok.sum() == 0:
+                    continue
+                acc[(pos, arm)].append(
+                    float(100 * (s2.rides.to_numpy()[ok] / expect[ok]).mean()
+                          - 100))
     carry = []
-    for pos in range(L):
-        sub = d[(d.pos == pos)]
-        for arm, ref in ((1, ref_t), (0, ref_c)):
-            s2 = sub[sub.assigned == arm]
-            if len(s2) == 0:
-                continue
-            expect = ref.reindex(s2.hod).to_numpy()
-            carry.append(dict(hours_since_switch=pos,
-                              arm="treatment" if arm else "control",
-                              gap_pct=float(100 * (s2.rides.to_numpy()
-                                                   / expect).mean() - 100)))
+    for (pos, arm), vals in acc.items():
+        v = np.asarray(vals, float)
+        carry.append(dict(hours_since_switch=pos,
+                          arm="treatment" if arm else "control",
+                          n_draws=int(len(v)),
+                          gap_pct=float(v.mean()),
+                          gap_se=float(v.std(ddof=1) / np.sqrt(len(v)))))
+    carry.sort(key=lambda r: (r["arm"], r["hours_since_switch"]))
 
     return dict(
         truth=truth,
         designs=designs,
         block_curve=block_rows,
         carryover=carry,
+        carryover_draws=N_CARRY,
+        carryover_block_hours=L,
         meta=dict(n_days=N_DAYS, seed=SEED, n_draws=N_DRAWS,
                   control_eta_target=CONTROL_ETA,
                   treatment_eta_target=TREAT_ETA,

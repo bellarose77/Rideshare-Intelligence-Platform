@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ResponsiveContainer, BarChart, Bar, ComposedChart, Line, XAxis, YAxis,
+  ResponsiveContainer, BarChart, Bar, ComposedChart, Line, Area, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, Cell, ErrorBar,
 } from 'recharts';
 import { Card, Tiles, Tile, Callout, Table, Legend, ChartTooltip } from '../components/ui';
@@ -34,7 +34,9 @@ export default function Experiments({ dark }) {
       : d.design.startsWith('Geo') ? 'geo' : 'user',
   }));
 
-  const kindColor = (k) => (k === 'switchback' ? S[0] : k === 'geo' ? S[1] : S[7]);
+  // Slots 1-3 of the validated palette are the only trio that clears the
+  // all-pairs colour-vision gates in BOTH light and dark modes.
+  const kindColor = (k) => (k === 'switchback' ? S[0] : k === 'geo' ? S[1] : S[2]);
 
   const bc = ex.block_curve.map((r) => ({
     ...r,
@@ -45,11 +47,18 @@ export default function Experiments({ dark }) {
 
   const carryT = ex.carryover.filter((c) => c.arm === 'treatment');
   const carryC = ex.carryover.filter((c) => c.arm === 'control');
-  const carry = carryT.map((t) => ({
-    hours_since_switch: t.hours_since_switch,
-    treatment: t.gap_pct,
-    control: carryC.find((c) => c.hours_since_switch === t.hours_since_switch)?.gap_pct,
-  }));
+  const carry = carryT.map((t) => {
+    const c = carryC.find((x) => x.hours_since_switch === t.hours_since_switch);
+    return {
+      hours_since_switch: t.hours_since_switch,
+      treatment: t.gap_pct,
+      treatment_band: [t.gap_pct - 1.96 * t.gap_se, t.gap_pct + 1.96 * t.gap_se],
+      control: c?.gap_pct,
+      control_band: c
+        ? [c.gap_pct - 1.96 * c.gap_se, c.gap_pct + 1.96 * c.gap_se]
+        : undefined,
+    };
+  });
 
   return (
     <>
@@ -99,12 +108,12 @@ export default function Experiments({ dark }) {
 
       <h2>Eleven designs, one true answer</h2>
       <Card
-        title="Estimated effect on rides, ±1.96 SD across 24 randomisation draws"
-        sub="Every draw re-randomises the assignment on the same demand path and the same market seed, so the whiskers are design variance and nothing else. Ten of the eleven designs are plotted; the naive geo split is in the table below."
+        title={`Estimated effect on rides, ±1.96 SD across ${ex.meta.n_draws} randomisation draws`}
+        sub="Every draw re-randomises both the treatment assignment and the market's stochastic realisation on a fixed latent-demand path, so the whiskers are the estimator's sampling distribution. Ten of the eleven designs are plotted; the naive geo split is in the table below."
       >
         <Legend
           items={[
-            { label: 'Rider-level split', color: S[7] },
+            { label: 'Rider-level split', color: S[2] },
             { label: 'Geo split', color: S[1] },
             { label: 'Switchback', color: S[0] },
           ]}
@@ -146,19 +155,20 @@ export default function Experiments({ dark }) {
         <div className="card-foot">
           The naive geo split is left off this chart because it would flatten
           everything else: its interval spans ±{(1.96 * geo.sd_across_draws * 100).toFixed(0)}{' '}
-          percentage points, roughly forty times the width of the CUPED-adjusted
-          switchback. It is off the scale in the wrong direction: with six zones
+          percentage points, about{' '}
+          {(geo.sd_across_draws / cuped.sd_across_draws).toFixed(0)}× the width of the
+          CUPED-adjusted switchback. It is off the scale in the wrong direction: with six zones
           differing by an order of magnitude in size, whichever three land in treatment
           determines the answer. It reports a mean effect of{' '}
           <strong>+{(geo.mean_estimate * 100).toFixed(0)}%</strong> on a true effect of{' '}
           {(truth * 100).toFixed(2)}%, and gets the <em>sign</em> right only{' '}
-          {fmtPct(geo.sign_correct, 0)} of the time.
+          {fmtPct(geo.sign_correct, 0)} of the time — a coin flip.
         </div>
       </Card>
 
       <Card
         title="Full results"
-        sub="Bias is mean estimate minus truth. Coverage is the share of draws whose 95% interval contains the truth — it should be 0.95. MDE is the effect size detectable at 80% power with this design."
+        sub="Bias is mean estimate minus truth, with its own Monte-Carlo standard error over 60 draws. Coverage is the share of draws whose 95% interval contains the truth — it should be 0.95. MDE is the effect size detectable at 80% power."
       >
         <Table
           highlight={(r) => r.design.includes('CUPED')}
@@ -170,8 +180,11 @@ export default function Experiments({ dark }) {
               ) },
             { key: 'bias', label: 'Bias (pp)', num: true,
               render: (r) => (
-                <span className={Math.abs(r.bias) > 0.01 ? 'down' : 'up'}>
+                <span className={Math.abs(r.bias) > 0.01 ? 'down' : undefined}>
                   {r.bias >= 0 ? '+' : ''}{(r.bias * 100).toFixed(2)}
+                  <span style={{ color: 'var(--muted)' }}>
+                    {' '}± {(1.96 * r.bias_mcse * 100).toFixed(2)}
+                  </span>
                 </span>
               ) },
             { key: 'sd_across_draws', label: 'SD (pp)', num: true,
@@ -241,19 +254,25 @@ export default function Experiments({ dark }) {
             </ComposedChart>
           </ResponsiveContainer>
           <div className="card-foot">
-            Minimum RMSE lands at{' '}
-            <strong>{bc.reduce((a, b) => (b.rmse_pp < a.rmse_pp ? b : a)).block_hours}-hour
-            blocks</strong>. The 24-hour point is not a fluke: blocks that align with the
-            daily cycle contain a complete demand profile, so day-of-week and
-            hour-of-day balance themselves and variance drops back down. If the block
-            length is a free parameter, aligning it to the dominant seasonality is worth
-            more than shortening it.
+            Bias climbs monotonically from 1-hour to 12-hour blocks — that is the
+            carryover cost — while variance climbs with it, because longer blocks mean
+            fewer independent units. Two points are worth naming. The <strong>24-hour
+            block breaks the pattern</strong>: a block that spans a whole day contains a
+            complete demand profile, so hour-of-day and day-of-week balance themselves
+            and both bias and variance fall back. And <strong>no single block's bias is
+            individually distinguishable from zero</strong> at 60 draws — the largest
+            |t| across the six is{' '}
+            {Math.max(...bc.map((r) => r.bias_t)).toFixed(1)}. The trend is the finding;
+            no individual point is. On RMSE the two winners are{' '}
+            {bc.slice().sort((a, b) => a.rmse_pp - b.rmse_pp).slice(0, 2)
+              .map((r) => `${r.block_hours}h`).join(' and ')} — short blocks, or blocks
+            aligned to the daily cycle. The awkward middle is where a design goes wrong.
           </div>
         </Card>
 
         <Card
           title="How long the market takes to settle after a flip"
-          sub="Hours since the last switch, against the steady-state level of the arm currently running. Zero means the market has fully adjusted."
+          sub={`Hours since the arm actually changed, against the steady-state level of the arm now running, averaged over ${ex.carryover_draws} independent randomisations of a ${ex.carryover_block_hours}-hour switchback. Bands are 95% intervals. Zero means fully adjusted.`}
         >
           <Legend
             items={[
@@ -281,18 +300,27 @@ export default function Experiments({ dark }) {
                 }
               />
               <ReferenceLine y={0} stroke="var(--axis)" />
+              <Area isAnimationActive={false} type="monotone" dataKey="treatment_band"
+                name="Treatment 95%" stroke="none" fill={S[0]} fillOpacity={0.15} />
+              <Area isAnimationActive={false} type="monotone" dataKey="control_band"
+                name="Control 95%" stroke="none" fill={S[1]} fillOpacity={0.15} />
               <Line isAnimationActive={false} type="monotone" dataKey="treatment" name="Treatment"
-                stroke={S[0]} strokeWidth={2} dot={false} />
+                stroke={S[0]} strokeWidth={2} dot={{ r: 3.5 }} />
               <Line isAnimationActive={false} type="monotone" dataKey="control" name="Control"
-                stroke={S[1]} strokeWidth={2} dot={false} />
+                stroke={S[1]} strokeWidth={2} dot={{ r: 3.5 }} />
             </ComposedChart>
           </ResponsiveContainer>
           <div className="card-foot">
-            Both arms open a block displaced from their own steady state and converge
-            over the following hours — the carryover that biases short blocks. This is
-            the empirical version of Hu &amp; Wager's result that carryover slows a
-            switchback's convergence from T<sup>−1/2</sup> to T<sup>−1/3</sup>, and their
-            prescription is exactly the burn-in tested below.
+            Only blocks where the arm actually <em>flipped</em> are counted — a block
+            that repeats the previous arm is not a switch. Each cell is compared with the
+            same zone and hour-of-day in a full-horizon run of whichever arm is in force,
+            so zero means "already at steady state". The first hour after a flip is
+            displaced by {carryT[0].gap_pct.toFixed(1)}% on the treatment side and{' '}
+            {carryC[0].gap_pct.toFixed(1)}% on the control side — five to six standard
+            errors — and both relax toward zero within about two hours. That is the
+            carryover which biases switchbacks, and the empirical version of Hu &amp;
+            Wager's result that it slows convergence from T<sup>−1/2</sup> to
+            T<sup>−1/3</sup>.
           </div>
         </Card>
       </div>
@@ -300,7 +328,7 @@ export default function Experiments({ dark }) {
       <h2>Buying back power</h2>
       <div className="grid grid-2">
         <Card
-          title="CUPED cuts variance by 91% on this design"
+          title={`CUPED cuts variance by ${(cuped.variance_reduction_vs_base * 100).toFixed(0)}% on this design`}
           sub="Regression adjustment on the pre-period mean of the same zone × day-of-week × hour cell, applied at the block level."
         >
           <Table
@@ -347,9 +375,12 @@ export default function Experiments({ dark }) {
             Deng, Xu, Kohavi &amp; Walker report roughly 50% variance reduction from CUPED
             on Bing metrics; the {fmtPct(cuped.variance_reduction_vs_base, 0)} seen here
             is higher because a marketplace's zone × hour-of-week profile is far more
-            predictable than a search user's session. CUPED is pure variance reduction —
-            note that it moves the bias barely at all. It cannot rescue a biased design,
-            only sharpen an unbiased one.
+            predictable than a search user's session. Note the bias column too: it drops
+            from {(sb6.bias * 100).toFixed(2)}pp to {(cuped.bias * 100).toFixed(2)}pp.
+            That is not CUPED correcting the design — the adjustment is orthogonal to
+            treatment in expectation — it is the same draws with less noise in them, so
+            the residual bias estimate lands closer to its own expectation. CUPED
+            sharpens an unbiased design; it cannot rescue a biased one.
           </div>
         </Card>
 
@@ -358,18 +389,24 @@ export default function Experiments({ dark }) {
           sub="An honest negative result, and a reason it is the right thing to have tested."
         >
           <p style={{ marginBottom: 10 }}>
-            Dropping the first hour of every 6-hour block moved the bias from{' '}
-            {(sb6.bias * 100).toFixed(2)}pp to {(burn.bias * 100).toFixed(2)}pp and{' '}
+            Dropping the first hour of every 6-hour block left the bias essentially
+            unchanged ({(sb6.bias * 100).toFixed(2)}pp →{' '}
+            {(burn.bias * 100).toFixed(2)}pp, well inside Monte-Carlo error) and{' '}
             <em>raised</em> the standard deviation from {(sb6.sd_across_draws * 100).toFixed(2)}pp
-            to {(burn.sd_across_draws * 100).toFixed(2)}pp — a net loss.
+            to {(burn.sd_across_draws * 100).toFixed(2)}pp — a net loss of{' '}
+            {Math.abs(burn.variance_reduction_vs_base * 100).toFixed(0)}% in variance.
           </p>
           <p style={{ marginBottom: 10 }}>
-            The carryover chart explains why: in this market the settling is spread over
-            several hours, not concentrated in the first one, so a 1-hour burn-in
-            discards {(100 / 6).toFixed(0)}% of the data and removes only a fraction of
-            the contamination. Burn-in is the right tool when the carryover is short
-            relative to the block; here the fix that actually pays is choosing the block
-            length to align with the daily cycle, plus CUPED.
+            The carryover chart explains why, and the explanation is worth following.
+            In the first hour after a flip the two arms are displaced in{' '}
+            <em>opposite</em> directions — treatment {carryT[0].gap_pct.toFixed(1)}%
+            above its steady state, control {carryC[0].gap_pct.toFixed(1)}% below.
+            That inflates the measured contrast in exactly the hour a burn-in throws
+            away. Since this switchback's residual bias is <em>positive</em> (it
+            under-states a negative effect), removing the one component that pushed the
+            contrast the other way makes the bias slightly worse, and costs{' '}
+            {(100 / 6).toFixed(0)}% of the sample on top. Burn-in is the right tool when
+            carryover attenuates; here it amplifies, and the tool backfires.
           </p>
           <Callout neutral>
             The general point: burn-in, CUPED, cluster choice and block length are four
@@ -382,9 +419,10 @@ export default function Experiments({ dark }) {
 
       <Callout>
         <strong>The design decision this section supports.</strong> For a marketplace-wide
-        pricing change: randomise on time, not on riders or on geography; pick a block
-        length aligned to the daily cycle; analyse at the block level; apply CUPED with a
-        pre-period covariate; and expect a minimum detectable effect around{' '}
+        pricing change: randomise on time, not on riders or on geography; keep blocks
+        short or aligned to the daily cycle, and avoid the 6–12 hour middle; analyse at
+        the block level; apply CUPED with a pre-period covariate; and expect a minimum
+        detectable effect around{' '}
         {(cuped.mde_80 * 100).toFixed(1)}% on rides at {ex.meta.n_days} days and{' '}
         {ex.meta.n_regions} zones. If the effect you are hunting is smaller than that,
         the honest answer is to change the design — a longer horizon, more markets, or a
