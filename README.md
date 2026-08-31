@@ -21,6 +21,14 @@ Nothing in the dashboard is illustrative. Every number is either computed live b
 the engine in `server/`, precomputed by the Python in `analysis/`, or quoted from
 a linked primary source.
 
+## Quick start (Windows)
+
+Clone the repository, then double-click **`start.bat`**. On first run it sets up
+a Python virtual environment and installs the engine's dependencies (a few
+minutes); after that it launches straight away, opening the Python engine and the
+dashboard together. See [Running it](#running-it) below for macOS/Linux and other
+options.
+
 ---
 
 ## Executive summary
