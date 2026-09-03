@@ -11,9 +11,10 @@ Designs compared
 ----------------
 user-split      Randomise RIDERS inside each region-hour. Both arms draw on
                 the same driver pool, so the treatment arm's behaviour changes
-                the control arm's wait time. This is the design Lyft reports
-                accounts for ~90% of its randomised studies, and the one
-                Chamandy showed can be off by 6x on a marketplace metric.
+                the control arm's wait time. This is the design reported to
+                account for ~90% of randomised studies at a major rideshare
+                platform, and the one Chamandy showed can be off by 6x on a
+                marketplace metric.
 geo-split       Randomise REGIONS. Removes within-cell interference but leaves
                 between-region spillover (drivers relocate) and burns most of
                 the statistical power on six clusters.

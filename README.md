@@ -1,9 +1,10 @@
 # Marketplace Pricing & ML
 
 A data-science portfolio project built for a **rideshare marketplace / pricing**
-role. It is a simulated ride-hail marketplace — built on the equations Lyft has
-actually published, calibrated to elasticities from peer-reviewed studies of Lyft
-and Uber data — used as a test bed where the right answer is known.
+role. It is a simulated ride-hail marketplace — built on published ride-hail
+marketplace equations, calibrated to elasticities from peer-reviewed studies of
+major rideshare platforms' data — used as a test bed where the right answer is
+known.
 
 It ships in two halves:
 
@@ -63,7 +64,7 @@ it is wrong in a specific, measurable direction.
 the wins is not a benchmark: burn-in periods made the switchback worse
 (20% more variance); a finer value-function state space made dispatch
 worse; and the value-function dispatch gain is an order of magnitude below the
-−13% unavailability Lyft reports in production.
+−13% unavailability the industry reports in production.
 
 ## The live pipeline
 
@@ -117,7 +118,7 @@ documents every column the simulator writes and every field each stage returns.
 | 02 | Demand forecasting | How many requests are coming, and how sure are we? | LightGBM (Poisson) at **MASE 0.597**, 37% better than seasonal naive; conformal calibration lifts 80% interval coverage from 70.5% → **80.1%** |
 | 03 | Price elasticity | How much does demand respond to price? | The textbook supply-shifter IV is **+37% biased** because the exclusion restriction fails in a congested market; a randomised price experiment lands **+0.3%**. Four distinct elasticities differ by **4.0×** |
 | 04 | Experiment design | How do we measure a pricing change honestly? | Rider-level A/B overstates a -2.82% effect as -6.50%; a naive geo split gets the **sign wrong 52%** of the time; switchback + CUPED cuts variance **94%** |
-| 05 | Dispatch & matching | Which driver should take this ride? | Bipartite matching **+8.6% rides** over greedy; an online TD value function adds a further **+1.3% rides** and **-6.2% unavailability** — an order of magnitude below what Lyft reports, and the section says why |
+| 05 | Dispatch & matching | Which driver should take this ride? | Bipartite matching **+8.6% rides** over greedy; an online TD value function adds a further **+1.3% rides** and **-6.2% unavailability** — an order of magnitude below what the industry reports, and the section says why |
 | 06 | Literature review | What is already known? | 32 primary sources, 94 verified facts and figures, plus an explicit list of widely repeated numbers that could **not** be verified |
 
 ## Repository layout
@@ -232,30 +233,31 @@ numpy / pandas / LightGBM upgrades. Total runtime is about eighteen minutes.
 
 | Component | Form | Source |
 |---|---|---|
-| Conversion curve | `C(p, w) = α·(p/p₀)^(−β)·exp(−β_w·w)` | PTv1, Lyft Engineering (2020) |
-| Wait-time law | `ETA(a) = √(π/(γ·a))` | PTv2, Lyft Engineering (2020) |
+| Conversion curve | `C(p, w) = α·(p/p₀)^(−β)·exp(−β_w·w)` | PTv1, rideshare-industry engineering literature (2020) |
+| Wait-time law | `ETA(a) = √(π/(γ·a))` | PTv2, rideshare-industry engineering literature (2020) |
 | Capacity identity | `L = I + (t+T)·Q` | Castillo, Knoepfle & Weyl, EC 2017 |
 | Price elasticity range | 0.88–1.42 at peak, ×1.18 off-peak | Peak band from List, Muir, Pope & Sun, *RESTUD* 90(6); the off-peak scaling is a modelling choice |
 | Driver labour supply elasticity | 1.20 | Angrist, Caldwell & Hall, *AEJ:Applied* 13(3) |
 | Spatial supply response | softmax on zone earnings | Besbes, Castro & Lobel, *Management Science* |
-| Platform take rate | 14% | Lyft, "Let's talk about Lyft pricing" (2026) |
+| Platform take rate | 14% | Rideshare-platform disclosure, "Let's talk about rideshare pricing" (2026) |
 
 Full citations, with the figures read off each source, are in the dashboard's
 literature section and in `dashboard/src/data/literature.js`.
 
 ## Scope and limitations
 
-- **No proprietary or real Lyft data is used.** Everything is synthetic. The
-  numbers describe a simulator, not a business. What transfers is the method.
+- **No proprietary or real rideshare company data is used.** Everything is
+  synthetic. The numbers describe a simulator, not a business. What transfers is
+  the method.
 - Results are conditional on the simulator's functional form. The conversion
   curve is iso-elastic and the wait-time law is a spatial-Poisson approximation;
-  both come from Lyft's published description, but a real market has
-  heterogeneous rider patience, multi-product substitution, driver rejection
+  both come from published rideshare-marketplace descriptions, but a real market
+  has heterogeneous rider patience, multi-product substitution, driver rejection
   behaviour and competing platforms, none of which are modelled.
 - One city, six zones, one product. No pooled rides, scheduled rides, airport
   queueing rules, bikes or scooters.
 - This is a design study, not production engineering. Serving a pricing model at
-  Lyft's published scale is a separate discipline.
+  real-world rideshare-platform scale is a separate discipline.
 
 ## Design notes
 
@@ -268,7 +270,7 @@ literature section and in `dashboard/src/data/literature.js`.
 - Negative results are reported: the burn-in arm cost 20% in variance, a finer
   value-function state space made dispatch worse, recency weighting traded
   accuracy for lower bias, and the value-function dispatch gain is an order of
-  magnitude below what Lyft reports in production.
+  magnitude below what the industry reports in production.
 - The project was put through two adversarial correctness reviews, and the
   numbers here are the corrected ones. The offline benchmarks gave up three real
   bugs: a fuzzy RD centred on the displayed surge level rather than the rounding

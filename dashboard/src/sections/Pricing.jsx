@@ -98,8 +98,8 @@ export default function Pricing({ dark, onNavigate }) {
       <div className="eyebrow">05 · Surge pricing engine</div>
       <h1>What should the price be right now?</h1>
       <p className="lede">
-        Lyft has published the structure of its pricing engine across four
-        generations, but no impact numbers. This section rebuilds all four from the
+        A major rideshare platform has published the structure of its pricing engine
+        across four generations, but no impact numbers. This section rebuilds all four from the
         published equations, runs them against the same 150 days of simulated demand,
         and adds the arm that makes the comparison honest: a grid-searched optimal
         static price.
@@ -143,13 +143,10 @@ export default function Pricing({ dark, onNavigate }) {
         ))}
       </div>
       <div className="footnote" style={{ marginBottom: 8 }}>
-        Structure from Crapis &amp; Sholley,{' '}
-        <a href="https://eng.lyft.com/dynamic-pricing-to-sustain-marketplace-balance-1d23a8d1be90">
-          Dynamic Pricing to Sustain Marketplace Balance
-        </a>{' '}
-        (Lyft Engineering, 2020). The PTv3 allocation rule here is one concrete way to
-        implement the network optimisation the post describes; Lyft has not published
-        its own.
+        Structure from Crapis &amp; Sholley, "Dynamic Pricing to Sustain Marketplace
+        Balance" (rideshare-industry engineering blog, 2020). The PTv3 allocation rule
+        here is one concrete way to implement the network optimisation the post
+        describes; that platform has not published its own.
       </div>
 
       <h2>Head-to-head: 150 days, 21,600 region-hours, one demand path</h2>

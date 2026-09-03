@@ -14,7 +14,8 @@ const CHAPTERS = [
     title: 'Surge pricing engine',
     q: 'What should the price be right now?',
     a:
-      'Four generations of PrimeTime rebuilt from Lyft\'s published equations and run ' +
+      'Four generations of PrimeTime rebuilt from published rideshare-industry ' +
+      'equations and run ' +
       'head-to-head against a grid-searched optimal static price — plus a reproduction ' +
       'of the wild-goose-chase result that makes surge necessary in the first place.',
   },
@@ -77,9 +78,9 @@ export default function Overview({ onNavigate, dark }) {
       <h1>A ride-hail marketplace, rebuilt from the published record</h1>
       <p className="lede">
         Six city zones, 150 simulated days, 21,600 region-hours of riders, drivers,
-        wait times and prices — built on the equations Lyft has actually published,
-        calibrated to elasticities from peer-reviewed studies of Lyft and Uber data,
-        and then used as a test bed where the right answer is known.
+        wait times and prices — built on published ride-hail marketplace equations,
+        calibrated to elasticities from peer-reviewed studies of major rideshare
+        platforms' data, and then used as a test bed where the right answer is known.
       </p>
 
       <DeepRef stage="1 — generate the market" depth="150 simulated days instead of 60" onNavigate={onNavigate} />
@@ -234,8 +235,9 @@ export default function Overview({ onNavigate, dark }) {
                 What is already known, and who established it?
               </div>
               <div style={{ fontSize: 12.5, color: 'var(--text-2)' }}>
-                Thirty-odd primary sources — Lyft Engineering, Lyft-authored papers,
-                and the surge-pricing and experimentation literature — each with the
+                Thirty-odd primary sources — rideshare-industry engineering blogs,
+                rideshare-industry-authored papers, and the surge-pricing and
+                experimentation literature — each with the
                 verified numbers read off it, plus an explicit list of widely repeated
                 figures that could <em>not</em> be verified.
               </div>
@@ -253,7 +255,8 @@ export default function Overview({ onNavigate, dark }) {
 
       <Callout neutral>
         <strong>On synthetic data.</strong> Nothing here uses proprietary data, and
-        none of it should be read as a claim about Lyft's actual marketplace. The
+        none of it should be read as a claim about any real rideshare platform's actual
+        marketplace. The
         value of a simulator is the opposite one: it is the only setting in which a
         causal estimator can be graded, because it is the only setting where the
         answer is known in advance. Every structural choice — the conversion curve,

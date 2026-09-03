@@ -29,7 +29,7 @@ from simulator import (
 
 N_DAYS = 150
 SEED = 11
-TAKE_RATE = 0.14          # Lyft: "approximately 14% of what passengers pay"
+TAKE_RATE = 0.14          # rideshare-industry disclosure: "approximately 14% of what passengers pay"
 RESERVATION_WAGE = 24.0   # $/hr opportunity cost used for driver surplus
 
 

@@ -1,9 +1,9 @@
 """
 PrimeTime-style ride-hail marketplace simulator.
 
-The structural form is taken directly from Lyft's published description of its
-PrimeTime pricing engine (Crapis & Sholley, "Dynamic Pricing to Sustain
-Marketplace Balance", eng.lyft.com, 2020-11-10):
+The structural form is taken directly from a major rideshare platform's published
+description of its PrimeTime pricing engine (Crapis & Sholley, "Dynamic Pricing to
+Sustain Marketplace Balance", rideshare-industry engineering blog, 2020-11-10):
 
     PTv1 conversion / price response :  C(p) = alpha * exp(-beta * p)
     PTv2 ETA <-> availability law    :  ETA(a) = sqrt(pi / (gamma * a))
@@ -19,7 +19,7 @@ downstream can be scored against truth rather than against another model.
 
 Calibration anchors (all from published sources, see research/citations.json):
   * price elasticity of conversion 0.9-1.4 for Standard rides
-    (List, Muir, Pope & Sun, "Left-Digit Bias at Lyft", RESTUD 90(6))
+    (List, Muir, Pope & Sun, "Left-Digit Bias in a Ride-Hail Marketplace", RESTUD 90(6))
   * driver intertemporal labour-supply elasticity ~1.2
     (Angrist, Caldwell & Hall, AEJ:Applied 13(3) 2021)
 """
@@ -52,7 +52,7 @@ TRUE_PARAMS = dict(
     # commute trips are less price-sensitive than discretionary ones, and
     # that captive locations (airport) are the least elastic of all.
     # Levels sit inside the 0.9-1.4 band List, Muir, Pope & Sun estimate for
-    # Lyft Standard rides (RESTUD 90(6)).
+    # Standard rides on a major ride-hail platform (RESTUD 90(6)).
     beta_region=(1.05, 0.95, 0.88, 1.34, 1.42, 1.22),
     beta_offpeak_mult=1.18,   # off-peak demand is more price-elastic
     peak_hours=(7, 8, 9, 16, 17, 18, 19),

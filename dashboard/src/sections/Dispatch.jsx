@@ -84,19 +84,20 @@ export default function Dispatch({ dark, onNavigate }) {
         {((hung.matched / greedy.matched - 1) * 100).toFixed(1)}% more riders with the
         same fleet. The learned value function adds a genuine but small further{' '}
         {((val.matched / hung.matched - 1) * 100).toFixed(1)}% — an order of magnitude
-        less than Lyft reports in production, and this section is mostly about why that
-        gap exists.
+        less than the industry reports in production, and this section is mostly about
+        why that gap exists.
       </Verdict>
 
       <Callout>
         <strong>Three policies, increasing in sophistication.</strong> Greedy hands the
         oldest request its nearest idle driver. Bipartite matching solves the whole batch
-        at once for minimum total wait — Lyft's published formulation, a maximum-weight
-        bipartite matching whose LP relaxation is integral, so the Hungarian method
-        solves it exactly. Value-function matching keeps that solver but changes the edge
-        weight to <code>fare − pickup cost + γ<sup>d</sup>V(destination) − V(origin)</code>,
-        where V is learned online by temporal-difference updates — the structure Lyft
-        reports in production at more than $30M/year.
+        at once for minimum total wait — a major rideshare platform's published
+        formulation, a maximum-weight bipartite matching whose LP relaxation is integral,
+        so the Hungarian method solves it exactly. Value-function matching keeps that
+        solver but changes the edge weight to{' '}
+        <code>fare − pickup cost + γ<sup>d</sup>V(destination) − V(origin)</code>,
+        where V is learned online by temporal-difference updates — the structure
+        reported in production at more than $30M/year by a major rideshare platform.
       </Callout>
 
       <h2>Solving the batch beats solving the request</h2>
@@ -307,7 +308,7 @@ export default function Dispatch({ dark, onNavigate }) {
             outbound trips, so a driver who lands there waits. That few-percent spread is
             the entire edge the value term has to work with, and it is why the gain over
             plain bipartite matching below is measured in fractions of a percent rather
-            than in the double digits Lyft reports.
+            than in the double digits the industry reports.
           </div>
         </Card>
       </div>
@@ -452,8 +453,8 @@ export default function Dispatch({ dark, onNavigate }) {
         The value-function gain here — {((val.matched / hung.matched - 1) * 100).toFixed(1)}%
         more rides and {((val.abandon_rate / hung.abandon_rate - 1) * 100).toFixed(1)}%
         unavailability against bipartite matching — is a fraction of the −13%
-        unavailability Lyft reports in production. The mechanism is the same; the
-        headroom is not. This city has six coarse zones, no driver-repositioning lever,
+        unavailability the industry reports in production. The mechanism is the same;
+        the headroom is not. This city has six coarse zones, no driver-repositioning lever,
         no heterogeneous vehicle types, and a value function over 144 states rather than
         millions of geohashes. Two things are worth saying out loud. First, an earlier
         version of this benchmark had the matcher and the demand process sharing one

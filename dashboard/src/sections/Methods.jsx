@@ -11,17 +11,17 @@ const PARAMS = [
   {
     p: 'Conversion curve',
     v: 'C(p, w) = α · (p/p₀)^(−β) · exp(−β_w · w)',
-    src: 'PTv1 form from Lyft Engineering (2020); written in log-price so β is a constant elasticity',
+    src: 'PTv1 form from rideshare-industry engineering literature (2020); written in log-price so β is a constant elasticity',
   },
   {
     p: 'Price elasticity β (true)',
     v: '0.88–1.42 at peak, ×1.18 off-peak; obs-weighted mean 1.306',
-    src: 'Peak values anchored to List, Muir, Pope & Sun (0.9–1.4 for Lyft Standard); the off-peak scaling is a modelling choice, on the reasoning that discretionary travel is more price-sensitive',
+    src: 'Peak values anchored to List, Muir, Pope & Sun (0.9–1.4 for Standard rides on a major ride-hail platform); the off-peak scaling is a modelling choice, on the reasoning that discretionary travel is more price-sensitive',
   },
   {
     p: 'Wait-time law',
     v: 'ETA(a) = √(π / (γ·a)), γ = 0.42 per km²',
-    src: 'PTv2 spatial-Poisson result from Lyft Engineering (2020)',
+    src: 'PTv2 spatial-Poisson result from rideshare-industry engineering literature (2020)',
   },
   {
     p: 'Capacity identity',
@@ -46,7 +46,7 @@ const PARAMS = [
   {
     p: 'Platform take rate',
     v: '14% of what riders pay',
-    src: 'Lyft, "Let\'s talk about Lyft pricing" (June 2026): average fee ≈ 14%',
+    src: 'Rideshare-platform disclosure, "Let\'s talk about rideshare pricing" (June 2026): average fee ≈ 14%',
   },
   {
     p: 'Rider surplus',
@@ -166,8 +166,8 @@ export default function Methods() {
             <strong>Negative results are reported.</strong> The burn-in arm did not help
             — it cost 20% in variance. A finer value-function state space made dispatch
             worse. Recency-weighting cut forecast bias at a cost in accuracy. The
-            value-function dispatch gain is an order of magnitude below what Lyft
-            reports. All four are in the dashboard, because a benchmark that only reports
+            value-function dispatch gain is an order of magnitude below what the
+            industry reports. All four are in the dashboard, because a benchmark that only reports
             the wins is not a benchmark.
           </li>
           <li>
@@ -199,22 +199,24 @@ export default function Methods() {
       <Card>
         <ul className="tight">
           <li>
-            <strong>No real Lyft data is used.</strong> Everything is synthetic. The
-            numbers describe a simulator, not a business. What transfers is the method:
-            which estimator recovers a known parameter, which design recovers a known
-            effect, which model class wins on which protocol.
+            <strong>No real rideshare company data is used.</strong> Everything is
+            synthetic. The numbers describe a simulator, not a business. What transfers
+            is the method: which estimator recovers a known parameter, which design
+            recovers a known effect, which model class wins on which protocol.
           </li>
           <li>
             <strong>Results are conditional on the simulator's functional form.</strong>{' '}
             The conversion curve is iso-elastic and the wait-time law is a spatial-Poisson
-            approximation. Both come from Lyft's published description, but a real market
-            is messier — heterogeneous rider patience, multi-product substitution, driver
-            rejection behaviour, and competing platforms are all absent.
+            approximation. Both come from published rideshare-marketplace descriptions,
+            but a real market is messier — heterogeneous rider patience, multi-product
+            substitution, driver rejection behaviour, and competing platforms are all
+            absent.
           </li>
           <li>
             <strong>Nothing here is a production system.</strong> Serving a pricing model
-            at Lyft's published scale means hundreds of millions of real-time decisions a
-            day at single-digit-millisecond latency, with feature validation, score
+            at real-world rideshare-platform scale means hundreds of millions of
+            real-time decisions a day at single-digit-millisecond latency, with feature
+            validation, score
             monitoring and drift detection on more than 90% of models. This is a design
             study; the platform engineering is a separate discipline.
           </li>

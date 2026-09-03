@@ -346,7 +346,7 @@
     "family": "reinforcement learning",
     "cost": 6,
     "simple": "The same solver, but it also asks: where does this trip leave the driver, and is that a good place to be?",
-    "advanced": "Edge weight becomes fare - c*pickup + gamma^d V(dest) - V(origin), with V over (zone, hour) learned online by temporal-difference updates including idle transitions. The structure Lyft reports in production.",
+    "advanced": "Edge weight becomes fare - c*pickup + gamma^d V(dest) - V(origin), with V over (zone, hour) learned online by temporal-difference updates including idle transitions. The structure reported in production by a major rideshare platform.",
     "fails": "Needs enough transitions per state to learn anything; a finer state space performs worse, not better."
    }
   ]

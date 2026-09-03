@@ -96,7 +96,7 @@ function Shell() {
             Marketplace Pricing &amp; ML
           </div>
           <div className="brand-sub">
-            A data science portfolio · built for a Lyft Rideshare Marketplace role
+            A data science portfolio · Rideshare Intelligence Platform project
           </div>
         </div>
 

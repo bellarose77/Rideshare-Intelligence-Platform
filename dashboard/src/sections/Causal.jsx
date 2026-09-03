@@ -83,8 +83,9 @@ export default function Causal({ dark, onNavigate }) {
         construction — it varies by zone and between peak and off-peak, spanning{' '}
         {Math.min(...het.map((r) => r.truth)).toFixed(2)}–
         {Math.max(...het.map((r) => r.truth)).toFixed(2)}. The peak-hour values
-        straddle the 0.9–1.4 band List, Muir, Pope &amp; Sun estimate for Lyft Standard
-        rides on 21M passengers — five of six sit inside it, the Airport a little below
+        straddle the 0.9–1.4 band List, Muir, Pope &amp; Sun estimate for Standard rides
+        on a major ride-hail platform's 21M passengers — five of six sit inside it, the
+        Airport a little below
         — and off-peak trips are scaled 1.18× more elastic on the reasoning that
         discretionary travel is more price-sensitive than a commute, which pushes the
         upper half of the range above the band. That scaling is a modelling choice, not
@@ -449,7 +450,7 @@ export default function Causal({ dark, onNavigate }) {
           experiment, so a gap of a few tenths of a percent between the last two rows is
           noise. The finding that survives is the sign and the magnitude — a
           well-identified elasticity is worth about a percent, a badly identified one
-          costs about three. That is the right order: Lyft's own published
+          costs about three. That is the right order: published rideshare-industry
           incentive-optimisation work reports +0.5% incremental bookings for a lever of
           comparable scope.
         </div>

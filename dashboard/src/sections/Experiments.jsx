@@ -103,9 +103,9 @@ export default function Experiments({ dark, onNavigate }) {
         on one driver pool. Treated riders see a higher surge, take fewer rides, and
         thereby free up drivers — which shortens the wait for the <em>control</em> arm
         too. The contrast that comes out is a within-cell price effect measured at a
-        contaminated wait time, not the effect of running the policy. Lyft reports that
-        user-split designs account for about 90% of its randomised studies, and
-        Chamandy's worked example put the resulting error at 6×.
+        contaminated wait time, not the effect of running the policy. A major rideshare
+        platform reports that user-split designs account for about 90% of its randomised
+        studies, and Chamandy's worked example put the resulting error at 6×.
       </Callout>
 
       <h2>Eleven designs, one true answer</h2>

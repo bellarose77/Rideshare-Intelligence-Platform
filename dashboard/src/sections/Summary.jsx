@@ -156,8 +156,9 @@ export default function Summary({ onNavigate, dark }) {
       <div className="eyebrow">00 · Executive summary</div>
       <h1>The 60-second version</h1>
       <p className="lede">
-        I rebuilt a ride-hail marketplace from Lyft's published equations, so that the
-        true answer is known by construction, and then asked five questions a pricing
+        I rebuilt a ride-hail marketplace from published rideshare-industry equations,
+        so that the true answer is known by construction, and then asked five questions
+        a pricing
         team actually has to answer. In every one, the obvious approach is not just
         imprecise — it is <em>wrong in a specific, measurable direction</em>, and the
         simulator says by how much.
@@ -491,18 +492,19 @@ export default function Summary({ onNavigate, dark }) {
             </li>
             <li>
               <strong>The value-function dispatch gain is an order of magnitude below
-              Lyft's published −13% unavailability.</strong> Same mechanism, far less
-              headroom — six coarse zones and no repositioning lever. Worth knowing
-              before building it.
+              a major rideshare platform's published −13% unavailability.</strong> Same
+              mechanism, far less headroom — six coarse zones and no repositioning
+              lever. Worth knowing before building it.
             </li>
           </ul>
         </Card>
       </div>
 
       <Callout neutral>
-        <strong>What this is and is not.</strong> No proprietary or real Lyft data is
-        used; everything is synthetic, and none of it is a claim about Lyft's actual
-        marketplace. The value of a simulator is the opposite one — it is the only
+        <strong>What this is and is not.</strong> No proprietary or real rideshare
+        company data is used; everything is synthetic, and none of it is a claim about
+        any real rideshare platform's actual marketplace. The value of a simulator is
+        the opposite one — it is the only
         setting in which a causal estimator can be <em>graded</em>, because it is the
         only setting where the answer is known in advance. Every structural choice is
         taken from a published source and cited in the methods section, and the project

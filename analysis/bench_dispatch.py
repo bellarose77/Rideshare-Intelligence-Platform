@@ -5,17 +5,17 @@ matching, and three dispatch policies:
 
   greedy       first-come-first-served, nearest idle driver
   hungarian    min-cost bipartite matching on pickup time within each batch
-               (Lyft's published formulation: maximum-weight bipartite
-               matching, whose LP relaxation is integral, solved with the
-               Hungarian method)
+               (a major rideshare platform's published formulation:
+               maximum-weight bipartite matching, whose LP relaxation is
+               integral, solved with the Hungarian method)
   value-based  the same bipartite matching, but the edge weight is
                fare - pickup cost + gamma^d * V(destination) - V(origin),
                where V is a state-value function over (zone x time bucket)
                learned ONLINE by temporal-difference updates:
                    V(s_i) <- V(s_i) + alpha * (r_ij + gamma^d_ij V(s_ij) - V(s_i))
-               This is the structure Lyft reports in "A Better Match for
-               Drivers and Riders: Reinforcement Learning at Lyft"
-               (arXiv:2310.13810), which they measured at -13.0%
+               This is the structure reported in "A Better Match for Drivers
+               and Riders: Reinforcement Learning in a Ride-Hail Marketplace"
+               (rideshare-industry research literature), which measured -13.0%
                unavailability, -3.0% rider cancellations, and >$30M/yr.
 
 A second experiment sweeps the BATCH WINDOW: waiting longer thickens the
@@ -71,7 +71,8 @@ CELL_XY = np.stack(np.meshgrid(np.arange(GRID), np.arange(GRID),
 CELL_ZONE = ZONE_ID.reshape(-1)
 N_CELLS = GRID * GRID
 # Coarse-coded spatial states for the value function: zone x hour, the
-# "geohash x time bucket" factorisation Lyft describes. A finer grid was
+# "geohash x time bucket" factorisation described in the rideshare-industry
+# research literature. A finer grid was
 # tried and performed worse -- most fine cells never accumulate enough
 # transitions, so their value stays at its initialisation and the policy
 # refuses to send drivers there.

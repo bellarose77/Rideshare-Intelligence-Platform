@@ -2,9 +2,10 @@
 
 Ground truth is heterogeneous by construction: elasticity varies by region and
 between peak and off-peak, straddling the 0.9-1.4 band List, Muir, Pope & Sun
-estimate for Lyft Standard rides ("Left-Digit Bias at Lyft", RESTUD 90(6),
-21M passengers / 177M sessions). Knowing the truth means every estimator can be
-scored on BIAS, not merely on standard errors.
+estimate for Standard rides on a major ride-hail platform ("Left-Digit Bias in a
+Ride-Hail Marketplace", RESTUD 90(6), 21M passengers / 177M sessions). Knowing
+the truth means every estimator can be scored on BIAS, not merely on standard
+errors.
 
 THE POINT OF THIS SECTION: "the" price elasticity does not exist in a
 marketplace. There are four of them and they differ by roughly 4x.

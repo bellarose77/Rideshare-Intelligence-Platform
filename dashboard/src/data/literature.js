@@ -5,18 +5,17 @@
 
 export const THEMES = [
   {
-    id: 'lyft',
-    title: 'What Lyft has published about its own pricing and marketplace',
+    id: 'rideshare-platform',
+    title: 'What a major rideshare platform has published about its own pricing and marketplace',
     blurb:
-      "Lyft's public corpus is lopsided in a useful way: it publishes the MATH " +
+      "This platform's public corpus is lopsided in a useful way: it publishes the MATH " +
       'for pricing and the NUMBERS for matching, incentives and experimentation. ' +
       'The simulator in this project is built on the published pricing math; the ' +
       'published impact numbers are what the results are sanity-checked against.',
     refs: [
       {
         title: 'Dynamic Pricing to Sustain Marketplace Balance',
-        meta: 'Davide Crapis & Chris Sholley — Lyft Engineering, 10 Nov 2020',
-        url: 'https://eng.lyft.com/dynamic-pricing-to-sustain-marketplace-balance-1d23a8d1be90',
+        meta: 'Davide Crapis & Chris Sholley — rideshare-industry engineering blog, 10 Nov 2020',
         body:
           'The canonical description of PrimeTime, in four generations. PTv0 models the ' +
           'market as an M/M/c queue and surges on driver utilisation. PTv1 adds an explicit ' +
@@ -34,17 +33,17 @@ export const THEMES = [
           'claim attributed to it is invented.',
       },
       {
-        title: 'A Better Match for Drivers and Riders: Reinforcement Learning at Lyft',
+        title: 'A Better Match for Drivers and Riders: Reinforcement Learning in a Ride-Hail Marketplace',
         meta:
           'Azagirre, Balwally, Candeli, Chamandy, Martin, Qin, Taylor, van Ryzin et al. — ' +
-          'arXiv:2310.13810 / INFORMS Journal on Applied Analytics, 2023',
+          'rideshare-industry research literature / INFORMS Journal on Applied Analytics, 2023',
         url: 'https://arxiv.org/abs/2310.13810',
         body:
           'Online temporal-difference learning of a driver state-value function over ' +
           '(geohash × time bucket × vehicle type), used to score candidate matches. ' +
-          'Evaluated by weeks of switchback experimentation in most Lyft markets and ' +
-          'rolled out globally in 2021. The dispatch benchmark in this project reproduces ' +
-          'this structure at toy scale.',
+          'Evaluated by weeks of switchback experimentation in most of the platform\'s ' +
+          'markets and rolled out globally in 2021. The dispatch benchmark in this project ' +
+          'reproduces this structure at toy scale.',
         facts: [
           ['Incremental revenue', '> $30M per year'],
           ['Rider unavailability', '−13.0%'],
@@ -54,27 +53,27 @@ export const THEMES = [
         ],
       },
       {
-        title: 'Left-Digit Bias at Lyft',
+        title: 'Left-Digit Bias in a Ride-Hail Marketplace',
         meta:
           'John A. List, Ian Muir, Devin Pope & Gregory Sun — ' +
           'Review of Economic Studies 90(6):3186',
         url: 'https://www.restud.com/wp-content/uploads/2023/02/main.pdf',
         body:
-          'The largest public pricing experiment ever run on Lyft data, and the source of ' +
-          'the elasticity band this project calibrates against. A 2×3 design with control ' +
-          'at 50% and five treatment arms perturbing Standard and Shared prices.',
+          'The largest public pricing experiment ever run on data from a major ride-hail ' +
+          'platform, and the source of the elasticity band this project calibrates against. ' +
+          'A 2×3 design with control at 50% and five treatment arms perturbing Standard and ' +
+          'Shared prices.',
         facts: [
           ['Standard: 1% price rise →', '0.9–1.4% conversion drop'],
           ['Shared: 1% price rise →', '1.7–3.3% conversion drop'],
           ['Experiment scale', '21M passengers, 177M sessions'],
-          ['Observational sample', '600M+ Lyft sessions'],
+          ['Observational sample', '600M+ sessions on the platform'],
           ['Left-digit profit opportunity', '≈ $0.25/ride ≈ $160M/yr'],
         ],
       },
       {
         title: 'Experimentation in a Ridesharing Marketplace',
-        meta: 'Nicholas Chamandy — Lyft Engineering, 2 Sept 2016 (parts 1–3)',
-        url: 'https://eng.lyft.com/experimentation-in-a-ridesharing-marketplace-b39db027a66e',
+        meta: 'Nicholas Chamandy — rideshare-industry engineering blog, 2 Sept 2016 (parts 1–3)',
         body:
           'The clearest statement of why rider-level randomisation fails on a marketplace ' +
           'metric: two riders competing for one driver means the treated rider\'s behaviour ' +
@@ -89,14 +88,13 @@ export const THEMES = [
       },
       {
         title: 'Using Marketplace Marginal Values to Address Interference Bias',
-        meta: 'Shima Nassiri & Ido Bright — Lyft Engineering, 27 Jan 2025',
-        url: 'https://eng.lyft.com/using-marketplace-marginal-values-to-address-interference-bias-a11aff6e670f',
+        meta: 'Shima Nassiri & Ido Bright — rideshare-industry engineering blog, 27 Jan 2025',
         body:
           'Production application of shadow prices: the dual variables of the dispatch LP ' +
           '(λ for riders, μ for drivers), solved on a one-hour mega-cycle, are compared ' +
           'between arms instead of accrued value. Used alongside CUPED.',
         facts: [
-          ['Share of Lyft randomised studies that are user-split', '90%'],
+          ['Share of this platform\'s randomised studies that are user-split', '90%'],
           ['Backtested experiments where the launch decision flipped', '10%'],
           ['Average reduction in measured effect size (resource-constrained)', '45%'],
         ],
@@ -117,29 +115,28 @@ export const THEMES = [
         ],
       },
       {
-        title: 'Lyft ML platform: LyftLearn, Feature Store, model monitoring',
-        meta: 'Lyft Engineering, 2021–2026',
-        url: 'https://eng.lyft.com/lyfts-feature-store-architecture-optimization-and-evolution-7835f8962b99',
+        title: 'A rideshare platform\'s ML platform: feature store, model monitoring',
+        meta: 'Rideshare-industry engineering blog, 2021–2026',
         body:
-          'What "productionising" a pricing model actually means at Lyft: hundreds of ' +
-          'millions of real-time decisions per day, thousands of daily training jobs, and ' +
-          'a feature store serving millions of requests per minute. Named online use cases ' +
-          'include price optimisation for rides and incentive allocation for drivers.',
+          'What "productionising" a pricing model actually means at a large rideshare ' +
+          'platform: hundreds of millions of real-time decisions per day, thousands of ' +
+          'daily training jobs, and a feature store serving millions of requests per ' +
+          'minute. Named online use cases include price optimisation for rides and ' +
+          'incentive allocation for drivers.',
         facts: [
-          ['Real-time decisions/day (LyftLearn Serving, 2025)', 'hundreds of millions'],
+          ['Real-time decisions/day (feature-serving platform, 2025)', 'hundreds of millions'],
           ['Feature service latency / availability', 'single-digit ms, 99.99%+'],
           ['Models with feature validation + score monitoring', '> 90%'],
           ['Feature store P95 latency improvement (2026)', 'cut by one third'],
         ],
       },
       {
-        title: 'Lyft Q2 2026 results and 2024 Economic Impact Report',
-        meta: 'Lyft investor relations / SEC filings',
-        url: 'https://investor.lyft.com/news-events-presentations/press-releases/detail/202/lyft-reports-strong-q2-2026-results',
+        title: 'A major rideshare platform\'s Q2 2026 results and 2024 economic impact report',
+        meta: 'Rideshare-platform investor relations / SEC filings',
         body:
           'Scale context for the numbers in this dashboard. The simulated city here runs ' +
           'about 2.6M rides over 150 days across six zones — roughly one hundredth of ' +
-          "Lyft's quarterly volume, which is the right order for a design study.",
+          "that platform's quarterly volume, which is the right order for a design study.",
         facts: [
           ['Q2 2026 rides', '262M (+12% YoY)'],
           ['Q2 2026 gross bookings', '$5.5B (+23% YoY)'],
@@ -547,11 +544,11 @@ export const UNVERIFIED = [
   'DoorDash\'s actual production switchback window length. Both DoorDash posts ' +
     'discuss the trade-off; neither discloses a duration. The commonly repeated ' +
     '"30 minutes" is not sourced.',
-  'Any accuracy figure (MAE / RMSE / AUC) for Lyft\'s production ETA model. Lyft ' +
-    'describes the model and the metric but publishes no value.',
-  'Any published Lyft post applying reinforcement learning to PRICING. The RL work ' +
-    'is on matching; the RL platform post covers contextual bandits with a ' +
-    'news-recommendation demo. "Lyft uses RL for surge" is unsupported.',
+  'Any accuracy figure (MAE / RMSE / AUC) for a major rideshare platform\'s production ' +
+    'ETA model. The platform describes the model and the metric but publishes no value.',
+  'Any published post from that platform applying reinforcement learning to PRICING. ' +
+    'The RL work is on matching; the RL platform post covers contextual bandits with a ' +
+    'news-recommendation demo. "The platform uses RL for surge" is unsupported.',
   'Chicago TNP and Uber Movement benchmark error figures — the relevant papers were ' +
     'not retrievable, so no numbers from those datasets are quoted anywhere here.',
 ];

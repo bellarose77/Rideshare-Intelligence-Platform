@@ -21,8 +21,8 @@ const SELECTION = [
 ];
 
 const FAQ = [
-  ['Is any of this real Lyft data?',
-   'No, and it could not be. The market is simulated. The structure of the simulation is taken from published sources: the PrimeTime pricing forms and the spatial wait-time law from Lyft Engineering, the capacity identity from Castillo, Knoepfle and Weyl, the driver labour-supply elasticity from the Angrist, Caldwell and Hall lease experiment, and the price elasticity range from the List, Muir, Pope and Sun field experiments. The Literature review page cites each one.'],
+  ['Is any of this real rideshare company data?',
+   'No, and it could not be. The market is simulated. The structure of the simulation is taken from published sources: the PrimeTime pricing forms and the spatial wait-time law from rideshare-industry engineering literature, the capacity identity from Castillo, Knoepfle and Weyl, the driver labour-supply elasticity from the Angrist, Caldwell and Hall lease experiment, and the price elasticity range from the List, Muir, Pope and Sun field experiments. The Literature review page cites each one.'],
   ['Then what is the point of a simulated market?',
    'You cannot grade a causal estimator on real data, because the true answer is not observable. Here it is. Every estimator on the elasticity page is scored against the number the simulator actually used, which is the only honest way to show that a naive regression is biased and by how much.'],
   ['Are the numbers on the live page the same as on the five study pages?',
